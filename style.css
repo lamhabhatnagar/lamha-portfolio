@@ -506,7 +506,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 /* hover: card lifts 6px, the year behind brightens (transform + opacity only) */
 @media (hover: hover) {
   .tl-card { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-  .tl-step:hover .tl-card { transform: translateY(-4px); transition-delay: 0s; }
+  .tl-step:hover .tl-card { transform: translateY(-3px); transition-delay: 0s; }
   .tl-step:hover .tl-year { opacity: 1; }
 }
 
@@ -529,7 +529,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .tl-anim .drawn.settled .tl-card { transition: transform .3s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
 .tl-anim .drawn.settled .tl-year { transition: opacity .3s ease; transition-delay: 0s; }
 @media (hover: hover) {
-  .tl-anim .drawn .tl-step:hover .tl-card { transform: translateY(-4px); transition-delay: 0s; }
+  .tl-anim .drawn .tl-step:hover .tl-card { transform: translateY(-3px); transition-delay: 0s; }
   .tl-anim .drawn .tl-step:hover .tl-year { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -630,7 +630,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .glass-card {
   position: relative; border-radius: var(--glass-radius);
   background:
-    radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,var(--spot-a, 0)), transparent 70%), /* cursor spotlight (.spotlight) */
+    radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,var(--spot-a, 0)) 0%, transparent 70%), /* cursor spotlight (.spotlight) */
     var(--glass-tint-layer, linear-gradient(transparent, transparent)),
     linear-gradient(135deg, rgba(255,255,255,var(--glass-reflect)) 0%, rgba(255,255,255,0) 40%),
     var(--glass-bg),
@@ -667,7 +667,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 
 /* no backdrop-filter support: slightly more opaque card so text stays readable */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-card { background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,var(--spot-a, 0)), transparent 70%), var(--glass-tint-layer, linear-gradient(transparent, transparent)), linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
+  .glass-card { background: radial-gradient(circle 220px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,var(--spot-a, 0)) 0%, transparent 70%), var(--glass-tint-layer, linear-gradient(transparent, transparent)), linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
 }
 @media (prefers-color-scheme: light) {
   :root {
@@ -1049,9 +1049,9 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .js .rv-instant [data-reveal], .js .rv-instant[data-reveal], .js .rv-instant .ai-bar { transition: none !important; transition-delay: 0s !important; }
 }
 
-/* spotlight + 4px lift on every glass card with .spotlight (mouse devices only) */
+/* spotlight + 3px lift on every glass card with .spotlight (mouse devices only) */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .spotlight { transition: transform 250ms ease-out, --spot-a 250ms ease-out; }
-  .spotlight:hover { transform: translateY(-4px); --spot-a: .12; }
-  .spotlight:hover::before { opacity: 1; }
+  .spotlight { --spotlight-strength: .05; /* glow strength: the one knob */ transition: transform 250ms ease-out, --spot-a 500ms ease-out; }
+  .spotlight:hover { transform: translateY(-3px); --spot-a: var(--spotlight-strength); transition: transform 250ms ease-out, --spot-a 400ms ease-out; }
+  .spotlight:hover::before { opacity: .85; }
 }
