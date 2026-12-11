@@ -145,14 +145,12 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- Stats ---------- */
-.stats { border-block: 1px solid var(--line); background: var(--surface); }
+.stats { border-block: 1px solid var(--line); }
 .stat-grid {
-  list-style: none; display: grid; gap: 0;
+  list-style: none; display: grid; gap: 14px;
   grid-template-columns: repeat(4, 1fr);
 }
-.stat-grid li { padding: 28px 20px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stat-grid li:nth-child(4n) { border-right: 0; }
-.stat-grid li:nth-last-child(-n+4) { border-bottom: 0; }
+.stat-grid li { padding: 24px 20px; }
 .stat-grid strong {
   display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--accent);
 }
@@ -176,8 +174,8 @@ p { margin: 0 0 1rem; }
 .job h3 { font-size: 1.3rem; font-family: var(--serif); }
 .org { color: var(--muted); margin: 6px 0 0; }
 .dates {
-  color: var(--accent); font-weight: 600; font-size: .92rem;
-  background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
+  color: var(--text-strong); font-weight: 600; font-size: .92rem;
+  padding: 4px 12px;
   align-self: flex-start; margin: 0; white-space: nowrap;
 }
 .job ul { padding-left: 1.2rem; max-width: 75ch; }
@@ -186,11 +184,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Tags ---------- */
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
-.tags span {
-  background: var(--surface); border: 1px solid var(--line);
-  padding: 4px 12px; border-radius: 999px; font-size: .88rem;
-}
-.alt .tags span { background: var(--bg); }
+.tags span { padding: 4px 12px; font-size: .88rem; color: var(--text-strong); }
 
 /* ---------- Skills ---------- */
 .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 40px; }
@@ -199,7 +193,6 @@ p { margin: 0 0 1rem; }
 
 /* ---------- AI ---------- */
 .ai-list { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-.ai-list li { border-top: 3px solid var(--accent); padding-top: 16px; }
 .ai-list h3 { font-size: 1.1rem; font-family: var(--serif); margin-bottom: 8px; }
 .ai-list p { margin: 0; color: var(--muted); font-size: .98rem; }
 
@@ -241,8 +234,7 @@ p { margin: 0 0 1rem; }
 .hero .lead { margin-top: 12px; }
 
 .hero-card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-  padding: 28px; box-shadow: var(--shadow); transform: rotate(1.5deg);
+  padding: 28px; transform: rotate(1.5deg); --glass-tint: .6; /* darker navy tint so the figures stay crisp */
   transition: transform .3s ease;
 }
 .hero-card:hover { transform: rotate(0) translateY(-4px); }
@@ -257,47 +249,12 @@ p { margin: 0 0 1rem; }
 @keyframes orb-b { to { transform: translate(48px, -34px) scale(1.1); } }
 @keyframes orb-c { to { transform: translate(-60px, 30px) scale(.9); } }
 
-.hero-card {
-  position: relative; z-index: 1;
-  background: linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  backdrop-filter: blur(20px) saturate(160%);
-  border: 0;
-  box-shadow:
-    0 20px 60px rgba(0,0,0,.45),
-    0 30px 70px -30px rgba(242,184,75,.28),
-    inset 0 1px 0 rgba(255,255,255,.35),
-    inset 0 -12px 24px -14px rgba(255,255,255,.12);
-}
-/* gradient border: bright top-left, fading to bottom-right */
-.hero-card::before {
-  content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(135deg, rgba(255,255,255,.7), rgba(255,255,255,.12) 45%, rgba(255,255,255,.02) 70%, rgba(255,255,255,.18));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-/* fine grain, ~4% */
-.hero-card::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .04; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-}
+.hero-card { position: relative; z-index: 1; }
 .hero-card .hc-row { border-top-color: rgba(255,255,255,.14); }
 
-/* Darker glass tint (site navy) + brighter gold figures */
-.hero-card {
-  background:
-    linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.02)),
-    rgba(11, 16, 32, .62);
-}
+/* brighter gold figures */
 .hero-card .hc-row strong { color: #FFC83D; }
 @media (prefers-color-scheme: light) {
-  .hero-card {
-    background:
-      linear-gradient(135deg, rgba(255,255,255,.14), rgba(255,255,255,.04)),
-      rgba(11, 16, 32, .62);
-  }
-  .hero-card .hc-row strong { color: #FFC83D; }
   .hero-card .hc-title, .hero-card .hc-row span { color: #C9D0E2; }
   .hero-card .hc-row .hl { color: #F5F3EE; }
 }
@@ -312,10 +269,6 @@ p { margin: 0 0 1rem; }
 .btn.primary { box-shadow: 0 8px 20px -8px var(--accent); }
 .btn.primary:hover { box-shadow: 0 12px 26px -8px var(--accent); }
 
-/* Stats: lift on hover */
-.stat-grid li { transition: background .2s ease; }
-.stat-grid li:hover { background: var(--accent-soft); }
-
 
 /* Timeline */
 #experience .job { position: relative; margin-left: 14px; padding-left: 32px; border-top: 0; border-left: 2px solid var(--line); }
@@ -326,13 +279,11 @@ p { margin: 0 0 1rem; }
 #experience .job:first-of-type::before { background: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-2); }
 
 /* Tags */
-.tags span { transition: transform .15s ease, background .15s ease, color .15s ease; }
-.tags span:hover { transform: translateY(-2px); background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.tags span:hover { transform: translateY(-2px); }
 
-/* AI list */
-.ai-list li { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: var(--radius); padding: 20px; transition: transform .25s ease, box-shadow .25s ease; }
-.ai-list li:nth-child(even) { border-top-color: var(--accent-2); }
-.ai-list li:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+/* AI list: glass card + one soft teal top bar (inset shadow, so it follows the rounded corners) */
+.ai-list li { padding: 22px 22px 24px; transition: transform .25s ease; }
+.ai-list li:hover { transform: translateY(-4px); }
 
 /* Contact */
 .contact { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #000)); }
@@ -421,10 +372,6 @@ p { margin: 0 0 1rem; }
 }
 @media (max-width: 900px) {
   .stat-grid { grid-template-columns: repeat(2, 1fr); }
-  .stat-grid li:nth-child(4n) { border-right: 1px solid var(--line); }
-  .stat-grid li:nth-child(2n) { border-right: 0; }
-  .stat-grid li:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
-  .stat-grid li:nth-last-child(-n+2) { border-bottom: 0; }
 }
 @media (max-width: 1099px) { .ai-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) {
@@ -456,7 +403,6 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 .contact .lead { color: #B8C0D4; opacity: 1; }
 .contact .btn.primary { background: #F2B84B; color: #0B1020; border-color: #F2B84B; }
 .langs { color: #B8C0D4; opacity: 1; }
-.dates { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .badge { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 
 /* Fix: gradient text clipping the last letter (negative letter-spacing + background-clip) */
@@ -466,22 +412,16 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 /* ---------- LinkedIn links ---------- */
 .btn.btn-li {
   display: inline-flex; align-items: center; gap: 8px;
-  background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.22);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .btn.btn-li svg { flex: none; display: block; }
-.btn.btn-li:hover { background: rgba(255,255,255,.1); border-color: var(--accent); }
 .btn.btn-li:focus-visible, .nav ul a.li-icon:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .contact .contact-actions .btn { margin-top: 8px; }
 .nav ul a.li-icon {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; padding: 0; border-radius: 50%;
-  border: 1.5px solid var(--line); color: var(--muted);
-  background: rgba(255,255,255,.05);
+  width: 34px; height: 34px; padding: 0; color: var(--muted);
 }
 .nav ul a.li-icon::after { display: none; }
-.nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
 @media (max-width: 760px) { .nav-li { display: none; } }
 
 /* ---------- Career progression timeline ---------- */
@@ -489,32 +429,24 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
    --tl-year-size     year numeral size
    --tl-year-offset   nudge the year up (-) / down (+) so its centre sits on the card's top edge
    --tl-gap           space above the cards (line/dots to card top); the year's top half lives here
-   --tl-blur          glass blur strength (px)
-   --tl-glass-a/-b    glass opacity: top-left / bottom-right white alpha (0-1)
-   --tl-reflect       strength of the diagonal reflection on the top-left (0-1)
+   (card glass comes from the shared --glass-* tokens; .career overrides --glass-blur)
    --tl-year-fade     how much of the year stays visible at its very bottom (0-1)
    --tl-year-glow     alpha of the gold glow around the year (0-1)
-   --tl-year-opacity  opacity of the year itself (0-1)
-   --tl-grain         frosted-noise strength (0-1) */
+   --tl-year-opacity  opacity of the year itself (0-1) */
 .career {
   margin-bottom: 48px; --seg: .4667s; /* ~1.4s for the 3 line segments */
   --tl-gap: 100px;
   --tl-year-size: min(clamp(90px, 9vw, 150px), 40cqw); /* never wider than its card */
   --tl-year-offset: 0px; --tl-year-fade: .45;
   --tl-year-glow: .35; --tl-year-opacity: .88;
-  --tl-blur: 6px;
-  --tl-glass-a: .08; --tl-glass-b: .02; --tl-reflect: .07;
-  --tl-grain: .04;
+  --glass-blur: 6px; /* lighter blur so the big years stay visible through the glass */
   --tl-title: #fff; --tl-body: #D3D9E8;
-  --tl-bd-a: rgba(255,255,255,.6); --tl-bd-b: rgba(255,255,255,.08);
-  --tl-shadow: rgba(0,0,0,.55); --tl-text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  --tl-text-shadow: 0 1px 2px rgba(0,0,0,.35);
 }
 @media (prefers-color-scheme: light) {
   .career {
-    --tl-glass-a: .6; --tl-glass-b: .3; --tl-reflect: .35;
     --tl-title: var(--text); --tl-body: var(--muted);
-    --tl-bd-a: rgba(255,255,255,.95); --tl-bd-b: rgba(0,0,0,.08);
-    --tl-shadow: rgba(11,16,32,.25); --tl-text-shadow: none;
+    --tl-text-shadow: none;
   }
 }
 .career { overflow-x: clip; }
@@ -577,36 +509,10 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
   transform: translate3d(var(--tl-x, 0px), var(--tl-y, 0px), 0); transition: transform .35s ease-out; will-change: transform;
 }
 
-/* ---- the glass card ---- */
-.tl-card {
-  position: relative; z-index: 1; height: 100%; padding: 18px 18px 20px; border-radius: var(--radius);
-  background:
-    linear-gradient(135deg, rgba(255,255,255,var(--tl-reflect)) 0%, rgba(255,255,255,0) 45%), /* glass reflection, top-left */
-    linear-gradient(135deg, rgba(255,255,255,var(--tl-glass-a)), rgba(255,255,255,var(--tl-glass-b)));
-  -webkit-backdrop-filter: blur(var(--tl-blur)) saturate(170%); backdrop-filter: blur(var(--tl-blur)) saturate(170%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -18px var(--tl-shadow);
-}
-/* gradient 1px border, brightest top-left */
-.tl-card::before {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-  background: linear-gradient(135deg, var(--tl-bd-a), var(--tl-bd-b) 55%, transparent);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor; mask-composite: exclude;
-}
-/* frosted grain */
-.tl-card::after {
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--tl-grain);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
-}
-/* the three WA.Technology cards: faint gold edge; current role: warmer, brighter, glowing */
-.in-group .tl-card { --tl-bd-b: color-mix(in srgb, var(--accent) 22%, transparent); }
-.is-current .tl-card {
-  --tl-bd-a: color-mix(in srgb, var(--accent) 95%, #fff); --tl-bd-b: color-mix(in srgb, var(--accent) 30%, transparent);
-  background:
-    linear-gradient(135deg, rgba(255,255,255,var(--tl-reflect)) 0%, rgba(255,255,255,0) 45%),
-    linear-gradient(135deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -18px var(--tl-shadow), 0 0 34px -8px color-mix(in srgb, var(--accent) 55%, transparent);
-}
+/* ---- the glass card (look comes from .glass-card; this is layout only) ---- */
+.tl-card { position: relative; z-index: 1; height: 100%; padding: 18px 18px 20px; }
+/* current role: faint gold wash on top of the shared glass */
+.is-current .tl-card { --glass-tint-layer: linear-gradient(135deg, color-mix(in srgb, var(--gold) 8%, transparent), color-mix(in srgb, var(--gold) 2%, transparent)); }
 
 .tl-date { margin: 0 0 8px; font-size: .82rem; font-weight: 600; color: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; text-shadow: var(--tl-text-shadow); }
 .tl-card h4 { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; margin: 0 0 4px; color: var(--tl-title); text-shadow: var(--tl-text-shadow); }
@@ -618,11 +524,6 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 }
 .tl-mobile-label { display: none; }
 
-/* no backdrop-filter support: more opaque card so text stays readable */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .tl-card { background: linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
-  .is-current .tl-card { background: linear-gradient(135deg, rgba(70,58,38,.94), rgba(30,34,52,.94)); }
-}
 
 /* hover: card lifts 6px, the year behind brightens (transform + opacity only) */
 @media (hover: hover) {
@@ -658,7 +559,7 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 }
 
 @media (max-width: 699px) {
-  .career { --tl-blur: 6px; --tl-gap: 46px; --tl-year-size: min(clamp(70px, 22vw, 90px), 40cqw); }
+  .career { --tl-gap: 46px; --tl-year-size: min(clamp(70px, 22vw, 90px), 40cqw); }
   .tl-groups { display: none; }
   .timeline { grid-template-columns: 1fr; gap: 18px; }
   .tl-step { padding: var(--tl-gap) 0 0 36px; }
@@ -683,19 +584,16 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 /* ---------- Tools & stack ---------- */
 .stack { margin-top: 56px; }
 .stack-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 24px; }
-.stack-group { margin-bottom: 22px; }
+.stack-group { margin-bottom: 14px; padding: 18px 22px 20px; }
 .stack-group:last-child { margin-bottom: 0; }
 .stack-label { margin: 0 0 10px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .stack-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
 .chip {
   --icon-size: 20px;
   display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px 9px 13px; border-radius: 999px;
-  background: var(--chip-bg); border: 1px solid var(--line-neutral); color: var(--text-strong); font-size: .95rem; font-weight: 600;
-  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
-  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+  color: var(--text-strong); font-size: .95rem; font-weight: 600;
 }
-.chip:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--text) 45%, transparent); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 20px -10px rgba(255,255,255,.18); }
+.chip:hover { transform: translateY(-2px); }
 /* icon (SVG file used as a mask): soft white by default; on hover it takes the tool's exact brand colour
    (--brand, from the icon data) on a light tile so even very dark brand colours stay visible */
 .chip-icon { position: relative; flex: none; display: block; width: var(--icon-size); height: var(--icon-size); }
@@ -724,53 +622,115 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 @media (prefers-reduced-motion: reduce) { .chip:hover { transform: none; } }
 .stk-anim .stack.in.settled .chip { transition-delay: 0s; }
 
-/* ---------- Shared glass tokens (used by the How I work cards; reuse them elsewhere) ---------- */
+/* =====================================================================
+   SHARED GLASS SYSTEM  -  change the look of EVERY card/chip from here
+   ---------------------------------------------------------------------
+   --glass-bg        fill (white gradient, top-left -> bottom-right)  => opacity
+   --glass-reflect   strength of the diagonal reflection streak
+   --glass-line      border colours (bright top-left -> faint bottom-right)
+   --glass-highlight inset top highlight
+   --glass-shadow    drop shadow under cards
+   --glass-blur      backdrop blur (8px under 700px)
+   --glass-tint      0-1, navy tint under the glass (hero card uses .6)
+   --glass-grain     frosted noise strength
+   --glass-radius    card corner radius (chips are always fully round)
+   --glass-chip-bg / --glass-chip-line   chip fill / border
+   ===================================================================== */
 :root {
-  --glass-blur: 12px;          /* backdrop blur strength */
-  --glass-a: .08;              /* white alpha, top-left of the glass */
-  --glass-b: .025;             /* white alpha, bottom-right of the glass */
-  --glass-reflect: .055;       /* diagonal reflection strength */
-  --glass-grain: .03;          /* frosted noise strength */
-  --glass-glow-rgb: 234,179,8; /* glow colour (gold) as r,g,b */
-  --glass-glow: .12;           /* glow strength around highlighted boxes */
+  --glass-bg: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
+  --glass-reflect: .055;
+  --glass-line: linear-gradient(135deg, rgba(255,255,255,.65), rgba(255,255,255,.14) 45%, rgba(255,255,255,.05) 75%, rgba(255,255,255,.14));
+  --glass-highlight: inset 0 1px 0 rgba(255,255,255,.25);
+  --glass-shadow: 0 12px 40px rgba(0,0,0,.35);
+  --glass-blur: 12px;
+  --glass-tint: 0;
+  --glass-grain: .03;
+  --glass-radius: var(--radius);
+  --glass-chip-bg: color-mix(in srgb, var(--text) 6%, transparent);
+  --glass-chip-line: color-mix(in srgb, var(--text) 14%, transparent);
+  --glass-glow-rgb: 234,179,8; /* glow colour (gold) as r,g,b, used by the Result boxes */
+  --glass-glow: .12;
 }
-@media (max-width: 900px) { :root { --glass-blur: 8px; } }
+@media (max-width: 699px) { :root { --glass-blur: 8px; } }
 
-/* ---------- How I work (case studies) ---------- */
-#how-i-work { overflow-x: clip; }
-.cases {
-  position: relative; isolation: isolate; width: 100%;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch;
-}
-/* soft colour orbs behind the row so the glass has something to refract */
-.cases::before, .cases::after {
-  content: ""; position: absolute; z-index: -1; width: 300px; height: 300px; border-radius: 50%; pointer-events: none;
-  filter: blur(60px);
-}
-.cases::before { left: -60px; top: -50px; background: radial-gradient(circle, rgba(242,184,75,.9), rgba(242,184,75,0) 70%); opacity: .28; }
-.cases::after  { right: -60px; bottom: -60px; background: radial-gradient(circle, rgba(129,140,248,.9), rgba(129,140,248,0) 70%); opacity: .3; }
-
-.case {
-  position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: var(--radius);
+.glass-card {
+  position: relative; border-radius: var(--glass-radius);
   background:
+    var(--glass-tint-layer, linear-gradient(transparent, transparent)),
     linear-gradient(135deg, rgba(255,255,255,var(--glass-reflect)) 0%, rgba(255,255,255,0) 40%),
-    linear-gradient(135deg, rgba(255,255,255,var(--glass-a)), rgba(255,255,255,var(--glass-b)));
+    var(--glass-bg),
+    rgba(11,16,32,var(--glass-tint));
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%); backdrop-filter: blur(var(--glass-blur)) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 18px 40px -20px rgba(0,0,0,.55);
-  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
-/* 1px gradient border, brightest top-left (brightens on hover via opacity) */
-.case::before {
+.ai-list li.glass-card { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--accent-2) 70%, transparent), var(--glass-highlight), var(--glass-shadow); }
+/* 1px gradient border, brightest top-left (brightens on hover) */
+.glass-card::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .7;
-  background: linear-gradient(135deg, rgba(255,255,255,.65), rgba(255,255,255,.08) 55%, rgba(255,255,255,.02));
+  background: var(--glass-line);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor; mask-composite: exclude;
   transition: opacity .25s ease;
 }
 /* frosted grain */
-.case::after {
+.glass-card::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--glass-grain);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+@media (hover: hover) { .glass-card:hover::before { opacity: 1; } }
+
+/* small items: same glass, no backdrop-filter (keeps the page fast) */
+.glass-chip {
+  background: var(--glass-chip-bg); border: 1px solid var(--glass-chip-line); border-radius: 999px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.18);
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.glass-chip:hover {
+  background: color-mix(in srgb, var(--text) 11%, transparent);
+  border-color: color-mix(in srgb, var(--text) 38%, transparent);
+}
+.glass-chip:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+
+/* no backdrop-filter support: slightly more opaque card so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-card { background: var(--glass-tint-layer, linear-gradient(transparent, transparent)), linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --glass-bg: linear-gradient(135deg, rgba(255,255,255,.6), rgba(255,255,255,.35));
+    --glass-reflect: .4;
+    --glass-line: linear-gradient(135deg, rgba(255,255,255,.95), rgba(0,0,0,.08) 55%, rgba(0,0,0,.02));
+    --glass-shadow: 0 12px 40px rgba(11,16,32,.18);
+  }
+}
+
+/* ---- panels that wrap content ---- */
+.job-body { padding: 24px 28px 26px; }
+.job-body header { margin-bottom: 14px; }
+.skill-grid > div { padding: 22px 24px 24px; }
+.skill-grid { gap: 20px 24px; }
+.contact-panel { max-width: 780px; margin-inline: auto; padding: 48px 32px; }
+
+/* ---- soft colour orbs behind sections that hold glass (transform-only drift) ---- */
+.has-orbs { position: relative; overflow: hidden; isolation: isolate; }
+.has-orbs::before, .has-orbs::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none; border-radius: 50%;
+  width: clamp(300px, 36vw, 480px); aspect-ratio: 1; filter: blur(100px); will-change: transform;
+}
+.orbs-a::before { left: -8%;  top: -4%;    background: radial-gradient(circle, #6366F1, transparent 70%); opacity: .18; animation: orb-drift-1 30s ease-in-out infinite alternate; }
+.orbs-a::after  { right: -8%; bottom: -6%; background: radial-gradient(circle, #2DD4BF, transparent 70%); opacity: .15; animation: orb-drift-2 34s ease-in-out infinite alternate; }
+.orbs-b::before { right: -8%; top: -4%;    background: radial-gradient(circle, #2DD4BF, transparent 70%); opacity: .15; animation: orb-drift-2 28s ease-in-out infinite alternate; }
+.orbs-b::after  { left: -8%;  bottom: -6%; background: radial-gradient(circle, #F2B84B, transparent 70%); opacity: .12; animation: orb-drift-1 32s ease-in-out infinite alternate; }
+@keyframes orb-drift-1 { to { transform: translate(60px, 40px) scale(1.1); } }
+@keyframes orb-drift-2 { to { transform: translate(-50px, -36px) scale(1.08); } }
+/* ---------- How I work (case studies) ---------- */
+.cases {
+  position: relative; isolation: isolate; width: 100%;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch;
+}
+.case {
+  position: relative; display: flex; flex-direction: column; padding: 24px;
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
 }
 .case-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .case-icon {
@@ -798,19 +758,12 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 .case-result dd { color: #fff; font-weight: 600; }
 
 @media (prefers-color-scheme: light) {
-  :root { --glass-a: .6; --glass-b: .35; --glass-reflect: .4; }
   .case h3, .case-result dd { color: var(--text); }
   .case-row dd { color: var(--muted); }
-  .case::before { background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(0,0,0,.08) 55%, rgba(0,0,0,.02)); }
-}
-/* no backdrop-filter support: slightly more opaque card so text stays readable */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .case { background: linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
 }
 
 @media (hover: hover) {
   .case:hover { transform: translateY(-6px); }
-  .case:hover::before { opacity: 1; }
   .case:hover .case-icon::after { opacity: 1; }
 }
 
@@ -884,18 +837,8 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 .hero-actions .btn.btn-cv { transition: transform .22s ease-out, box-shadow .22s ease-out; }
 .hero-actions .btn.btn-cv:active { box-shadow: 0 6px 14px -8px rgba(56, 189, 248, .7), inset 0 1px 0 rgba(255,255,255,.45); }
 
-/* See experience + LinkedIn: matching outline buttons */
-.hero-actions .btn:not(.primary):not(.btn-cv) {
-  color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent);
-  border-color: color-mix(in srgb, var(--text) 26%, transparent);
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-.hero-actions .btn:not(.primary):not(.btn-cv):hover {
-  background: color-mix(in srgb, var(--text) 10%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--text));
-  box-shadow: 0 10px 24px -14px rgba(0,0,0,.6);
-}
-.hero-actions .btn:not(.primary):not(.btn-cv):active { box-shadow: 0 4px 10px -8px rgba(0,0,0,.6); }
+/* See experience + LinkedIn: glass-chip buttons (look from .glass-chip) */
+.hero-actions .btn:not(.primary):not(.btn-cv) { color: var(--text); }
 .hero-actions .btn-arrow { display: inline-block; transition: transform .22s ease-out; }
 .hero-actions .btn:hover .btn-arrow { transform: translateX(4px); }
 .hero-actions .btn-li:hover svg { transform: scale(1.1); }
@@ -911,8 +854,7 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 .nav ul a.li-icon svg { width: 20px; height: 20px; display: block; }
 .nav-li + .nav-li { margin-left: -11px; } /* ~11px between the two icon buttons (list gap is 22px) */
 .nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible {
-  color: var(--accent); border-color: var(--accent); transform: translateY(-2px);
-  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  color: var(--text-strong); transform: translateY(-2px);
 }
 .nav ul a.li-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 /* CSS-only tooltip */
@@ -1020,35 +962,18 @@ a { color: var(--accent-2); }
 .eyebrow { color: var(--text-muted); }
 .logo-text b { color: var(--text-strong); }
 .stat-grid strong { color: var(--text-strong); }
-.stat-grid li:hover { background: var(--chip-bg); }
 .badge { background: var(--chip-bg); color: var(--text-strong); box-shadow: inset 0 0 0 1px var(--line-neutral); }
-.dates { background: var(--chip-bg); color: var(--text-strong); box-shadow: inset 0 0 0 1px var(--line-neutral); }
 .job li::marker { color: var(--text-muted); }
 #experience .job::before { background: var(--text-muted); box-shadow: 0 0 0 2px var(--text-muted); }
 
-/* chips and tags: neutral glass */
-.tags span, .alt .tags span { background: var(--chip-bg); border-color: var(--line-neutral); color: var(--text-strong); }
-.tags span:hover { background: color-mix(in srgb, var(--text) 12%, transparent); color: var(--text-strong); border-color: color-mix(in srgb, var(--text) 40%, transparent); }
-
-/* AI cards: one single soft teal top border */
-.ai-list li, .ai-list li:nth-child(even) { border-top-color: color-mix(in srgb, var(--accent-2) 70%, transparent); }
-
 /* buttons and nav icons: no gold on hover or focus */
-.btn.btn-li:hover, .hero-actions .btn:not(.primary):not(.btn-cv):hover {
-  border-color: color-mix(in srgb, var(--text) 60%, transparent); background: color-mix(in srgb, var(--text) 12%, transparent);
-}
 .hero-actions .btn:focus-visible, .btn.btn-li:focus-visible, .nav ul a.li-icon:focus-visible { outline-color: var(--focus); }
 .hero-actions .btn.primary:focus-visible, .btn.primary:focus-visible, .nav ul li:last-child a:focus-visible { outline-color: var(--gold); }
-.nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible {
-  color: var(--text-strong); border-color: color-mix(in srgb, var(--text) 60%, transparent); background: color-mix(in srgb, var(--text) 12%, transparent);
-}
 
 /* At a glance card: very soft warm glow instead of a strong gold tint */
 .orb.o1 { opacity: .3; }
-.hero-card { box-shadow: 0 20px 60px rgba(0,0,0,.45), 0 30px 70px -30px rgba(242,184,75,.10), inset 0 1px 0 rgba(255,255,255,.35), inset 0 -12px 24px -14px rgba(255,255,255,.12); }
 
 /* How I work */
-.cases::before { opacity: .12; }
 .case-icon { color: color-mix(in srgb, var(--text) 85%, transparent); background: var(--chip-bg); border-color: var(--line-neutral); transition: color .25s ease, border-color .25s ease; }
 .case:hover .case-icon { color: var(--gold); border-color: color-mix(in srgb, var(--gold) 45%, transparent); }
 .case-result dt { color: var(--text-muted); }
@@ -1073,14 +998,6 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 .tl-group::after { border-color: color-mix(in srgb, var(--text) 28%, transparent); opacity: 1; }
 .tl-group-wa::after { box-shadow: none; }
 .tl-mobile-label { color: var(--text-muted); }
-.in-group .tl-card { --tl-bd-b: rgba(255,255,255,.08); }
-.is-current .tl-card {
-  --tl-bd-a: rgba(255,255,255,.8); --tl-bd-b: rgba(255,255,255,.1);
-  background:
-    linear-gradient(135deg, rgba(255,255,255,var(--tl-reflect)) 0%, rgba(255,255,255,0) 45%),
-    linear-gradient(135deg, color-mix(in srgb, var(--gold) 8%, transparent), color-mix(in srgb, var(--gold) 2%, transparent));
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -18px var(--tl-shadow);
-}
 .tl-year { filter: drop-shadow(0 0 30px rgba(255,255,255,.06)); }
 .tl-year-num {
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--text) 32%, transparent), color-mix(in srgb, var(--text) 8%, transparent));
