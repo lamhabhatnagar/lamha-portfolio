@@ -22,7 +22,8 @@
   --glow: rgba(242, 184, 75, .10);
   --shadow: 0 14px 34px -14px rgba(0, 0, 0, .7);
   --radius: 14px;
-  --max: 1080px;
+  --content-max: 1200px;                      /* max width of all page content */
+  --page-gutter: clamp(20px, 4vw, 48px);      /* space between content and screen edge */
   --serif: "Sora", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
 }
@@ -60,7 +61,7 @@ ul { margin: 0; padding: 0; }
 h1, h2, h3 { line-height: 1.15; margin: 0; }
 p { margin: 0 0 1rem; }
 
-.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.container { width: min(100% - 2 * var(--page-gutter), var(--content-max)); margin-inline: auto; }
 
 .skip {
   position: absolute; left: -999px; top: 8px;
@@ -79,7 +80,7 @@ p { margin: 0 0 1rem; }
   border-bottom: 1px solid var(--line);
 }
 .nav {
-  max-width: var(--max); margin: 0 auto; padding: 14px 24px;
+  width: min(100% - 2 * var(--page-gutter), var(--content-max)); margin-inline: auto; padding: 14px 0;
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
 }
 .logo {
@@ -165,7 +166,7 @@ p { margin: 0 0 1rem; }
 }
 .two-col { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
 .two-col h2 { margin: 0; }
-.prose p { max-width: 42rem; }
+.prose p { max-width: 65ch; }
 
 
 /* ---------- Jobs ---------- */
@@ -179,7 +180,7 @@ p { margin: 0 0 1rem; }
   background: var(--accent-soft); padding: 4px 12px; border-radius: 999px;
   align-self: flex-start; margin: 0; white-space: nowrap;
 }
-.job ul { padding-left: 1.2rem; max-width: 52rem; }
+.job ul { padding-left: 1.2rem; max-width: 75ch; }
 .job li { margin-bottom: 10px; }
 .job li::marker { color: var(--accent); }
 
@@ -210,7 +211,7 @@ p { margin: 0 0 1rem; }
 
 /* ---------- Footer ---------- */
 .site-footer { padding: 28px 0; font-size: .9rem; color: var(--muted); }
-.site-footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .site-footer p { margin: 0; }
 
 /* ---------- Polish layer ---------- */
@@ -424,6 +425,9 @@ p { margin: 0 0 1rem; }
   .stat-grid li:nth-child(2n) { border-right: 0; }
   .stat-grid li:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
   .stat-grid li:nth-last-child(-n+2) { border-bottom: 0; }
+}
+@media (max-width: 1099px) { .ai-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
   .two-col, .skill-grid, .ai-list { grid-template-columns: 1fr; }
   .two-col { gap: 16px; }
 }
@@ -653,7 +657,7 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
   .tl-step:hover .tl-card { transform: none !important; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 699px) {
   .career { --tl-blur: 6px; --tl-gap: 46px; --tl-year-size: min(clamp(70px, 22vw, 90px), 40cqw); }
   .tl-groups { display: none; }
   .timeline { grid-template-columns: 1fr; gap: 18px; }
@@ -666,6 +670,14 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
   .tl-anim .drawn .tl-step::before { transform: scaleY(1); }
   .tl-anim .tl-card, .tl-anim .tl-year { transform: translateX(-14px); }
   .tl-mobile-label { display: block; margin: 0 0 10px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); }
+}
+
+/* Career progression, 700-1099px: 2x2 grid */
+@media (min-width: 700px) and (max-width: 1099px) {
+  .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tl-groups { display: none; }
+  .tl-step:nth-child(even)::before { display: none; } /* no connector off the end of a row */
+  .tl-mobile-label { display: block; margin: 0 0 10px; font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 }
 
 /* ---------- Tools & stack ---------- */
@@ -809,7 +821,8 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 @media (hover: hover) { .case-anim .cases.in .case:hover { transform: translateY(-6px); transition-delay: 0s; } }
 @media (prefers-reduced-motion: reduce) { .case:hover { transform: none !important; } }
 
-@media (max-width: 900px) {
+@media (max-width: 1099px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 699px) {
   .cases { grid-template-columns: minmax(0, 1fr); }
   .cases::before, .cases::after { width: 220px; height: 220px; }
 }
