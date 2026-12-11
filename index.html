@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -275,6 +275,45 @@
             <p class="tags"><span>Process Improvement</span><span>SOPs &amp; Knowledge Base</span><span>Automation</span><span>Alerting &amp; Monitoring</span><span>Prompt Engineering</span><span>Generative AI</span></p>
           </div>
         </div>
+
+        <div class="stack" aria-labelledby="stack-title">
+          <h3 class="stack-title" id="stack-title">Tools &amp; stack</h3>
+          <div class="stack-group">
+            <h4 class="stack-label">Support &amp; workflow</h4>
+            <ul class="stack-list" aria-label="Support &amp; workflow">
+              <li class="chip" style="--i:0"><span class="chip-mono" aria-hidden="true">J</span><span class="chip-name">JIRA Service Desk</span></li>
+              <li class="chip" style="--i:1"><span class="chip-mono" aria-hidden="true">C</span><span class="chip-name">Confluence</span></li>
+              <li class="chip" style="--i:2"><span class="chip-mono" aria-hidden="true">Z</span><span class="chip-name">Zendesk</span></li>
+              <li class="chip" style="--i:3"><span class="chip-mono" aria-hidden="true">S</span><span class="chip-name">Slack</span></li>
+              <li class="chip" style="--i:4"><span class="chip-mono" aria-hidden="true">M</span><span class="chip-name">Microsoft Teams</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4 class="stack-label">Monitoring &amp; reporting</h4>
+            <ul class="stack-list" aria-label="Monitoring &amp; reporting">
+              <li class="chip" style="--i:5"><span class="chip-mono" aria-hidden="true">G</span><span class="chip-name">Grafana</span></li>
+              <li class="chip" style="--i:6"><span class="chip-mono" aria-hidden="true">N</span><span class="chip-name">New Relic</span></li>
+              <li class="chip" style="--i:7"><span class="chip-mono" aria-hidden="true">T</span><span class="chip-name">Tableau</span></li>
+              <li class="chip" style="--i:8"><span class="chip-mono" aria-hidden="true">E</span><span class="chip-name">Excel</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4 class="stack-label">AI</h4>
+            <ul class="stack-list" aria-label="AI">
+              <li class="chip" style="--i:9"><span class="chip-mono" aria-hidden="true">C</span><span class="chip-name">ChatGPT</span></li>
+              <li class="chip" style="--i:10"><span class="chip-mono" aria-hidden="true">C</span><span class="chip-name">Claude</span></li>
+              <li class="chip" style="--i:11"><span class="chip-mono" aria-hidden="true">G</span><span class="chip-name">Gemini</span></li>
+            </ul>
+          </div>
+          <div class="stack-group">
+            <h4 class="stack-label">Ways of working</h4>
+            <ul class="stack-list" aria-label="Ways of working">
+              <li class="chip" style="--i:12"><span class="chip-mono" aria-hidden="true">I</span><span class="chip-name">ITIL</span></li>
+              <li class="chip" style="--i:13"><span class="chip-mono" aria-hidden="true">A</span><span class="chip-name">Agile</span></li>
+              <li class="chip" style="--i:14"><span class="chip-mono" aria-hidden="true">K</span><span class="chip-name">Kanban</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -354,6 +393,19 @@
         });
       }, { threshold: 0.15 });
       io.observe(list);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      var box = document.querySelector('.stack');
+      if (!box || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('stk-anim');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('in'); io.disconnect(); setTimeout(function () { box.classList.add('settled'); }, 1400); } });
+      }, { threshold: 0.15 });
+      io.observe(box);
     })();
   </script>
 </body>
