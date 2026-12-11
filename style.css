@@ -284,13 +284,6 @@ p { margin: 0 0 1rem; }
 }
 .float-cta:hover { transform: translateY(-3px); }
 
-/* Scroll reveal (progressive: only where supported) */
-@supports (animation-timeline: view()) {
-  .job, .skill-grid > div, .about .prose, .prose {
-    animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
-  }
-  @keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
-}
 
 /* Logo */
 .logo { display: inline-flex; align-items: center; gap: 12px; }
@@ -513,7 +506,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 /* hover: card lifts 6px, the year behind brightens (transform + opacity only) */
 @media (hover: hover) {
   .tl-card { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
-  .tl-step:hover .tl-card { transform: translateY(-6px); transition-delay: 0s; }
+  .tl-step:hover .tl-card { transform: translateY(-4px); transition-delay: 0s; }
   .tl-step:hover .tl-year { opacity: 1; }
 }
 
@@ -536,7 +529,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .tl-anim .drawn.settled .tl-card { transition: transform .3s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
 .tl-anim .drawn.settled .tl-year { transition: opacity .3s ease; transition-delay: 0s; }
 @media (hover: hover) {
-  .tl-anim .drawn .tl-step:hover .tl-card { transform: translateY(-6px); transition-delay: 0s; }
+  .tl-anim .drawn .tl-step:hover .tl-card { transform: translateY(-4px); transition-delay: 0s; }
   .tl-anim .drawn .tl-step:hover .tl-year { opacity: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -596,16 +589,12 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .chip.has-brand:hover .chip-icon::after { opacity: 1; }
 /* Confluence, Slack, Zendesk: show the real full-colour logo on hover */
 .chip.has-color:hover .chip-icon::before { -webkit-mask: none; mask: none; background: var(--icon-color) center / contain no-repeat; }
-.stk-anim .chip { opacity: 0; transform: translateY(12px); }
-.stk-anim .stack.in .chip { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .2s ease; transition-delay: calc(var(--i) * 40ms), calc(var(--i) * 40ms), 0s, 0s; }
-.stk-anim .stack.in .chip:hover { transform: translateY(-2px); transition-delay: 0s; }
 @media (max-width: 560px) {
   .stack { margin-top: 40px; }
   .stack-list { gap: 8px; }
   .chip { --icon-size: 18px; padding: 7px 12px 7px 10px; font-size: .85rem; }
 }
 @media (prefers-reduced-motion: reduce) { .chip:hover { transform: none; } }
-.stk-anim .stack.in.settled .chip { transition-delay: 0s; }
 
 /* =====================================================================
    SHARED GLASS SYSTEM  -  change the look of EVERY card/chip from here
@@ -641,6 +630,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .glass-card {
   position: relative; border-radius: var(--glass-radius);
   background:
+    radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,var(--spot-a, 0)), transparent 70%), /* cursor spotlight (.spotlight) */
     var(--glass-tint-layer, linear-gradient(transparent, transparent)),
     linear-gradient(135deg, rgba(255,255,255,var(--glass-reflect)) 0%, rgba(255,255,255,0) 40%),
     var(--glass-bg),
@@ -677,7 +667,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 
 /* no backdrop-filter support: slightly more opaque card so text stays readable */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-card { background: var(--glass-tint-layer, linear-gradient(transparent, transparent)), linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
+  .glass-card { background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,var(--spot-a, 0)), transparent 70%), var(--glass-tint-layer, linear-gradient(transparent, transparent)), linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
 }
 @media (prefers-color-scheme: light) {
   :root {
@@ -747,16 +737,9 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 }
 
 @media (hover: hover) {
-  .case:hover { transform: translateY(-6px); }
   .case:hover .case-icon::after { opacity: 1; }
 }
 
-/* fade-in on scroll, staggered (transform + opacity only) */
-.case-anim .case { opacity: 0; transform: translateY(18px); }
-.case-anim .cases.in .case { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 120ms); }
-.case-anim .cases.in.settled .case { transition: transform .25s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
-@media (hover: hover) { .case-anim .cases.in .case:hover { transform: translateY(-6px); transition-delay: 0s; } }
-@media (prefers-reduced-motion: reduce) { .case:hover { transform: none !important; } }
 
 @media (max-width: 1099px) { .cases { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) {
@@ -1002,18 +985,7 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   -webkit-text-stroke: 1.5px color-mix(in srgb, var(--gold) 60%, transparent);
 }
 
-/* ---------- AI cards: reveal, top line, spotlight, step numbers ----------
-   Tuning knobs (on #ai):
-   --ai-stagger   delay between cards (110ms; 70ms under 700px)
-   --ai-dur       card reveal duration
-   --ai-lead      pause before the first card (after the heading starts fading in)
-   --ai-head-dur  heading fade duration
-   --ai-bar-dur / --ai-bar-delay   top line draw time / extra delay after the card starts */
-#ai {
-  --ai-stagger: 110ms; --ai-dur: 650ms; --ai-lead: 150ms; --ai-head-dur: 400ms;
-  --ai-bar-dur: 700ms; --ai-bar-delay: 200ms; --ai-ease: cubic-bezier(.22, 1, .36, 1);
-}
-@media (max-width: 699px) { #ai { --ai-stagger: 70ms; } }
+/* ---------- AI cards: top line + step numbers (reveal / spotlight come from the shared system) ---------- */
 .ai-list li { padding: 22px 22px 24px; }
 .ai-list li > h3, .ai-list li > p { position: relative; z-index: 1; }
 .ai-list h3 { padding-right: 2.2rem; }
@@ -1025,29 +997,61 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   position: absolute; top: 20px; right: 22px; z-index: 1; pointer-events: none;
   font-size: .75rem; letter-spacing: .1em; color: var(--text-muted); opacity: .6; font-variant-numeric: tabular-nums;
 }
-.ai-spot {
-  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.12), transparent 70%);
-  transition: opacity .25s ease-out;
+/* =====================================================================
+   SHARED REVEAL + SPOTLIGHT SYSTEM (one set of knobs for the whole site)
+   --reveal-duration   card/paragraph reveal time          (650ms)
+   --reveal-stagger    delay between items in a group      (110ms; 70ms under 700px)
+   --reveal-distance   how far items slide up              (28px)
+   --reveal-blur       starting blur                       (6px; removed after the animation)
+   --reveal-ease       easing curve
+   --reveal-lead       pause between the heading and the first item (150ms)
+   --reveal-head-duration  heading fade                    (400ms)
+   --reveal-bar-duration / --reveal-bar-delay  AI top line draw time / extra delay
+   ===================================================================== */
+:root {
+  --reveal-duration: 650ms; --reveal-stagger: 110ms; --reveal-distance: 28px; --reveal-blur: 6px;
+  --reveal-ease: cubic-bezier(.22, 1, .36, 1); --reveal-lead: 150ms; --reveal-head-duration: 400ms;
+  --reveal-bar-duration: 700ms; --reveal-bar-delay: 200ms;
 }
+@media (max-width: 699px) { :root { --reveal-stagger: 70ms; } }
+@property --spot-a { syntax: "<number>"; inherits: false; initial-value: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* hidden start state: only exists once JS has added .js to <html> */
+  .js [data-reveal-group]:not(.is-in) [data-reveal=""], .js [data-reveal-group][data-reveal=""]:not(.is-in) {
+    opacity: 0; transform: translateY(var(--reveal-distance)); filter: blur(var(--reveal-blur));
+  }
+  .js [data-reveal-group]:not(.is-in) [data-reveal="head"], .js [data-reveal-group][data-reveal="head"]:not(.is-in),
+  .js [data-reveal-group]:not(.is-in) [data-reveal="late"] { opacity: 0; }
+  .js [data-reveal-group]:not(.is-in) [data-reveal="chip"] { opacity: 0; transform: translateY(8px); }
+  .js [data-reveal-group]:not(.is-in) .ai-bar { transform: scaleX(0); }
+
+  /* entrance (until the item reports it is done; then its own hover transitions take over) */
+  .js .is-in [data-reveal=""]:not(.rv-done), .js .is-in[data-reveal=""]:not(.rv-done) {
+    transition: opacity var(--reveal-duration) var(--reveal-ease), transform var(--reveal-duration) var(--reveal-ease), filter var(--reveal-duration) var(--reveal-ease);
+    transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger));
+  }
+  .js .is-in [data-reveal="head"]:not(.rv-done), .js .is-in[data-reveal="head"]:not(.rv-done) {
+    transition: opacity var(--reveal-head-duration) ease-out; transition-delay: 0s;
+  }
+  .js .is-in [data-reveal="late"]:not(.rv-done) {
+    transition: opacity 500ms ease-out;
+    transition-delay: calc(var(--reveal-lead) + var(--pi, 0) * var(--reveal-stagger) + 350ms);
+  }
+  .js .is-in [data-reveal="chip"]:not(.rv-done) {
+    transition: opacity 350ms ease-out, transform 350ms ease-out;
+    transition-delay: calc(var(--reveal-lead) + var(--pi, 0) * var(--reveal-stagger) + 150ms + var(--ci, 0) * min(25ms, calc(400ms / var(--cn, 1))));
+  }
+  .js .is-in .ai-bar {
+    transition: transform var(--reveal-bar-duration) ease-out;
+    transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--reveal-bar-delay));
+  }
+  .js .rv-instant [data-reveal], .js .rv-instant[data-reveal], .js .rv-instant .ai-bar { transition: none !important; transition-delay: 0s !important; }
+}
+
+/* spotlight + 4px lift on every glass card with .spotlight (mouse devices only) */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .ai-list li { transition: transform .25s ease-out; }
-  .ai-list li:hover, .ai-anim #ai.in .ai-list li:hover { transform: translateY(-4px); transition-delay: 0s; }
-  .ai-list li:hover .ai-spot { opacity: 1; }
+  .spotlight { transition: transform 250ms ease-out, --spot-a 250ms ease-out; }
+  .spotlight:hover { transform: translateY(-4px); --spot-a: .12; }
+  .spotlight:hover::before { opacity: 1; }
 }
-/* scroll reveal: hidden start state exists only once JS has added .ai-anim */
-.ai-anim #ai h2 { opacity: 0; }
-.ai-anim #ai.in h2 { opacity: 1; transition: opacity var(--ai-head-dur) ease-out; }
-.ai-anim #ai .ai-list li { opacity: 0; transform: translateY(28px); filter: blur(6px); }
-.ai-anim #ai .ai-bar { transform: scaleX(0); }
-.ai-anim #ai.in .ai-list li {
-  opacity: 1; transform: none; filter: none;
-  transition: opacity var(--ai-dur) var(--ai-ease), transform var(--ai-dur) var(--ai-ease), filter var(--ai-dur) var(--ai-ease);
-  transition-delay: calc(var(--ai-lead) + var(--i) * var(--ai-stagger));
-}
-.ai-anim #ai.in .ai-bar {
-  transform: scaleX(1); transition: transform var(--ai-bar-dur) ease-out;
-  transition-delay: calc(var(--ai-lead) + var(--i, 0) * var(--ai-stagger) + var(--ai-bar-delay));
-}
-/* after the entrance: no stagger delay, so hover reacts at once */
-.ai-anim #ai.in.settled .ai-list li { transition: transform .25s ease-out; transition-delay: 0s; }
