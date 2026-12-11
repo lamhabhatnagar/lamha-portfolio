@@ -160,15 +160,6 @@ p { margin: 0 0 1rem; }
 .two-col h2 { margin: 0; }
 .prose p { max-width: 42rem; }
 
-/* ---------- Cards ---------- */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.card {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: var(--radius); padding: 28px;
-}
-.card h3 { font-size: 1rem; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
-.card .big { font-family: var(--serif); font-size: 2.2rem; line-height: 1.1; color: var(--accent); margin-bottom: 12px; }
-.card p:last-child { margin: 0; color: var(--muted); font-size: .98rem; }
 
 /* ---------- Jobs ---------- */
 .job { padding: 32px 0; border-top: 1px solid var(--line); }
@@ -317,10 +308,6 @@ p { margin: 0 0 1rem; }
 .stat-grid li { transition: background .2s ease; }
 .stat-grid li:hover { background: var(--accent-soft); }
 
-/* Cards */
-.card { position: relative; overflow: hidden; box-shadow: var(--shadow); transition: transform .25s ease; }
-.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
-.card:hover { transform: translateY(-6px); }
 
 /* Timeline */
 #experience .job { position: relative; margin-left: 14px; padding-left: 32px; border-top: 0; border-left: 2px solid var(--line); }
@@ -354,7 +341,7 @@ p { margin: 0 0 1rem; }
 
 /* Scroll reveal (progressive: only where supported) */
 @supports (animation-timeline: view()) {
-  .card, .job, .ai-list li, .skill-grid > div, .about .prose, .prose {
+  .job, .ai-list li, .skill-grid > div, .about .prose, .prose {
     animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
   }
   @keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
@@ -430,7 +417,7 @@ p { margin: 0 0 1rem; }
   .stat-grid li:nth-child(2n) { border-right: 0; }
   .stat-grid li:nth-last-child(-n+4) { border-bottom: 1px solid var(--line); }
   .stat-grid li:nth-last-child(-n+2) { border-bottom: 0; }
-  .two-col, .cards, .skill-grid, .ai-list { grid-template-columns: 1fr; }
+  .two-col, .skill-grid, .ai-list { grid-template-columns: 1fr; }
   .two-col { gap: 16px; }
 }
 @media (max-width: 560px) {
@@ -449,7 +436,7 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- Midnight & Gold overrides ---------- */
-h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-spacing: -.01em; }
+h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01em; }
 .hero h1 { letter-spacing: -.035em; font-weight: 800; }
 .site-header { background: color-mix(in srgb, var(--bg) 82%, transparent); }
 .blob.b2 { background: color-mix(in srgb, var(--accent-2) 20%, transparent); }
@@ -460,7 +447,6 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 .langs { color: #B8C0D4; opacity: 1; }
 .dates { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 .badge { background: color-mix(in srgb, var(--accent) 14%, transparent); }
-.card::before { background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
 
 /* Fix: gradient text clipping the last letter (negative letter-spacing + background-clip) */
 .grad { display: inline-block; padding: 0 .12em .08em 0; margin-right: -.12em; }
@@ -915,3 +901,8 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 .hero-actions .btn.primary svg { transition: transform .2s ease-out; }
 .hero-actions .btn.primary:hover svg { transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: reduce) { .hero-actions .btn.primary:hover svg { transform: none; } }
+
+/* How I work: key figures in the Result boxes */
+.case-result dd { font-weight: 500; color: #E6EAF3; }
+.case-result dd strong { font-weight: 800; color: #fff; }
+@media (prefers-color-scheme: light) { .case-result dd, .case-result dd strong { color: var(--text); } }
