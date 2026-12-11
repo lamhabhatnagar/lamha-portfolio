@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -149,17 +149,34 @@
 
         <div class="career" aria-labelledby="career-title">
           <h3 class="career-title" id="career-title">Career progression</h3>
+          <div class="tl-groups" aria-hidden="true">
+            <span class="tl-group tl-group-prev">NTT Data</span>
+            <span class="tl-group tl-group-wa">WA.Technology &middot; 8 years &middot; 3 roles</span>
+          </div>
           <ol class="timeline">
             <li class="tl-step" style="--i:0">
+              <span class="tl-year" aria-hidden="true">2014</span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
+                <p class="tl-date">Sep 2014 &ndash; Apr 2018</p>
+                <h4>Account Manager, Receivable Payment Collections</h4>
+                <p class="tl-org">NTT Data (formerly Dell International Services), Noida</p>
+                <p class="tl-line">US healthcare accounts receivable.</p>
+              </div>
+            </li>
+            <li class="tl-step in-group" style="--i:1">
+              <span class="tl-year" aria-hidden="true">2019</span>
+              <span class="tl-dot" aria-hidden="true"></span>
+              <div class="tl-card">
+                <p class="tl-mobile-label" aria-hidden="true">WA.Technology &middot; 8 years &middot; 3 roles</p>
                 <p class="tl-date">Jan 2019 &ndash; Aug 2022</p>
                 <h4>Product Support Engineer</h4>
                 <p class="tl-org">WA.Technology</p>
                 <p class="tl-line">L1/L2 support for casino operators and game-provider integrations.</p>
               </div>
             </li>
-            <li class="tl-step" style="--i:1">
+            <li class="tl-step in-group" style="--i:2">
+              <span class="tl-year" aria-hidden="true">2022</span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
                 <p class="tl-date">Sep 2022 &ndash; Oct 2026</p>
@@ -168,22 +185,14 @@
                 <p class="tl-line">Led the technical support team (14 people), owned incident management, escalations, SLAs and process improvement.</p>
               </div>
             </li>
-            <li class="tl-step is-current" style="--i:2" aria-current="step">
+            <li class="tl-step in-group is-current" style="--i:3" aria-current="step">
+              <span class="tl-year" aria-hidden="true">2026</span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
                 <p class="tl-date">Oct 2026 &ndash; Present <span class="tl-badge">Current</span></p>
                 <h4>Technical Product &amp; Client Success Manager, iGaming Services</h4>
                 <p class="tl-org">WA.Technology</p>
                 <p class="tl-line">Owns the casino aggregator product life cycle from staging to production: QA/UAT, release readiness, go-live and client success.</p>
-              </div>
-            </li>
-            <li class="tl-step" style="--i:3">
-              <span class="tl-dot" aria-hidden="true"></span>
-              <div class="tl-card">
-                <p class="tl-date">Sep 2014 &ndash; Apr 2018</p>
-                <h4>Account Manager, Receivable Payment Collections</h4>
-                <p class="tl-org">NTT Data (formerly Dell International Services), Noida</p>
-                <p class="tl-line">US healthcare accounts receivable.</p>
               </div>
             </li>
           </ol>
@@ -307,17 +316,17 @@
 
   <script>
     (function () {
-      var steps = document.querySelectorAll('.tl-step');
-      if (!steps.length) return;
+      var list = document.querySelector('.timeline');
+      if (!list) return;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if (reduce || !('IntersectionObserver' in window)) return; // everything stays visible
       document.documentElement.classList.add('tl-anim');
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          if (e.isIntersecting) { list.classList.add('drawn'); io.disconnect(); }
         });
-      }, { threshold: 0.2 });
-      steps.forEach(function (s) { io.observe(s); });
+      }, { threshold: 0.15 });
+      io.observe(list);
     })();
   </script>
 </body>
