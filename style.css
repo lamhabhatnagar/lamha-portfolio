@@ -218,7 +218,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Polish layer ---------- */
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: 88px 0 80px; }
+.hero { position: relative; overflow: hidden; padding: 88px 0 64px; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
 .blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: 0; }
 .blob.b1 { width: 420px; height: 420px; background: var(--glow); top: -120px; right: -80px; animation: float 14s ease-in-out infinite; }
@@ -240,8 +240,6 @@ p { margin: 0 0 1rem; }
 }
 .role { font-size: 1.35rem; font-weight: 600; margin: 20px 0 0; }
 .hero .lead { margin-top: 12px; }
-.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-.chips li { border: 1px dashed var(--line); padding: 4px 14px; border-radius: 999px; font-size: .88rem; color: var(--muted); }
 
 .hero-card {
   background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
@@ -830,7 +828,6 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
   --btn-h: 52px; --btn-gap: 12px; --btn-radius: 999px; --btn-pad-x: 28px; --btn-icon: 20px; --btn-icon-gap: 10px;
   display: flex; flex-direction: column; flex-wrap: nowrap; gap: var(--btn-gap); margin-top: 32px;
 }
-.hero-actions + .chips { margin-top: 36px; }
 @container hero (min-width: 460px) {
   .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); --btn-gap: 14px; }
 }
