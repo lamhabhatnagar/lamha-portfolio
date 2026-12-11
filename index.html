@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=38">
+  <link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 
@@ -587,20 +587,25 @@
 
       /* cursor spotlight on every .spotlight card: one delegated listener, rAF-throttled */
       if (!reduce && window.matchMedia('(hover: hover)').matches) {
-        var raf = 0, card = null, px = 0, py = 0;
+        var raf = 0, card = null, px = 0, py = 0, until = 0;
+        /* position in the card's own (possibly rotated / still rotating) coordinate space */
+        function place() {
+          var r = card.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(card).transform);
+          var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+          card.style.setProperty('--mx', (card.offsetWidth / 2 + m.a * dx + m.b * dy) + 'px');
+          card.style.setProperty('--my', (card.offsetHeight / 2 - m.b * dx + m.a * dy) + 'px');
+        }
+        function frame(t) {
+          raf = 0;
+          if (card) place();
+          if (t < until) raf = requestAnimationFrame(frame); /* keep following while the card straightens under a still cursor */
+        }
         document.addEventListener('pointermove', function (e) {
           var c = e.target.closest && e.target.closest('.spotlight');
           if (!c) return;
           card = c; px = e.clientX; py = e.clientY;
-          if (raf) return;
-          raf = requestAnimationFrame(function () {
-            raf = 0;
-            /* position in the card's own (possibly rotated) coordinate space */
-            var r = card.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(card).transform);
-            var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
-            card.style.setProperty('--mx', (card.offsetWidth / 2 + m.a * dx + m.b * dy) + 'px');
-            card.style.setProperty('--my', (card.offsetHeight / 2 - m.b * dx + m.a * dy) + 'px');
-          });
+          if (c.classList.contains('hero-card')) until = performance.now() + 650;
+          if (!raf) raf = requestAnimationFrame(frame);
         }, { passive: true });
       }
     })();

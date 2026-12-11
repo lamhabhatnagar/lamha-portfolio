@@ -222,8 +222,8 @@ p { margin: 0 0 1rem; }
 .hero .lead { margin-top: 12px; }
 
 .hero-card {
-  padding: 28px; --hero-tilt: rotate(1.5deg); transform: var(--hero-tilt); --glass-tint: .6; /* darker navy tint so the figures stay crisp */
-  transition: transform .3s ease;
+  padding: 28px; --tilt-z: 1.5deg; /* resting tilt: change this */ --tilt-speed: 500ms; transform: rotate(var(--tilt-z)); --glass-tint: .6; /* darker navy tint so the figures stay crisp */
+  transition: transform var(--tilt-speed) cubic-bezier(.22, 1, .36, 1);
 }
 
 /* ---------- Frosted glass panel ---------- */
@@ -347,7 +347,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-card { --hero-tilt: none; }
+  .hero-card { --tilt-z: 0deg; }
 }
 @media (max-width: 560px) {
   .float-cta { right: 12px; bottom: 12px; padding: 10px 16px; }
@@ -1055,11 +1055,16 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .js .rv-instant [data-reveal], .js .rv-instant[data-reveal], .js .rv-instant .ai-bar { transition: none !important; transition-delay: 0s !important; }
 }
 
-/* the hero card keeps its tilt and doesn't lift */
-@media (hover: hover) { .hero-card.spotlight:hover { transform: var(--hero-tilt); } }
 /* spotlight + 3px lift on every glass card with .spotlight (mouse devices only) */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .spotlight { --spotlight-strength: .05; /* glow strength: the one knob */ transition: transform 250ms ease-out, --spot-a 500ms ease-out; }
   .spotlight:hover { transform: translateY(-3px); --spot-a: var(--spotlight-strength); transition: transform 250ms ease-out, --spot-a 400ms ease-out; }
   .spotlight:hover::before { opacity: .85; }
 }
+
+/* "At a glance" card: straightens on hover (tilt var -> 0), returns on leave; no lift, no scale */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-card.spotlight { transition: transform var(--tilt-speed) cubic-bezier(.22, 1, .36, 1), --spot-a 500ms ease-out; }
+  .hero-card.spotlight:hover { --tilt-z: 0deg; transform: rotate(var(--tilt-z)); transition: transform var(--tilt-speed) cubic-bezier(.22, 1, .36, 1), --spot-a 400ms ease-out; }
+}
+@media (prefers-reduced-motion: reduce) { .hero-card { --tilt-z: 0deg; transition: none; } }
