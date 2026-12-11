@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -34,6 +34,7 @@
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#impact">Impact</a></li>
+        <li><a href="#how-i-work">How I work</a></li>
         <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#ai">AI</a></li>
@@ -137,6 +138,48 @@
             <h3>Process, not heroics</h3>
             <p class="big">SOPs &amp; alerts</p>
             <p>Standardised JIRA escalation templates, alerts, support metrics and scripts for bulk operational actions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW I WORK -->
+    <section class="section" id="how-i-work">
+      <div class="wrap">
+        <h2>How I work</h2>
+        <div class="cases">
+          <article class="case" style="--i:0">
+            <div class="case-head">
+              <span class="case-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h3>Cutting resolution time</h3>
+            </div>
+            <dl class="case-rows">
+              <div class="case-row"><dt>Problem</dt><dd>Tickets on a core support queue were taking about 73 hours to resolve on average.</dd></div>
+              <div class="case-row"><dt>What I did</dt><dd>Standardised JIRA escalation templates, set up alerts and notifications, introduced support metrics, and built SOPs and troubleshooting guides in Confluence so L1/L2 could resolve issues independently.</dd></div>
+              <div class="case-row case-result"><dt>Result</dt><dd>Average resolution time down about 50%, from ~73h to ~38h (2026).</dd></div>
+            </dl>
+          </article>
+          <article class="case" style="--i:1">
+            <div class="case-head">
+              <span class="case-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg></span>
+              <h3>Raising SLA compliance</h3>
+            </div>
+            <dl class="case-rows">
+              <div class="case-row"><dt>Problem</dt><dd>Only 43% of tickets on the same queue were resolved within SLA.</dd></div>
+              <div class="case-row"><dt>What I did</dt><dd>Improved triage, escalation with complete evidence (round, bet and transaction IDs, logs), and clearer client updates, and coached new L1/L2 hires.</dd></div>
+              <div class="case-row case-result"><dt>Result</dt><dd>SLA compliance up from 43% to 72% within 12 months.</dd></div>
+            </dl>
+          </article>
+          <article class="case" style="--i:2">
+            <div class="case-head">
+              <span class="case-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 15c-1.5 1.3-2 4-2 4s2.7-.5 4-2"/><path d="M12 15l-3-3a22 22 0 0 1 2-4c1.5-2.3 4-4 9-4 0 5-1.7 7.5-4 9a22 22 0 0 1-4 2z"/><circle cx="15" cy="9" r="1.2"/></svg></span>
+              <h3>Taking integrations live</h3>
+            </div>
+            <dl class="case-rows">
+              <div class="case-row"><dt>Problem</dt><dd>New games, providers and integrations need to reach production safely across many client platforms.</dd></div>
+              <div class="case-row"><dt>What I did</dt><dd>Ran functional quality audits, QA/UAT, release readiness checks and go-live support from staging to production.</dd></div>
+              <div class="case-row case-result"><dt>Result</dt><dd>80+ provider integrations completed, 6,800+ games integrated (including 30+ Megaways), across 30+ client platforms hosting 300+ brands.</dd></div>
+            </dl>
           </article>
         </div>
       </div>
@@ -404,6 +447,20 @@
       document.documentElement.classList.add('stk-anim');
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { box.classList.add('in'); io.disconnect(); setTimeout(function () { box.classList.add('settled'); }, 1400); } });
+      }, { threshold: 0.15 });
+      io.observe(box);
+    })();
+  </script>
+  <script>
+    (function () {
+      var box = document.querySelector('.cases');
+      if (!box || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      document.documentElement.classList.add('case-anim');
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) { box.classList.add('in'); io.disconnect(); setTimeout(function () { box.classList.add('settled'); }, 1200); }
+        });
       }, { threshold: 0.15 });
       io.observe(box);
     })();
