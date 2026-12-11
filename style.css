@@ -902,7 +902,27 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 .hero-actions .btn.primary:hover svg { transform: translate(3px, -3px); }
 @media (prefers-reduced-motion: reduce) { .hero-actions .btn.primary:hover svg { transform: none; } }
 
-/* How I work: key figures in the Result boxes */
-.case-result dd { font-weight: 500; color: #E6EAF3; }
-.case-result dd strong { font-weight: 800; color: #fff; }
-@media (prefers-color-scheme: light) { .case-result dd, .case-result dd strong { color: var(--text); } }
+/* How I work: headline figures in the Result boxes */
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.case-result dd { font-weight: 400; color: #E6EAF3; }
+.res-big, .res-grid .fig {
+  font-family: var(--serif); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--accent);
+  text-shadow: 0 0 24px rgba(234,179,8,.25);
+}
+.res-big { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3em; margin: 0 0 8px; font-size: clamp(2rem, 3.2vw, 2.75rem); }
+.res-big .fig { white-space: nowrap; }
+.res-arrow { opacity: .7; }
+.res-line { margin: 0; font-size: .95rem; font-weight: 400; color: #E6EAF3; }
+.res-grid { list-style: none; margin: 2px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.res-grid .fig { display: block; white-space: nowrap; font-size: clamp(1.4rem, 2.1vw, 1.8rem); margin-bottom: 6px; }
+.res-label { display: block; font-size: .8rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; line-height: 1.3; color: var(--muted); }
+@media (prefers-color-scheme: light) { .case-result dd, .res-line { color: var(--text); } .res-big, .res-grid .fig { text-shadow: none; } }
+@media (max-width: 900px) {
+  .res-big { font-size: clamp(1.75rem, 6vw, 2rem); }
+  .res-grid .fig { font-size: clamp(1.5rem, 5vw, 1.75rem); }
+}
+/* count-up reveal (opacity + transform; the number text is updated by script) */
+.res-anim .case-result .fig { opacity: 0; transform: translateY(8px); }
+.res-anim .case-result .fig.in { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .5s ease-out; }
+.res-anim .case-result .res-arrow.in { opacity: .7; }
+.case-result .fig { font-variant-numeric: tabular-nums; }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=22">
+  <link rel="stylesheet" href="style.css?v=23">
 </head>
 <body>
 
@@ -130,7 +130,7 @@
             <dl class="case-rows">
               <div class="case-row"><dt>Problem</dt><dd>Tickets on a core support queue were taking about 73 hours to resolve on average.</dd></div>
               <div class="case-row"><dt>What I did</dt><dd>Standardised JIRA escalation templates, set up alerts and notifications, introduced support metrics, and built SOPs and troubleshooting guides in Confluence so L1/L2 could resolve issues independently.</dd></div>
-              <div class="case-row case-result"><dt>Result</dt><dd>Average resolution time down <strong>about 50%</strong>, from <strong>~73h to ~38h</strong> (2026).</dd></div>
+              <div class="case-row case-result"><dt>Result</dt><dd><p class="res-big"><span class="fig" data-suffix="h" data-delay="0">73h</span><span class="sr-only"> to </span><span class="fig res-arrow" aria-hidden="true" data-delay="600">&rarr;</span><span class="fig" data-count="38" data-suffix="h" data-delay="600">38h</span></p><p class="res-line">Average resolution time down about 50% on a core support queue (2026).</p></dd></div>
             </dl>
           </article>
           <article class="case" style="--i:1">
@@ -141,7 +141,7 @@
             <dl class="case-rows">
               <div class="case-row"><dt>Problem</dt><dd>Only 43% of tickets on the same queue were resolved within SLA.</dd></div>
               <div class="case-row"><dt>What I did</dt><dd>Improved triage, escalation with complete evidence (round, bet and transaction IDs, logs), and clearer client updates, and coached new L1/L2 hires.</dd></div>
-              <div class="case-row case-result"><dt>Result</dt><dd>SLA compliance up from <strong>43% to 72%</strong> <strong>within 12 months</strong>.</dd></div>
+              <div class="case-row case-result"><dt>Result</dt><dd><p class="res-big"><span class="fig" data-suffix="%" data-delay="0">43%</span><span class="sr-only"> to </span><span class="fig res-arrow" aria-hidden="true" data-delay="600">&rarr;</span><span class="fig" data-count="72" data-suffix="%" data-delay="600">72%</span></p><p class="res-line">SLA compliance on the same queue, raised within 12 months.</p></dd></div>
             </dl>
           </article>
           <article class="case" style="--i:2">
@@ -152,7 +152,7 @@
             <dl class="case-rows">
               <div class="case-row"><dt>Problem</dt><dd>New games, providers and integrations need to reach production safely across many client platforms.</dd></div>
               <div class="case-row"><dt>What I did</dt><dd>Ran functional quality audits, QA/UAT, release readiness checks and go-live support from staging to production.</dd></div>
-              <div class="case-row case-result"><dt>Result</dt><dd><strong>80+</strong> provider integrations completed, <strong>6,800+</strong> games integrated (including <strong>30+ Megaways</strong>), across <strong>30+</strong> client platforms hosting <strong>300+</strong> brands.</dd></div>
+              <div class="case-row case-result"><dt>Result</dt><dd><ul class="res-grid"><li><span class="fig" data-count="80" data-suffix="+" data-delay="0">80+</span><span class="res-label">provider integrations</span></li><li><span class="fig" data-count="6800" data-suffix="+" data-delay="100">6,800+</span><span class="res-label">games integrated</span></li><li><span class="fig" data-count="30" data-suffix="+" data-delay="200">30+</span><span class="res-label">client platforms</span></li><li><span class="fig" data-count="300" data-suffix="+" data-delay="300">300+</span><span class="res-label">brands hosted</span></li></ul><p class="res-line">Including 30+ Megaways games.</p></dd></div>
             </dl>
           </article>
         </div>
@@ -437,6 +437,41 @@
         });
       }, { threshold: 0.15 });
       io.observe(box);
+    })();
+  </script>
+  <script>
+    (function () {
+      var cards = document.querySelectorAll('.case');
+      if (!cards.length || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; // final values stay
+      var figs = document.querySelectorAll('.case-result .fig');
+      figs.forEach(function (f) {
+        if (f.hasAttribute('data-count')) f.textContent = '0' + (f.getAttribute('data-suffix') || '');
+      });
+      document.documentElement.classList.add('res-anim');
+      function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+      function run(f) {
+        f.classList.add('in');
+        if (!f.hasAttribute('data-count')) return;
+        var end = +f.getAttribute('data-count'), suf = f.getAttribute('data-suffix') || '', t0 = null, dur = 1200;
+        function step(t) {
+          if (t0 === null) t0 = t;
+          var p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+          f.textContent = fmt(end * e) + suf;
+          if (p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          io.unobserve(e.target);
+          e.target.querySelectorAll('.case-result .fig').forEach(function (f) {
+            setTimeout(function () { run(f); }, +f.getAttribute('data-delay') || 0);
+          });
+        });
+      }, { threshold: 0.35 });
+      cards.forEach(function (c) { io.observe(c); });
     })();
   </script>
 </body>
