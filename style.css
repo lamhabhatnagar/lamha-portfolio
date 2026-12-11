@@ -144,18 +144,6 @@ p { margin: 0 0 1rem; }
   font-size: .72rem; font-weight: 800; letter-spacing: .08em; vertical-align: 1px;
 }
 
-/* ---------- Stats ---------- */
-.stats { border-block: 1px solid var(--line); }
-.stat-grid {
-  list-style: none; display: grid; gap: 14px;
-  grid-template-columns: repeat(4, 1fr);
-}
-.stat-grid li { padding: 24px 20px; }
-.stat-grid strong {
-  display: block; font-family: var(--serif); font-size: 2.4rem; line-height: 1; color: var(--accent);
-}
-.stat-grid span { display: block; margin-top: 8px; font-size: .92rem; color: var(--muted); line-height: 1.4; }
-
 /* ---------- Sections ---------- */
 .section { padding: 80px 0; }
 .section.alt { background: var(--bg-alt); }
@@ -210,7 +198,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Polish layer ---------- */
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: 88px 0 64px; }
+.hero { position: relative; overflow: hidden; padding: 88px 0 32px; }
 .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; align-items: center; }
 .blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: 0; }
 .blob.b1 { width: 420px; height: 420px; background: var(--glow); top: -120px; right: -80px; animation: float 14s ease-in-out infinite; }
@@ -371,7 +359,6 @@ p { margin: 0 0 1rem; }
   #experience .job { padding-left: 20px; }
 }
 @media (max-width: 900px) {
-  .stat-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 1099px) { .ai-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 699px) {
@@ -379,7 +366,7 @@ p { margin: 0 0 1rem; }
   .two-col { gap: 16px; }
 }
 @media (max-width: 560px) {
-  .hero { padding: 56px 0 48px; }
+  .hero { padding: 56px 0 24px; }
   .section { padding: 56px 0; }
   .nav ul { gap: 4px 14px; }
   .nav ul a { font-size: .85rem; }
@@ -394,7 +381,7 @@ p { margin: 0 0 1rem; }
 }
 
 /* ---------- Midnight & Gold overrides ---------- */
-h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01em; }
+h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .hero h1 { letter-spacing: -.035em; font-weight: 800; }
 .site-header { background: color-mix(in srgb, var(--bg) 82%, transparent); }
 .blob.b2 { background: color-mix(in srgb, var(--accent-2) 20%, transparent); }
@@ -961,7 +948,6 @@ a { color: var(--accent-2); }
 .site-header::after { background: var(--accent-2); }
 .eyebrow { color: var(--text-muted); }
 .logo-text b { color: var(--text-strong); }
-.stat-grid strong { color: var(--text-strong); }
 .badge { background: var(--chip-bg); color: var(--text-strong); box-shadow: inset 0 0 0 1px var(--line-neutral); }
 .job li::marker { color: var(--text-muted); }
 #experience .job::before { background: var(--text-muted); box-shadow: 0 0 0 2px var(--text-muted); }
