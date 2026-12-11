@@ -270,8 +270,6 @@ p { margin: 0 0 1rem; }
 .tags span:hover { transform: translateY(-2px); }
 
 /* AI list: glass card + one soft teal top bar (inset shadow, so it follows the rounded corners) */
-.ai-list li { padding: 22px 22px 24px; transition: transform .25s ease; }
-.ai-list li:hover { transform: translateY(-4px); }
 
 /* Contact */
 .contact { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 60%, #000)); }
@@ -288,7 +286,7 @@ p { margin: 0 0 1rem; }
 
 /* Scroll reveal (progressive: only where supported) */
 @supports (animation-timeline: view()) {
-  .job, .ai-list li, .skill-grid > div, .about .prose, .prose {
+  .job, .skill-grid > div, .about .prose, .prose {
     animation: reveal linear both; animation-timeline: view(); animation-range: entry 0% entry 35%;
   }
   @keyframes reveal { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
@@ -650,7 +648,6 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
   -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%); backdrop-filter: blur(var(--glass-blur)) saturate(150%);
   box-shadow: var(--glass-highlight), var(--glass-shadow);
 }
-.ai-list li.glass-card { box-shadow: inset 0 3px 0 color-mix(in srgb, var(--accent-2) 70%, transparent), var(--glass-highlight), var(--glass-shadow); }
 /* 1px gradient border, brightest top-left (brightens on hover) */
 .glass-card::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .7;
@@ -1004,3 +1001,53 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--gold) 55%, transparent), color-mix(in srgb, var(--gold) 14%, transparent));
   -webkit-text-stroke: 1.5px color-mix(in srgb, var(--gold) 60%, transparent);
 }
+
+/* ---------- AI cards: reveal, top line, spotlight, step numbers ----------
+   Tuning knobs (on #ai):
+   --ai-stagger   delay between cards (110ms; 70ms under 700px)
+   --ai-dur       card reveal duration
+   --ai-lead      pause before the first card (after the heading starts fading in)
+   --ai-head-dur  heading fade duration
+   --ai-bar-dur / --ai-bar-delay   top line draw time / extra delay after the card starts */
+#ai {
+  --ai-stagger: 110ms; --ai-dur: 650ms; --ai-lead: 150ms; --ai-head-dur: 400ms;
+  --ai-bar-dur: 700ms; --ai-bar-delay: 200ms; --ai-ease: cubic-bezier(.22, 1, .36, 1);
+}
+@media (max-width: 699px) { #ai { --ai-stagger: 70ms; } }
+.ai-list li { padding: 22px 22px 24px; }
+.ai-list li > h3, .ai-list li > p { position: relative; z-index: 1; }
+.ai-list h3 { padding-right: 2.2rem; }
+.ai-bar {
+  position: absolute; top: 0; left: 8px; right: 8px; height: 2px; z-index: 1; pointer-events: none;
+  background: color-mix(in srgb, var(--accent-2) 70%, transparent); transform-origin: left;
+}
+.ai-num {
+  position: absolute; top: 20px; right: 22px; z-index: 1; pointer-events: none;
+  font-size: .75rem; letter-spacing: .1em; color: var(--text-muted); opacity: .6; font-variant-numeric: tabular-nums;
+}
+.ai-spot {
+  position: absolute; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.12), transparent 70%);
+  transition: opacity .25s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ai-list li { transition: transform .25s ease-out; }
+  .ai-list li:hover, .ai-anim #ai.in .ai-list li:hover { transform: translateY(-4px); transition-delay: 0s; }
+  .ai-list li:hover .ai-spot { opacity: 1; }
+}
+/* scroll reveal: hidden start state exists only once JS has added .ai-anim */
+.ai-anim #ai h2 { opacity: 0; }
+.ai-anim #ai.in h2 { opacity: 1; transition: opacity var(--ai-head-dur) ease-out; }
+.ai-anim #ai .ai-list li { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+.ai-anim #ai .ai-bar { transform: scaleX(0); }
+.ai-anim #ai.in .ai-list li {
+  opacity: 1; transform: none; filter: none;
+  transition: opacity var(--ai-dur) var(--ai-ease), transform var(--ai-dur) var(--ai-ease), filter var(--ai-dur) var(--ai-ease);
+  transition-delay: calc(var(--ai-lead) + var(--i) * var(--ai-stagger));
+}
+.ai-anim #ai.in .ai-bar {
+  transform: scaleX(1); transition: transform var(--ai-bar-dur) ease-out;
+  transition-delay: calc(var(--ai-lead) + var(--i, 0) * var(--ai-stagger) + var(--ai-bar-delay));
+}
+/* after the entrance: no stagger delay, so hover reacts at once */
+.ai-anim #ai.in.settled .ai-list li { transition: transform .25s ease-out; transition-delay: 0s; }

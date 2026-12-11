@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=34">
+  <link rel="stylesheet" href="style.css?v=35">
 </head>
 <body>
 
@@ -329,12 +329,12 @@
       <div class="container">
         <h2>AI-enabled ways of working</h2>
         <ul class="ai-list">
-          <li class="glass-card"><h3>Faster investigations</h3><p>Structuring troubleshooting steps, interpreting logs and error patterns, and escalating with complete evidence.</p></li>
-          <li class="glass-card"><h3>Documentation &amp; training</h3><p>Turning knowledge into SOPs, troubleshooting guides and L1/L2 training content.</p></li>
-          <li class="glass-card"><h3>Communication</h3><p>Drafting client, provider and management updates, JIRA tickets and incident summaries.</p></li>
-          <li class="glass-card"><h3>Reporting &amp; analysis</h3><p>Supporting GGR, transaction and provider reporting in Tableau, plus trend analysis.</p></li>
-          <li class="glass-card"><h3>Automation &amp; prevention</h3><p>Turning repetitive manual work into scripts, alerts and standard workflows.</p></li>
-          <li class="glass-card"><h3>Team enablement</h3><p>Coaching colleagues to use AI safely, protect data and verify outputs.</p></li>
+          <li class="glass-card" style="--i:0"><span class="ai-bar" aria-hidden="true"></span><span class="ai-spot" aria-hidden="true"></span><span class="ai-num" aria-hidden="true">01</span><h3>Faster investigations</h3><p>Structuring troubleshooting steps, interpreting logs and error patterns, and escalating with complete evidence.</p></li>
+          <li class="glass-card" style="--i:1"><span class="ai-bar" aria-hidden="true"></span><span class="ai-spot" aria-hidden="true"></span><span class="ai-num" aria-hidden="true">02</span><h3>Documentation &amp; training</h3><p>Turning knowledge into SOPs, troubleshooting guides and L1/L2 training content.</p></li>
+          <li class="glass-card" style="--i:2"><span class="ai-bar" aria-hidden="true"></span><span class="ai-spot" aria-hidden="true"></span><span class="ai-num" aria-hidden="true">03</span><h3>Communication</h3><p>Drafting client, provider and management updates, JIRA tickets and incident summaries.</p></li>
+          <li class="glass-card" style="--i:3"><span class="ai-bar" aria-hidden="true"></span><span class="ai-spot" aria-hidden="true"></span><span class="ai-num" aria-hidden="true">04</span><h3>Reporting &amp; analysis</h3><p>Supporting GGR, transaction and provider reporting in Tableau, plus trend analysis.</p></li>
+          <li class="glass-card" style="--i:4"><span class="ai-bar" aria-hidden="true"></span><span class="ai-spot" aria-hidden="true"></span><span class="ai-num" aria-hidden="true">05</span><h3>Automation &amp; prevention</h3><p>Turning repetitive manual work into scripts, alerts and standard workflows.</p></li>
+          <li class="glass-card" style="--i:5"><span class="ai-bar" aria-hidden="true"></span><span class="ai-spot" aria-hidden="true"></span><span class="ai-num" aria-hidden="true">06</span><h3>Team enablement</h3><p>Coaching colleagues to use AI safely, protect data and verify outputs.</p></li>
         </ul>
       </div>
     </section>
@@ -512,6 +512,37 @@
         });
       }, { threshold: 0.35 });
       cards.forEach(function (c) { io.observe(c); });
+    })();
+  </script>
+  <script>
+    /* AI cards: staggered reveal (once) + cursor spotlight. Cards stay visible if this never runs. */
+    (function () {
+      var sec = document.getElementById('ai');
+      var cards = document.querySelectorAll('.ai-list li');
+      if (!sec || !cards.length) return;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('ai-anim');
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            var tall = e.intersectionRect.height >= 0.25 * window.innerHeight; /* very tall sections on phones */
+            if (!e.isIntersecting || (e.intersectionRatio < 0.25 && !tall)) return;
+            sec.classList.add('in'); io.disconnect();
+            setTimeout(function () { sec.classList.add('settled'); }, 2200);
+          });
+        }, { threshold: [0, 0.25] });
+        io.observe(sec);
+      }
+      if (!reduce && window.matchMedia('(hover: hover)').matches) {
+        cards.forEach(function (c) {
+          var raf = 0, x = 0, y = 0;
+          c.addEventListener('pointermove', function (ev) {
+            var r = c.getBoundingClientRect(); x = ev.clientX - r.left; y = ev.clientY - r.top;
+            if (raf) return;
+            raf = requestAnimationFrame(function () { raf = 0; c.style.setProperty('--mx', x + 'px'); c.style.setProperty('--my', y + 'px'); });
+          });
+        });
+      }
     })();
   </script>
 </body>
