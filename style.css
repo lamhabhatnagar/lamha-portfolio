@@ -107,6 +107,20 @@ p { margin: 0 0 1rem; }
 .btn:hover { transform: translateY(-2px); border-color: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
+/* Download CV: eye-catching button with PDF icon */
+.btn.btn-cv {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent-2); color: var(--accent-ink); border-color: var(--accent-2);
+  box-shadow: 0 8px 22px -8px var(--accent-2);
+}
+.btn.btn-cv:hover { border-color: var(--accent-2); box-shadow: 0 12px 28px -8px var(--accent-2); }
+.btn-cv .pdf-icon { flex: none; }
+.btn-cv .cv-tag {
+  margin-left: 6px; padding: 2px 8px; border-radius: 6px;
+  background: var(--accent-ink); color: var(--accent-2);
+  font-size: .72rem; font-weight: 800; letter-spacing: .08em; vertical-align: 1px;
+}
+
 /* ---------- Stats ---------- */
 .stats { border-block: 1px solid var(--line); background: var(--surface); }
 .stat-grid {
