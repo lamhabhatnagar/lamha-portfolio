@@ -467,3 +467,24 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 /* Fix: gradient text clipping the last letter (negative letter-spacing + background-clip) */
 .grad { display: inline-block; padding: 0 .12em .08em 0; margin-right: -.12em; }
 .hero h1 { line-height: 1.08; }
+
+/* ---------- LinkedIn links ---------- */
+.btn.btn-li {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.22);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.btn.btn-li svg { flex: none; display: block; }
+.btn.btn-li:hover { background: rgba(255,255,255,.1); border-color: var(--accent); }
+.btn.btn-li:focus-visible, .nav ul a.li-icon:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.contact .contact-actions .btn { margin-top: 8px; }
+.nav ul a.li-icon {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--line); color: var(--muted);
+  background: rgba(255,255,255,.05);
+}
+.nav ul a.li-icon::after { display: none; }
+.nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+@media (max-width: 760px) { .nav-li { display: none; } }
