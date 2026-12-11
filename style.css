@@ -490,7 +490,33 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 @media (max-width: 760px) { .nav-li { display: none; } }
 
 /* ---------- Career progression timeline ---------- */
-.career { margin-bottom: 48px; --seg: .4667s; } /* ~1.4s for the 3 line segments */
+/* Tuning knobs (change these):
+   --tl-blur          glass blur strength (px)
+   --tl-glass-a/-b    glass opacity: top-left / bottom-right white alpha (0-1)
+   --tl-tint          dark under-layer that keeps text readable (0-1)
+   --tl-year-size     year numeral size
+   --tl-year-glow     opacity of the glow orb behind each year (0-1)
+   --tl-year-opacity  opacity of the year itself (0-1)
+   --tl-grain         frosted-noise strength (0-1) */
+.career {
+  margin-bottom: 48px; --seg: .4667s; /* ~1.4s for the 3 line segments */
+  --tl-blur: 14px;
+  --tl-glass-a: .10; --tl-glass-b: .03; --tl-tint: .30;
+  --tl-year-size: clamp(64px, 40cqw, 220px);
+  --tl-year-glow: .5; --tl-year-opacity: .9;
+  --tl-grain: .04;
+  --tl-title: #fff; --tl-body: #D3D9E8;
+  --tl-bd-a: rgba(255,255,255,.6); --tl-bd-b: rgba(255,255,255,.08);
+  --tl-shadow: rgba(0,0,0,.55); --tl-text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+@media (prefers-color-scheme: light) {
+  .career {
+    --tl-glass-a: .6; --tl-glass-b: .3; --tl-tint: 0;
+    --tl-title: var(--text); --tl-body: var(--muted);
+    --tl-bd-a: rgba(255,255,255,.95); --tl-bd-b: rgba(0,0,0,.08);
+    --tl-shadow: rgba(11,16,32,.25); --tl-text-shadow: none;
+  }
+}
 .career-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 20px; }
 
 /* group brackets above the steps */
@@ -509,14 +535,7 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 .tl-group-wa::after { box-shadow: 0 -8px 18px -10px var(--accent); }
 
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.tl-step { position: relative; padding-top: 34px; }
-
-/* big outlined start-year numerals */
-.tl-year {
-  position: absolute; z-index: 0; top: 8px; right: 10px; pointer-events: none; user-select: none;
-  font-family: var(--serif); font-weight: 800; font-size: clamp(3.2rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -.02em;
-  color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 50%, transparent); opacity: .55;
-}
+.tl-step { position: relative; padding-top: 34px; container-type: inline-size; }
 
 /* connecting gold line: one segment per step, from its dot to the next */
 .tl-step::before {
@@ -527,7 +546,7 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 .tl-step:last-child::before { display: none; }
 
 .tl-dot {
-  position: absolute; z-index: 1; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; z-index: 2; top: 0; left: 0; width: 14px; height: 14px; border-radius: 50%;
   background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 .is-current .tl-dot::after {
@@ -538,24 +557,80 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
   100% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--accent) 0%, transparent); }
 }
 
+/* ---- the year, sitting fully behind its card ---- */
+.tl-year {
+  position: absolute; z-index: 0; top: 48px; left: 0; right: 0; text-align: center;
+  pointer-events: none; user-select: none; line-height: .9; opacity: var(--tl-year-opacity);
+}
+/* soft gold/indigo glow orb for the glass to refract */
+.tl-year::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 80%; aspect-ratio: 1; transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(242,184,75,.65) 0%, rgba(129,140,248,.35) 50%, transparent 70%);
+  filter: blur(40px); opacity: var(--tl-year-glow); transition: opacity .3s ease;
+}
+.tl-year-num {
+  position: relative; display: inline-block;
+  font-family: var(--serif); font-weight: 900; font-size: var(--tl-year-size); letter-spacing: -.05em; line-height: .9;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 55%, transparent), color-mix(in srgb, var(--accent) 10%, transparent));
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--accent) 85%, transparent);
+  transform: translate3d(var(--tl-x, 0px), var(--tl-y, 0px), 0); transition: transform .35s ease-out; will-change: transform;
+}
+
+/* ---- the glass card ---- */
 .tl-card {
   position: relative; z-index: 1; height: 100%; padding: 18px 18px 20px; border-radius: var(--radius);
-  background: color-mix(in srgb, var(--surface) 62%, transparent);
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.06);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,var(--tl-glass-a)), rgba(255,255,255,var(--tl-glass-b))),
+    rgba(11,16,32,var(--tl-tint));
+  -webkit-backdrop-filter: blur(var(--tl-blur)) saturate(150%); backdrop-filter: blur(var(--tl-blur)) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -18px var(--tl-shadow);
 }
-.in-group .tl-card { border-color: color-mix(in srgb, var(--accent) 28%, var(--line)); }
-.is-current .tl-card { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
-.tl-date { margin: 0 0 8px; font-size: .82rem; font-weight: 600; color: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.tl-card h4 { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; margin: 0 0 4px; }
-.tl-org { margin: 0 0 10px; font-size: .88rem; color: var(--muted); }
-.tl-line { margin: 0; font-size: .92rem; color: var(--muted); }
+/* gradient 1px border, brightest top-left */
+.tl-card::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, var(--tl-bd-a), var(--tl-bd-b) 55%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+/* frosted grain */
+.tl-card::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--tl-grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+/* the three WA.Technology cards: faint gold edge; current role: warmer, brighter, glowing */
+.in-group .tl-card { --tl-bd-b: color-mix(in srgb, var(--accent) 22%, transparent); }
+.is-current .tl-card {
+  --tl-bd-a: color-mix(in srgb, var(--accent) 95%, #fff); --tl-bd-b: color-mix(in srgb, var(--accent) 30%, transparent);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 24%, transparent), color-mix(in srgb, var(--accent) 7%, transparent)),
+    rgba(11,16,32,var(--tl-tint));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 18px 40px -18px var(--tl-shadow), 0 0 34px -8px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.tl-date { margin: 0 0 8px; font-size: .82rem; font-weight: 600; color: var(--accent); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; text-shadow: var(--tl-text-shadow); }
+.tl-card h4 { font-family: var(--serif); font-size: 1.05rem; line-height: 1.3; margin: 0 0 4px; color: var(--tl-title); text-shadow: var(--tl-text-shadow); }
+.tl-org { margin: 0 0 10px; font-size: .88rem; color: var(--tl-body); text-shadow: var(--tl-text-shadow); }
+.tl-line { margin: 0; font-size: .92rem; color: var(--tl-body); text-shadow: var(--tl-text-shadow); }
 .tl-badge {
   padding: 2px 10px; border-radius: 999px; font-size: .72rem; letter-spacing: .04em; text-transform: uppercase;
-  background: var(--accent); color: var(--accent-ink);
+  background: var(--accent); color: var(--accent-ink); text-shadow: none;
 }
 .tl-mobile-label { display: none; }
+
+/* no backdrop-filter support: more opaque card so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tl-card { background: linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
+  .is-current .tl-card { background: linear-gradient(135deg, rgba(70,58,38,.94), rgba(30,34,52,.94)); }
+}
+
+/* hover: card lifts 6px, the year behind brightens (transform + opacity only) */
+@media (hover: hover) {
+  .tl-card { transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+  .tl-step:hover .tl-card { transform: translateY(-6px); transition-delay: 0s; }
+  .tl-step:hover .tl-year { opacity: 1; }
+  .tl-step:hover .tl-year::before { opacity: min(1, calc(var(--tl-year-glow) + .35)); }
+}
 
 /* scroll-in animation: the line draws left to right, each dot lights up as it is reached,
    and each card fades in with its dot (only when JS runs and motion is allowed) */
@@ -571,16 +646,27 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 .tl-anim .is-current .tl-dot::after { animation-delay: calc(3 * var(--seg) + .6s); }
 .tl-anim .tl-card, .tl-anim .tl-year { opacity: 0; transform: translateY(18px); }
 .tl-anim .drawn .tl-card { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * var(--seg)); }
-.tl-anim .drawn .tl-year { opacity: .55; transform: none; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * var(--seg) + .1s); }
+.tl-anim .drawn .tl-year { opacity: var(--tl-year-opacity); transform: none; transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * var(--seg) + .1s); }
+/* after the entrance, remove the stagger delays so hover reacts instantly */
+.tl-anim .drawn.settled .tl-card { transition: transform .3s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
+.tl-anim .drawn.settled .tl-year { transition: opacity .3s ease; transition-delay: 0s; }
+@media (hover: hover) {
+  .tl-anim .drawn .tl-step:hover .tl-card { transform: translateY(-6px); transition-delay: 0s; }
+  .tl-anim .drawn .tl-step:hover .tl-year { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-step:hover .tl-card { transform: none !important; }
+}
 
 @media (max-width: 900px) {
+  .career { --tl-blur: 10px; --tl-year-size: clamp(64px, 40cqw, 120px); }
   .tl-groups { display: none; }
   .timeline { grid-template-columns: 1fr; gap: 18px; }
   .tl-step { padding: 0 0 0 36px; }
   .tl-step::before { top: 14px; bottom: -18px; left: 6px; right: auto; width: 1px; height: auto; transform-origin: top center;
     background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 55%, transparent)); }
   .tl-dot { top: 4px; }
-  .tl-year { top: 6px; right: 10px; }
+  .tl-year { top: 14px; left: 36px; text-align: right; padding-right: 14px; }
   .tl-anim .tl-step::before { transform: scaleY(0); }
   .tl-anim .drawn .tl-step::before { transform: scaleY(1); }
   .tl-anim .tl-card, .tl-anim .tl-year { transform: translateX(-14px); }

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -155,7 +155,7 @@
           </div>
           <ol class="timeline">
             <li class="tl-step" style="--i:0">
-              <span class="tl-year" aria-hidden="true">2014</span>
+              <span class="tl-year" aria-hidden="true"><span class="tl-year-num">2014</span></span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
                 <p class="tl-date">Sep 2014 &ndash; Apr 2018</p>
@@ -165,7 +165,7 @@
               </div>
             </li>
             <li class="tl-step in-group" style="--i:1">
-              <span class="tl-year" aria-hidden="true">2019</span>
+              <span class="tl-year" aria-hidden="true"><span class="tl-year-num">2019</span></span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
                 <p class="tl-mobile-label" aria-hidden="true">WA.Technology &middot; 8 years &middot; 3 roles</p>
@@ -176,7 +176,7 @@
               </div>
             </li>
             <li class="tl-step in-group" style="--i:2">
-              <span class="tl-year" aria-hidden="true">2022</span>
+              <span class="tl-year" aria-hidden="true"><span class="tl-year-num">2022</span></span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
                 <p class="tl-date">Sep 2022 &ndash; Oct 2026</p>
@@ -186,7 +186,7 @@
               </div>
             </li>
             <li class="tl-step in-group is-current" style="--i:3" aria-current="step">
-              <span class="tl-year" aria-hidden="true">2026</span>
+              <span class="tl-year" aria-hidden="true"><span class="tl-year-num">2026</span></span>
               <span class="tl-dot" aria-hidden="true"></span>
               <div class="tl-card">
                 <p class="tl-date">Oct 2026 &ndash; Present <span class="tl-badge">Current</span></p>
@@ -319,11 +319,38 @@
       var list = document.querySelector('.timeline');
       if (!list) return;
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (reduce || !('IntersectionObserver' in window)) return; // everything stays visible
+      if (reduce) return; // no parallax, no animation: everything stays visible
+
+      /* subtle parallax: years drift up to ~10px against the mouse / scroll (transform only) */
+      var px = 0, py = 0, queued = false;
+      function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+      function paint() {
+        queued = false;
+        var r = list.getBoundingClientRect();
+        var sy = clamp(((r.top + r.height / 2) / window.innerHeight - 0.5) * 2);
+        list.style.setProperty('--tl-x', (-px * 6).toFixed(1) + 'px');
+        list.style.setProperty('--tl-y', (-py * 4 + sy * 4).toFixed(1) + 'px');
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(paint); } }
+      window.addEventListener('pointermove', function (e) {
+        px = clamp((e.clientX / window.innerWidth - 0.5) * 2);
+        py = clamp((e.clientY / window.innerHeight - 0.5) * 2);
+        queue();
+      }, { passive: true });
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue, { passive: true });
+      queue();
+
+      /* line draw + staggered reveal */
+      if (!('IntersectionObserver' in window)) return;
       document.documentElement.classList.add('tl-anim');
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
-          if (e.isIntersecting) { list.classList.add('drawn'); io.disconnect(); }
+          if (e.isIntersecting) {
+            list.classList.add('drawn');
+            io.disconnect();
+            setTimeout(function () { list.classList.add('settled'); }, 3000); // drop the entrance delays so hover is instant
+          }
         });
       }, { threshold: 0.15 });
       io.observe(list);
