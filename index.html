@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=37">
+  <link rel="stylesheet" href="style.css?v=38">
 </head>
 <body>
 
@@ -77,14 +77,14 @@
         <div class="orb o1" aria-hidden="true"></div>
         <div class="orb o2" aria-hidden="true"></div>
         <div class="orb o3" aria-hidden="true"></div>
-        <aside class="hero-card glass-card" aria-label="Headline numbers">
+        <aside class="hero-card glass-card spotlight" aria-label="Headline numbers" data-reveal-group>
           <p class="hc-title">At a glance</p>
-          <div class="hc-row"><strong>30+</strong><span><b class="hl">client platforms taken</b> live</span></div>
-          <div class="hc-row"><strong>300+</strong><span><b class="hl">client brands</b> integrated and taken live</span></div>
-          <div class="hc-row"><strong>80+</strong><span><b class="hl">provider integrations</b> completed</span></div>
-          <div class="hc-row"><strong>6,800+</strong><span><b class="hl">games</b> integrated</span></div>
-          <div class="hc-row"><strong>-50%</strong><span>ticket resolution time</span></div>
-          <div class="hc-row"><strong>72%</strong><span>SLA compliance, up from 43%</span></div>
+          <div class="hc-row" data-reveal="row"><strong data-countup="30" data-prefix="" data-suffix="+">30+</strong><span>Client platforms taken live</span></div>
+          <div class="hc-row" data-reveal="row"><strong data-countup="300" data-prefix="" data-suffix="+">300+</strong><span>Client brands integrated and taken live</span></div>
+          <div class="hc-row" data-reveal="row"><strong data-countup="80" data-prefix="" data-suffix="+">80+</strong><span>Provider integrations completed</span></div>
+          <div class="hc-row" data-reveal="row"><strong data-countup="6800" data-prefix="" data-suffix="+">6,800+</strong><span>Games integrated</span></div>
+          <div class="hc-row" data-reveal="row"><strong data-countup="50" data-prefix="−" data-suffix="%">−50%</strong><span>Ticket resolution time</span></div>
+          <div class="hc-row" data-reveal="row"><strong data-countup="72" data-prefix="" data-suffix="%">72%</strong><span>SLA compliance, up from 43%</span></div>
         </aside>
         </div>
       </div>
@@ -508,8 +508,12 @@
       groups.forEach(function (g) {
         var all = [].slice.call(g.querySelectorAll('[data-reveal]'));
         if (g.hasAttribute('data-reveal')) all.unshift(g);
-        var n = 0;
-        all.forEach(function (el) { if (el.getAttribute('data-reveal') === '') el.style.setProperty('--i', n++); });
+        var n = 0, r = 0;
+        all.forEach(function (el) {
+          var k = el.getAttribute('data-reveal');
+          if (k === '') el.style.setProperty('--i', n++);
+          else if (k === 'row') el.style.setProperty('--ri', r++);
+        });
         all.forEach(function (el) {
           var k = el.getAttribute('data-reveal');
           if (k !== 'chip' && k !== 'late') return;
@@ -523,11 +527,33 @@
         });
       });
 
+      /* count-up numbers: [data-countup] (+ data-prefix / data-suffix). Final text stays in the HTML. */
+      function fmt(n) { return Math.round(n).toLocaleString('en-US'); }
+      function label(el, v) { return (el.getAttribute('data-prefix') || '') + fmt(v) + (el.getAttribute('data-suffix') || ''); }
+      var counters = [].slice.call(document.querySelectorAll('[data-countup]'));
+      if (!reduce) counters.forEach(function (el) { el.textContent = label(el, 0); });
+      function count(el, delay) {
+        var end = +el.getAttribute('data-countup'), dur = 1000, t0 = null;
+        setTimeout(function () {
+          requestAnimationFrame(function step(t) {
+            if (t0 === null) t0 = t;
+            var p = Math.min(1, (t - t0) / dur);
+            el.textContent = label(el, end * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          });
+        }, delay);
+      }
+
       function reveal(g, instant) {
         if (g.classList.contains('is-in')) return;
         if (instant) g.classList.add('rv-instant');
         g.classList.add('is-in');
         if (io) io.unobserve(g);
+        g.querySelectorAll('[data-countup]').forEach(function (el) {
+          if (reduce || instant) { el.textContent = label(el, +el.getAttribute('data-countup')); return; }
+          var row = el.closest('[data-reveal="row"]');
+          count(el, (row ? +row.style.getPropertyValue('--ri') : 0) * 90);
+        });
         if (instant || reduce) {
           g.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('rv-done'); });
         } else {
@@ -569,9 +595,11 @@
           if (raf) return;
           raf = requestAnimationFrame(function () {
             raf = 0;
-            var r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', (px - r.left) + 'px');
-            card.style.setProperty('--my', (py - r.top) + 'px');
+            /* position in the card's own (possibly rotated) coordinate space */
+            var r = card.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(card).transform);
+            var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+            card.style.setProperty('--mx', (card.offsetWidth / 2 + m.a * dx + m.b * dy) + 'px');
+            card.style.setProperty('--my', (card.offsetHeight / 2 - m.b * dx + m.a * dy) + 'px');
           });
         }, { passive: true });
       }

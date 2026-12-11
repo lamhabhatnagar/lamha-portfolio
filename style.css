@@ -222,10 +222,9 @@ p { margin: 0 0 1rem; }
 .hero .lead { margin-top: 12px; }
 
 .hero-card {
-  padding: 28px; transform: rotate(1.5deg); --glass-tint: .6; /* darker navy tint so the figures stay crisp */
+  padding: 28px; --hero-tilt: rotate(1.5deg); transform: var(--hero-tilt); --glass-tint: .6; /* darker navy tint so the figures stay crisp */
   transition: transform .3s ease;
 }
-.hero-card:hover { transform: rotate(0) translateY(-4px); }
 
 /* ---------- Frosted glass panel ---------- */
 .glass-stage { position: relative; isolation: isolate; }
@@ -243,15 +242,20 @@ p { margin: 0 0 1rem; }
 /* brighter gold figures */
 .hero-card .hc-row strong { color: #FFC83D; }
 @media (prefers-color-scheme: light) {
-  .hero-card .hc-title, .hero-card .hc-row span { color: #C9D0E2; }
-  .hero-card .hc-row .hl { color: #F5F3EE; }
+  .hero-card .hc-title { color: #C9D0E2; }
 }
 .hc-title { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
-.hc-row { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
+.hero-card { display: grid; grid-template-columns: max-content 1fr; column-gap: 18px; }
+.hc-title { grid-column: 1 / -1; }
+/* each row: number column (as wide as the widest number) + label column */
+.hc-row {
+  grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center;
+  min-height: calc(2.5rem + 28px); padding: 14px 0; border-top: 1px solid var(--line);
+}
+@supports not (grid-template-columns: subgrid) { .hc-row { grid-template-columns: 7.5rem 1fr; column-gap: 18px; } }
 .hc-row:first-of-type { border-top: 0; }
-.hc-row strong { font-family: var(--serif); font-size: 2rem; min-width: 5.5rem; color: var(--accent); }
-.hc-row span { color: var(--muted); font-size: .95rem; line-height: 1.3; }
-.hc-row .hl { color: var(--text); font-weight: 700; }
+.hc-row strong { font-family: var(--serif); font-size: 2rem; line-height: 1.25; text-align: left; color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hero-card .hc-row span { color: #F5F3EE; font-weight: 600; font-size: .95rem; line-height: 1.3; }
 
 /* Buttons */
 .btn.primary { box-shadow: 0 8px 20px -8px var(--accent); }
@@ -343,7 +347,7 @@ p { margin: 0 0 1rem; }
 /* ---------- Responsive ---------- */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-  .hero-card { transform: none; }
+  .hero-card { --hero-tilt: none; }
 }
 @media (max-width: 560px) {
   .float-cta { right: 12px; bottom: 12px; padding: 10px 16px; }
@@ -1024,6 +1028,7 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .js [data-reveal-group]:not(.is-in) [data-reveal="head"], .js [data-reveal-group][data-reveal="head"]:not(.is-in),
   .js [data-reveal-group]:not(.is-in) [data-reveal="late"] { opacity: 0; }
   .js [data-reveal-group]:not(.is-in) [data-reveal="chip"] { opacity: 0; transform: translateY(8px); }
+  .js [data-reveal-group]:not(.is-in) [data-reveal="row"] { opacity: 0; transform: translateY(12px); }
   .js [data-reveal-group]:not(.is-in) .ai-bar { transform: scaleX(0); }
 
   /* entrance (until the item reports it is done; then its own hover transitions take over) */
@@ -1042,6 +1047,7 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
     transition: opacity 350ms ease-out, transform 350ms ease-out;
     transition-delay: calc(var(--reveal-lead) + var(--pi, 0) * var(--reveal-stagger) + 150ms + var(--ci, 0) * min(25ms, calc(400ms / var(--cn, 1))));
   }
+  .js .is-in [data-reveal="row"]:not(.rv-done) { transition: opacity 500ms ease-out, transform 500ms ease-out; transition-delay: calc(var(--ri, 0) * 90ms); }
   .js .is-in .ai-bar {
     transition: transform var(--reveal-bar-duration) ease-out;
     transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--reveal-bar-delay));
@@ -1049,6 +1055,8 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .js .rv-instant [data-reveal], .js .rv-instant[data-reveal], .js .rv-instant .ai-bar { transition: none !important; transition-delay: 0s !important; }
 }
 
+/* the hero card keeps its tilt and doesn't lift */
+@media (hover: hover) { .hero-card.spotlight:hover { transform: var(--hero-tilt); } }
 /* spotlight + 3px lift on every glass card with .spotlight (mouse devices only) */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .spotlight { --spotlight-strength: .05; /* glow strength: the one knob */ transition: transform 250ms ease-out, --spot-a 500ms ease-out; }
