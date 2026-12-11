@@ -892,3 +892,24 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
   .hero-actions .btn:hover .btn-arrow, .hero-actions .btn-li:hover svg { transform: none; }
   .hero-actions .btn.primary::after { display: none; }
 }
+
+/* ---------- Nav icon buttons (LinkedIn + CV download) ---------- */
+.nav ul a.li-icon { position: relative; width: 44px; height: 44px; }
+.nav ul a.li-icon svg { width: 20px; height: 20px; display: block; }
+.nav-li + .nav-li { margin-left: -11px; } /* ~11px between the two icon buttons (list gap is 22px) */
+.nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible {
+  color: var(--accent); border-color: var(--accent); transform: translateY(-2px);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.nav ul a.li-icon:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+/* CSS-only tooltip */
+.nav ul a.li-icon::before {
+  content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%; z-index: 60;
+  transform: translate(-50%, -4px); padding: 6px 10px; border-radius: 8px; white-space: nowrap;
+  font-size: .78rem; font-weight: 600; line-height: 1; color: var(--text);
+  background: color-mix(in srgb, var(--surface) 92%, #000); border: 1px solid var(--line);
+  box-shadow: 0 8px 20px -8px rgba(0,0,0,.6); pointer-events: none; opacity: 0;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.nav ul a.li-icon:hover::before, .nav ul a.li-icon:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible { transform: none; } }
