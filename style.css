@@ -711,37 +711,104 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 @media (prefers-reduced-motion: reduce) { .chip:hover { transform: none; } }
 .stk-anim .stack.in.settled .chip { transition-delay: 0s; }
 
-/* ---------- How I work (case studies) ---------- */
-.cases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.case {
-  display: flex; flex-direction: column; padding: 24px; border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(10px) saturate(150%); backdrop-filter: blur(10px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 40px -22px rgba(0,0,0,.55);
-  transition: transform .25s cubic-bezier(.2,.8,.2,1), border-color .25s ease;
+/* ---------- Shared glass tokens (used by the How I work cards; reuse them elsewhere) ---------- */
+:root {
+  --glass-blur: 12px;          /* backdrop blur strength */
+  --glass-a: .08;              /* white alpha, top-left of the glass */
+  --glass-b: .025;             /* white alpha, bottom-right of the glass */
+  --glass-reflect: .055;       /* diagonal reflection strength */
+  --glass-grain: .03;          /* frosted noise strength */
+  --glass-glow-rgb: 234,179,8; /* glow colour (gold) as r,g,b */
+  --glass-glow: .12;           /* glow strength around highlighted boxes */
 }
-.case:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 18px 40px -22px rgba(0,0,0,.55), 0 0 30px -8px color-mix(in srgb, var(--accent) 45%, transparent); }
+@media (max-width: 900px) { :root { --glass-blur: 8px; } }
+
+/* ---------- How I work (case studies) ---------- */
+#how-i-work { overflow-x: clip; }
+.cases {
+  position: relative; isolation: isolate; width: 100%;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch;
+}
+/* soft colour orbs behind the row so the glass has something to refract */
+.cases::before, .cases::after {
+  content: ""; position: absolute; z-index: -1; width: 300px; height: 300px; border-radius: 50%; pointer-events: none;
+  filter: blur(60px);
+}
+.cases::before { left: -60px; top: -50px; background: radial-gradient(circle, rgba(242,184,75,.9), rgba(242,184,75,0) 70%); opacity: .28; }
+.cases::after  { right: -60px; bottom: -60px; background: radial-gradient(circle, rgba(129,140,248,.9), rgba(129,140,248,0) 70%); opacity: .3; }
+
+.case {
+  position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: var(--radius);
+  background:
+    linear-gradient(135deg, rgba(255,255,255,var(--glass-reflect)) 0%, rgba(255,255,255,0) 40%),
+    linear-gradient(135deg, rgba(255,255,255,var(--glass-a)), rgba(255,255,255,var(--glass-b)));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%); backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 18px 40px -20px rgba(0,0,0,.55);
+  transition: transform .25s cubic-bezier(.2,.8,.2,1);
+}
+/* 1px gradient border, brightest top-left (brightens on hover via opacity) */
+.case::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: .7;
+  background: linear-gradient(135deg, rgba(255,255,255,.65), rgba(255,255,255,.08) 55%, rgba(255,255,255,.02));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  transition: opacity .25s ease;
+}
+/* frosted grain */
+.case::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: var(--glass-grain);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
 .case-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
 .case-icon {
-  flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px;
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px;
   color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent);
   border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
 }
-.case h3 { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; }
+/* gold glow behind the icon tile, revealed on hover (opacity only) */
+.case-icon::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+  box-shadow: 0 0 18px 2px rgba(var(--glass-glow-rgb), .55);
+}
+.case h3 { margin: 0; font-family: var(--serif); font-size: 1.2rem; line-height: 1.25; color: #fff; }
 .case-rows { margin: 0; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .case-row dt { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
-.case-row dd { margin: 0; font-size: .95rem; color: var(--muted); }
+.case-row dd { margin: 0; font-size: .95rem; color: #CBD2E2; }
+/* result box pinned to the bottom of every card */
 .case-result {
   margin-top: auto; padding: 12px 14px; border-radius: 12px;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border-left: 3px solid var(--accent);
+  background: linear-gradient(135deg, rgba(var(--glass-glow-rgb), .16), rgba(var(--glass-glow-rgb), .04));
+  border: 1px solid rgba(var(--glass-glow-rgb), .3); border-left: 3px solid var(--accent);
+  box-shadow: 0 0 24px rgba(var(--glass-glow-rgb), var(--glass-glow));
 }
 .case-result dt { color: var(--accent); }
-.case-result dd { color: var(--text); font-weight: 600; }
+.case-result dd { color: #fff; font-weight: 600; }
+
+@media (prefers-color-scheme: light) {
+  :root { --glass-a: .6; --glass-b: .35; --glass-reflect: .4; }
+  .case h3, .case-result dd { color: var(--text); }
+  .case-row dd { color: var(--muted); }
+  .case::before { background: linear-gradient(135deg, rgba(255,255,255,.95), rgba(0,0,0,.08) 55%, rgba(0,0,0,.02)); }
+}
+/* no backdrop-filter support: slightly more opaque card so text stays readable */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .case { background: linear-gradient(135deg, rgba(40,52,86,.92), rgba(21,30,55,.92)); }
+}
+
+@media (hover: hover) {
+  .case:hover { transform: translateY(-6px); }
+  .case:hover::before { opacity: 1; }
+  .case:hover .case-icon::after { opacity: 1; }
+}
+
+/* fade-in on scroll, staggered (transform + opacity only) */
 .case-anim .case { opacity: 0; transform: translateY(18px); }
-.case-anim .cases.in .case { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1), border-color .25s ease; transition-delay: calc(var(--i) * 120ms), calc(var(--i) * 120ms), 0s; }
-.case-anim .cases.in.settled .case { transition-delay: 0s; transition-duration: .25s; }
-.case-anim .cases.in .case:hover { transform: translateY(-4px); transition-delay: 0s; }
-@media (max-width: 900px) { .cases { grid-template-columns: 1fr; } }
-@media (prefers-reduced-motion: reduce) { .case:hover { transform: none; } }
+.case-anim .cases.in .case { opacity: 1; transform: none; transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i) * 120ms); }
+.case-anim .cases.in.settled .case { transition: transform .25s cubic-bezier(.2,.8,.2,1); transition-delay: 0s; }
+@media (hover: hover) { .case-anim .cases.in .case:hover { transform: translateY(-6px); transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .case:hover { transform: none !important; } }
+
+@media (max-width: 900px) {
+  .cases { grid-template-columns: minmax(0, 1fr); }
+  .cases::before, .cases::after { width: 220px; height: 220px; }
+}
