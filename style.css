@@ -699,6 +699,8 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 }
 .chip:hover .chip-icon::before { background-color: var(--brand, var(--text-strong)); }
 .chip.has-brand:hover .chip-icon::after { opacity: 1; }
+/* Confluence, Slack, Zendesk: show the real full-colour logo on hover */
+.chip.has-color:hover .chip-icon::before { -webkit-mask: none; mask: none; background: var(--icon-color) center / contain no-repeat; }
 .stk-anim .chip { opacity: 0; transform: translateY(12px); }
 .stk-anim .stack.in .chip { opacity: 1; transform: none; transition: opacity .5s ease, transform .5s cubic-bezier(.2,.8,.2,1), border-color .2s ease, box-shadow .2s ease; transition-delay: calc(var(--i) * 40ms), calc(var(--i) * 40ms), 0s, 0s; }
 .stk-anim .stack.in .chip:hover { transform: translateY(-2px); transition-delay: 0s; }
