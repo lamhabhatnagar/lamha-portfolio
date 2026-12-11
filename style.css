@@ -815,6 +815,7 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 
 /* ---------- Hero intro paragraph ---------- */
 .hero-copy .lead {
+  font-size: 1.1rem; /* was 1.25rem */
   max-width: 60ch;
   color: color-mix(in srgb, var(--muted) 92%, var(--text)); /* ~8% brighter than before */
   animation: lead-in .7s ease-out .3s backwards;
