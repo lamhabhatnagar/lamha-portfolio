@@ -777,6 +777,16 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .hero-copy .lead .hl { color: var(--text); font-weight: 700; font-style: normal; }
 @keyframes lead-in { from { opacity: 0; transform: translateY(12px); } }
 
+/* ---------- Hero team line (under the role title) ---------- */
+.hero-copy .team-line {
+  margin: 10px 0 0; font-size: .98rem; line-height: 1.5; font-weight: 400;
+  color: color-mix(in srgb, var(--muted) 80%, var(--text)); /* a touch brighter than the intro paragraph */
+  animation: lead-in .7s ease-out .2s backwards;
+}
+.hero-copy .team-line strong { color: var(--text); font-weight: 700; }
+.hero-copy .team-line + .lead { margin-top: 16px; }
+@container hero (min-width: 600px) { .hero-copy .team-line { white-space: nowrap; } }
+
 /* ---------- Hero button group ---------- */
 /* Tuning knobs: --btn-h (height), --btn-gap (space between buttons), --btn-radius, --btn-pad-x, --btn-icon, --btn-icon-gap */
 .hero-copy { container-type: inline-size; container-name: hero; }
