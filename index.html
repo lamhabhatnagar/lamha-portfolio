@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=24">
+  <link rel="stylesheet" href="style.css?v=25">
 </head>
 <body>
 
@@ -363,13 +363,62 @@
     </section>
   </main>
 
+  <button class="to-top" type="button" aria-label="Back to top" aria-hidden="true" tabindex="-1">
+    <span class="tt-body">
+      <span class="tt-chip" aria-hidden="true">
+        <svg viewBox="0 0 46 46" focusable="false">
+          <circle cx="23" cy="23" r="22.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <circle cx="23" cy="23" r="18.2" fill="none" stroke="currentColor" stroke-width="4" stroke-dasharray="5 9.92" transform="rotate(-8 23 23)"/>
+          <circle cx="23" cy="23" r="13" fill="rgba(255,255,255,.05)" stroke="currentColor" stroke-opacity=".55" stroke-width="1"/>
+        </svg>
+      </span>
+      <svg class="tt-progress" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+        <circle class="tt-track" cx="28" cy="28" r="26.5" fill="none" stroke-width="3"/>
+        <circle class="tt-bar" cx="28" cy="28" r="26.5" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="166.5" stroke-dashoffset="166.5"/>
+      </svg>
+      <svg class="tt-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </span>
+  </button>
+
   <footer class="site-footer">
     <div class="wrap">
       <p>&copy; <span id="year">2026</span> Lamha Bhatnagar</p>
-      <p><a href="#top">Back to top &uarr;</a></p>
     </div>
   </footer>
 
+  <script>
+    (function () {
+      var btn = document.querySelector('.to-top');
+      if (!btn) return;
+      var bar = btn.querySelector('.tt-bar');
+      var C = 166.5, SHOW_AT = 400, shown = false, dropped = false, queued = false;
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function update() {
+        queued = false;
+        var y = window.pageYOffset || document.documentElement.scrollTop;
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+        bar.style.strokeDashoffset = (C * (1 - p)).toFixed(1);
+        var want = y > SHOW_AT;
+        if (want !== shown) {
+          shown = want;
+          btn.classList.toggle('show', shown);
+          btn.setAttribute('aria-hidden', shown ? 'false' : 'true');
+          btn.tabIndex = shown ? 0 : -1;
+          if (shown && !dropped) { dropped = true; btn.classList.add('dropped'); }
+        }
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue, { passive: true });
+      btn.addEventListener('click', function () {
+        window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+        var logo = document.querySelector('.logo');
+        if (logo) logo.focus({ preventScroll: true });
+      });
+      update();
+    })();
+  </script>
   <script>
     (function () {
       var list = document.querySelector('.timeline');

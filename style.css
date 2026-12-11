@@ -431,7 +431,7 @@ p { margin: 0 0 1rem; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 @media print {
-  .site-header, .hero-actions, .skip { display: none; }
+  .site-header, .hero-actions, .skip, .to-top { display: none; }
   .section { padding: 24px 0; }
 }
 
@@ -926,3 +926,56 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong { letter-spacing: -.01
 .res-anim .case-result .fig.in { opacity: 1; transform: none; transition: opacity .5s ease-out, transform .5s ease-out; }
 .res-anim .case-result .res-arrow.in { opacity: .7; }
 .case-result .fig { font-variant-numeric: tabular-nums; }
+
+/* ---------- Floating back-to-top (casino chip) ---------- */
+.to-top {
+  --tt-size: 56px;
+  position: fixed; z-index: 70; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom));
+  width: var(--tt-size); height: var(--tt-size); padding: 0; border: 0; border-radius: 50%; background: none;
+  color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent;
+  opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none;
+  transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.to-top.show { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+.to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tt-body { position: absolute; inset: 0; display: block; border-radius: 50%; transition: transform .2s ease-out; }
+.to-top.dropped .tt-body { animation: tt-drop .6s cubic-bezier(.3,1.6,.5,1); }
+@keyframes tt-drop { from { transform: scale(.8); } }
+/* soft gold glow under the chip (strengthens on hover via opacity) */
+.tt-body::before {
+  content: ""; position: absolute; inset: 9%; border-radius: 50%; pointer-events: none; opacity: .6;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 45%, transparent); transition: opacity .3s ease;
+}
+.tt-chip {
+  position: absolute; inset: 9%; display: block; border-radius: 50%;
+  background: rgba(11,16,32,.6); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  transition: transform .4s ease-out;
+}
+.tt-chip svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tt-progress { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+.tt-track { stroke: color-mix(in srgb, var(--accent) 18%, transparent); }
+.tt-bar { stroke: var(--accent); }
+.tt-arrow {
+  position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; display: block;
+  animation: tt-bob 2.4s ease-in-out infinite;
+}
+@keyframes tt-bob { 0%, 100% { transform: translateY(1.5px); } 50% { transform: translateY(-1.5px); } }
+@media (hover: hover) {
+  .to-top:hover .tt-body { transform: translateY(-3px); }
+  .to-top:hover .tt-chip { transform: rotate(90deg); }
+  .to-top:hover .tt-body::before { opacity: 1; }
+  .to-top:hover .tt-arrow { animation-duration: 1.2s; }
+}
+.to-top:active .tt-body { transform: scale(.94); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .tt-chip { background: #0B1020; }
+}
+@media (max-width: 560px) {
+  .to-top { --tt-size: 48px; }
+  .tt-arrow { width: 20px; height: 20px; }
+  .site-footer { padding-bottom: calc(28px + 56px + env(safe-area-inset-bottom)); } /* keep the chip off the footer text */
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top:hover .tt-chip { transform: none; }
+  .to-top:hover .tt-body { transform: none; }
+}
