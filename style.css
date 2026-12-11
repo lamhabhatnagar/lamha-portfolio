@@ -109,12 +109,27 @@ p { margin: 0 0 1rem; }
 
 /* Download CV: eye-catching button with PDF icon */
 .btn.btn-cv {
-  display: inline-flex; align-items: center; gap: 10px;
-  background: var(--accent-2); color: var(--accent-ink); border-color: var(--accent-2);
-  box-shadow: 0 8px 22px -8px var(--accent-2);
+  position: relative; overflow: hidden; isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  line-height: 1; padding: 13px 26px;
+  background: linear-gradient(120deg, #2DD4BF 0%, #38BDF8 55%, #818CF8 100%);
+  color: #0B1020; border-color: transparent;
+  box-shadow: 0 10px 26px -8px rgba(56, 189, 248, .7), inset 0 1px 0 rgba(255,255,255,.45);
 }
-.btn.btn-cv:hover { border-color: var(--accent-2); box-shadow: 0 12px 28px -8px var(--accent-2); }
-.btn-cv .pdf-icon { flex: none; }
+.btn.btn-cv:hover { border-color: transparent; box-shadow: 0 14px 32px -8px rgba(56, 189, 248, .85), inset 0 1px 0 rgba(255,255,255,.45); }
+.btn-cv .pdf-icon { flex: none; display: block; }
+.btn-cv .cv-text { display: inline-flex; align-items: center; line-height: 1; }
+/* glass shimmer sweeping across the button */
+.btn-cv::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -70%; width: 45%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent 0%, rgba(255,255,255,.65) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  animation: cv-shimmer 3s ease-in-out 1s infinite;
+}
+@keyframes cv-shimmer { 0%, 55% { left: -70%; } 100% { left: 130%; } }
+/* download arrow bobs to draw the eye */
+.btn-cv .pdf-arrow { animation: cv-arrow 1.4s ease-in-out infinite; }
+@keyframes cv-arrow { 0%, 100% { transform: translateY(-1.2px); } 50% { transform: translateY(2px); } }
 .btn-cv .cv-tag {
   margin-left: 6px; padding: 2px 8px; border-radius: 6px;
   background: var(--accent-ink); color: var(--accent-2);
