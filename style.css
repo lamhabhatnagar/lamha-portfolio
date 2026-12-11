@@ -822,3 +822,73 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 }
 .hero-copy .lead .hl { color: var(--text); font-weight: 700; font-style: normal; }
 @keyframes lead-in { from { opacity: 0; transform: translateY(12px); } }
+
+/* ---------- Hero button group ---------- */
+/* Tuning knobs: --btn-h (height), --btn-gap (space between buttons), --btn-radius, --btn-pad-x, --btn-icon, --btn-icon-gap */
+.hero-copy { container-type: inline-size; container-name: hero; }
+.hero-actions {
+  --btn-h: 52px; --btn-gap: 12px; --btn-radius: 999px; --btn-pad-x: 28px; --btn-icon: 20px; --btn-icon-gap: 10px;
+  display: flex; flex-direction: column; flex-wrap: nowrap; gap: var(--btn-gap); margin-top: 32px;
+}
+.hero-actions + .chips { margin-top: 36px; }
+@container hero (min-width: 460px) {
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); --btn-gap: 14px; }
+}
+@container hero (min-width: 800px) {
+  .hero-actions { display: flex; flex-direction: row; flex-wrap: nowrap; align-items: center; }
+  .hero-actions .btn { flex: 0 0 auto; }
+}
+
+.hero-actions .btn {
+  position: relative; box-sizing: border-box; height: var(--btn-h); min-width: 150px; padding: 0 var(--btn-pad-x);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--btn-icon-gap);
+  border-radius: var(--btn-radius); border-width: 1px; font-size: 1rem; font-weight: 600; line-height: 1; white-space: nowrap;
+  transition: transform .22s ease-out, box-shadow .22s ease-out, border-color .22s ease-out, background .22s ease-out;
+  animation: btn-in .5s ease-out backwards;
+}
+.hero-actions .btn:nth-child(1) { animation-delay: 1.0s; }
+.hero-actions .btn:nth-child(2) { animation-delay: 1.08s; }
+.hero-actions .btn:nth-child(3) { animation-delay: 1.16s; }
+.hero-actions .btn:nth-child(4) { animation-delay: 1.24s; }
+@keyframes btn-in { from { opacity: 0; transform: translateY(10px); } }
+.hero-actions .btn svg { flex: none; display: block; width: var(--btn-icon); height: var(--btn-icon); transition: transform .22s ease-out; }
+.hero-actions .btn:hover { transform: translateY(-3px); }
+.hero-actions .btn:active { transform: translateY(0); }
+.hero-actions .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* primary: solid gold, stronger glow + one light sweep on hover */
+.hero-actions .btn.primary { overflow: hidden; isolation: isolate; box-shadow: 0 8px 20px -8px var(--accent); }
+.hero-actions .btn.primary:hover { box-shadow: 0 16px 34px -8px color-mix(in srgb, var(--accent) 90%, transparent); }
+.hero-actions .btn.primary:active { box-shadow: 0 5px 12px -6px var(--accent); }
+.hero-actions .btn.primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; z-index: 1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+}
+.hero-actions .btn.primary:hover::after { transform: translateX(380%) skewX(-20deg); transition: transform .7s ease-out; }
+
+/* CV: look unchanged, just the same hover lift / pressed state */
+.hero-actions .btn.btn-cv { transition: transform .22s ease-out, box-shadow .22s ease-out; }
+.hero-actions .btn.btn-cv:active { box-shadow: 0 6px 14px -8px rgba(56, 189, 248, .7), inset 0 1px 0 rgba(255,255,255,.45); }
+
+/* See experience + LinkedIn: matching outline buttons */
+.hero-actions .btn:not(.primary):not(.btn-cv) {
+  color: var(--text); background: color-mix(in srgb, var(--text) 4%, transparent);
+  border-color: color-mix(in srgb, var(--text) 26%, transparent);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hero-actions .btn:not(.primary):not(.btn-cv):hover {
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--text));
+  box-shadow: 0 10px 24px -14px rgba(0,0,0,.6);
+}
+.hero-actions .btn:not(.primary):not(.btn-cv):active { box-shadow: 0 4px 10px -8px rgba(0,0,0,.6); }
+.hero-actions .btn-arrow { display: inline-block; transition: transform .22s ease-out; }
+.hero-actions .btn:hover .btn-arrow { transform: translateX(4px); }
+.hero-actions .btn-li:hover svg { transform: scale(1.1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-actions .btn:hover, .hero-actions .btn:active { transform: none; }
+  .hero-actions .btn:hover .btn-arrow, .hero-actions .btn-li:hover svg { transform: none; }
+  .hero-actions .btn.primary::after { display: none; }
+}
