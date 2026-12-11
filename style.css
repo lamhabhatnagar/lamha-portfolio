@@ -249,6 +249,21 @@ p { margin: 0 0 1rem; }
   transition: transform .3s ease;
 }
 .hero-card:hover { transform: rotate(0) translateY(-4px); }
+
+/* Translucent glass panel */
+.hero-card {
+  background:
+    linear-gradient(135deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 45%, rgba(255,255,255,.08) 100%),
+    color-mix(in srgb, var(--surface) 38%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+  border: 1px solid rgba(255,255,255,.22);
+  box-shadow:
+    0 18px 40px -16px rgba(0,0,0,.55),
+    inset 0 1px 0 rgba(255,255,255,.35),
+    inset 0 -1px 0 rgba(255,255,255,.06);
+}
+.hero-card .hc-row { border-top-color: rgba(255,255,255,.14); }
 .hc-title { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
 .hc-row { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line); }
 .hc-row:first-of-type { border-top: 0; }
