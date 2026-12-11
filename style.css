@@ -910,3 +910,8 @@ h1, h2, h3, .logo-text, .stat-grid strong, .hc-row strong, .card .big { letter-s
 }
 .nav ul a.li-icon:hover::before, .nav ul a.li-icon:focus-visible::before { opacity: 1; transform: translate(-50%, 0); }
 @media (prefers-reduced-motion: reduce) { .nav ul a.li-icon:hover, .nav ul a.li-icon:focus-visible { transform: none; } }
+
+/* Get in touch: paper-plane take-off nudge on hover */
+.hero-actions .btn.primary svg { transition: transform .2s ease-out; }
+.hero-actions .btn.primary:hover svg { transform: translate(3px, -3px); }
+@media (prefers-reduced-motion: reduce) { .hero-actions .btn.primary:hover svg { transform: none; } }
