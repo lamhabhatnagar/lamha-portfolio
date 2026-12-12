@@ -1085,6 +1085,12 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 .game-label { margin: 0 0 10px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
 .game-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .game-chips li { padding: 4px 12px; font-size: .88rem; color: var(--text-strong); }
+.game-chips .game-more { padding: 4px 12px; font: inherit; font-size: .88rem; color: var(--text-strong); cursor: pointer; }
+.game-chips .game-more:hover { transform: translateY(-1px); }
+.game-chips:not(.open) .is-extra { display: none; }
+.game-chips.open .is-extra { animation: chip-in .35s ease-out backwards; animation-delay: calc(var(--k, 0) * 30ms); }
+.game-chips.is-closing .is-extra { animation: none; }
+@keyframes chip-in { from { opacity: 0; transform: translateY(6px); } }
 
 .ace-wrap {
   --card-w: 300px; --card-tilt: 10; --card-float: 6s; --card-lift: 8px;

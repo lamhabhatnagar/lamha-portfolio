@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=43">
+  <link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 
@@ -92,6 +92,36 @@
 
     <!-- ABOUT -->
     <section class="section about" id="about">
+      <script>
+        /* GAME TYPES: add, delete or reorder items here. The chips and the "+N more" count update automatically. */
+        window.GAME_TYPES = [
+        "Slots",
+        "Megaways",
+        "Jackpot slots",
+        "Classic slots",
+        "Table games",
+        "Blackjack",
+        "Roulette",
+        "Baccarat",
+        "Live casino",
+        "Game shows",
+        "Crash",
+        "Mines",
+        "Plinko",
+        "Dice",
+        "Keno",
+        "Instant win",
+        "Scratch card",
+        "Poker",
+        "Video poker",
+        "Lottery",
+        "Bingo",
+        "Slingo",
+        "Virtual sports",
+        "Fishing games",
+        "Arcade games"
+        ];
+      </script>
       <div class="container two-col about-grid" data-reveal-group>
         <div class="about-side">
           <h2 data-reveal="head">About</h2>
@@ -121,8 +151,46 @@
           <p data-reveal>Day to day I work with Development, IT, Finance, Legal, Account Management and Casino Operations to protect uptime, player experience and GGR.</p>
           <p data-reveal>I also use AI tools (ChatGPT, Claude, Gemini) daily to speed up investigations, documentation, reporting and automation, and I train teams to do the same.</p>
           <div class="game-types" data-reveal>
-            <p class="game-label">Game types I work with</p>
-            <ul class="game-chips"><li class="glass-chip">Slots</li><li class="glass-chip">Table</li><li class="glass-chip">Live</li><li class="glass-chip">Crash</li><li class="glass-chip">Instant win</li><li class="glass-chip">Scratch card</li><li class="glass-chip">Poker</li><li class="glass-chip">Lottery</li><li class="glass-chip">Bingo</li></ul>
+            <p class="game-label">Types of provider games I&rsquo;ve integrated</p>
+            <ul class="game-chips" id="game-chips"><noscript><li class="glass-chip">Slots, table games, live casino, crash and more</li></noscript></ul>
+            <script>
+              (function () {
+                var types = window.GAME_TYPES || [], ul = document.getElementById('game-chips');
+                if (!ul || !types.length) return;
+                var mq = window.matchMedia('(max-width: 699px)');
+                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var items = types.map(function (t) { var li = document.createElement('li'); li.className = 'glass-chip'; li.textContent = t; ul.appendChild(li); return li; });
+                var more = document.createElement('li'), btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'glass-chip game-more'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'game-chips');
+                more.appendChild(btn); ul.appendChild(more);
+                var open = false, busy = false;
+                function limit() { return mq.matches ? 8 : 12; }
+                function apply() {
+                  var n = limit(), hidden = Math.max(0, items.length - n);
+                  items.forEach(function (li, i) { li.classList.toggle('is-extra', i >= n); li.style.setProperty('--k', Math.max(0, i - n)); });
+                  more.hidden = hidden === 0;
+                  btn.textContent = open ? 'Show less' : '+' + hidden + ' more';
+                }
+                function animate(from, to, done) {
+                  if (reduce) { done(); return; }
+                  busy = true; ul.style.overflow = 'hidden'; ul.style.height = from + 'px'; ul.offsetHeight;
+                  ul.style.transition = 'height .4s ease'; ul.style.height = to + 'px';
+                  setTimeout(function () { ul.style.height = ul.style.overflow = ul.style.transition = ''; busy = false; done(); }, 420);
+                }
+                btn.addEventListener('click', function () {
+                  if (busy) return;
+                  var h0 = ul.offsetHeight;
+                  open = !open; ul.classList.toggle('open', open);
+                  btn.setAttribute('aria-expanded', open); apply();
+                  var h1 = ul.offsetHeight;
+                  if (!open) { ul.classList.add('open'); ul.classList.add('is-closing'); /* keep extras visible while the height shrinks */
+                    animate(h0, h1, function () { ul.classList.remove('open', 'is-closing'); }); }
+                  else animate(h0, h1, function () {});
+                });
+                mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
+                apply();
+              })();
+            </script>
           </div>
         </div>
       </div>
