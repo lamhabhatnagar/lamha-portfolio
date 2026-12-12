@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body>
 
@@ -95,24 +95,25 @@
       <div class="container two-col about-grid" data-reveal-group>
         <div class="about-side">
           <h2 data-reveal="head">About</h2>
-          <!-- 3D casino-chip photo medallion. Replace the photo: drop your picture at assets/lamha.webp (or change the src below to your file name) -->
-          <div class="medal-wrap" data-reveal>
-            <div class="medal-float">
-              <div class="medal">
-                <span class="medal-glow" aria-hidden="true"></span>
-                <span class="medal-edge e3" aria-hidden="true"></span>
-                <span class="medal-edge e2" aria-hidden="true"></span>
-                <span class="medal-edge e1" aria-hidden="true"></span>
-                <div class="medal-face">
-                  <span class="medal-rim" aria-hidden="true"></span>
-                  <span class="medal-ring" aria-hidden="true"></span>
-                  <div class="medal-photo"><img src="assets/lamha.webp" alt="Lamha Bhatnagar" width="1536" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/avatar-placeholder.svg'"></div>
-                  <span class="medal-shine" aria-hidden="true"><span class="medal-glint"></span></span>
+          <!-- 3D glass playing card with your photo. Replace the photo: drop your picture at assets/lamha.webp (or change the src below). Portrait or landscape both work. -->
+          <div class="ace-wrap" data-reveal>
+            <div class="ace-float">
+              <div class="ace">
+                <span class="ace-glow" aria-hidden="true"></span>
+                <span class="ace-edge e3" aria-hidden="true"></span>
+                <span class="ace-edge e2" aria-hidden="true"></span>
+                <span class="ace-edge e1" aria-hidden="true"></span>
+                <div class="ace-face">
+                  <span class="ace-suits" aria-hidden="true"></span>
+                  <span class="ace-idx tl" aria-hidden="true"><b>A</b><i>&spades;</i></span>
+                  <span class="ace-idx br" aria-hidden="true"><b>A</b><i>&spades;</i></span>
+                  <div class="ace-photo"><img src="assets/lamha.webp" alt="Lamha Bhatnagar" width="1536" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/avatar-placeholder.svg'"></div>
+                  <span class="ace-sheen" aria-hidden="true"><span class="ace-foil"></span><span class="ace-glint"></span></span>
                 </div>
               </div>
             </div>
-            <span class="deco deco-die" aria-hidden="true"><span class="deco-in"><span class="die"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></span></span></span>
             <span class="deco deco-chip" aria-hidden="true"><span class="deco-in"><span class="mini-chip"></span></span></span>
+            <span class="deco deco-die" aria-hidden="true"><span class="deco-in"><span class="die"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></span></span></span>
           </div>
         </div>
         <div class="prose about-text">
@@ -636,9 +637,9 @@
     })();
   </script>
   <script>
-    /* About medallion: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
+    /* About card: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
     (function () {
-      var wrap = document.querySelector('.medal-wrap'), sec = document.getElementById('about');
+      var wrap = document.querySelector('.ace-wrap'), sec = document.getElementById('about');
       if (!wrap || !sec) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
