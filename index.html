@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=39">
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 
@@ -91,13 +91,38 @@
     </section>
 
     <!-- ABOUT -->
-    <section class="section" id="about">
-      <div class="container two-col" data-reveal-group>
-        <h2 data-reveal="head">About</h2>
-        <div class="prose">
+    <section class="section about" id="about">
+      <div class="container two-col about-grid" data-reveal-group>
+        <div class="about-side">
+          <h2 data-reveal="head">About</h2>
+          <!-- 3D casino-chip photo medallion. Replace the photo: drop your picture at assets/lamha.jpg (about 800px wide, square-ish, face centred) -->
+          <div class="medal-wrap" data-reveal>
+            <div class="medal-float">
+              <div class="medal">
+                <span class="medal-glow" aria-hidden="true"></span>
+                <span class="medal-edge e3" aria-hidden="true"></span>
+                <span class="medal-edge e2" aria-hidden="true"></span>
+                <span class="medal-edge e1" aria-hidden="true"></span>
+                <div class="medal-face">
+                  <span class="medal-rim" aria-hidden="true"></span>
+                  <span class="medal-ring" aria-hidden="true"></span>
+                  <div class="medal-photo"><img src="assets/lamha.jpg" alt="Lamha Bhatnagar" width="800" height="800" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/avatar-placeholder.svg'"></div>
+                  <span class="medal-shine" aria-hidden="true"><span class="medal-glint"></span></span>
+                </div>
+              </div>
+            </div>
+            <span class="deco deco-die" aria-hidden="true"><span class="deco-in"><span class="die"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></span></span></span>
+            <span class="deco deco-chip" aria-hidden="true"><span class="deco-in"><span class="mini-chip"></span></span></span>
+          </div>
+        </div>
+        <div class="prose about-text">
           <p data-reveal>I manage the casino product life cycle from staging to production: quality audits, QA/UAT, release readiness and go-live for new games, providers and integrations.</p>
-          <p data-reveal>Day to day I work with Development, IT, Finance, Legal, Account Management and Casino Operations to protect uptime, player experience and GGR. Games span slots, table, live, crash, instant win, scratch card, poker, lottery and bingo.</p>
+          <p data-reveal>Day to day I work with Development, IT, Finance, Legal, Account Management and Casino Operations to protect uptime, player experience and GGR.</p>
           <p data-reveal>I also use AI tools (ChatGPT, Claude, Gemini) daily to speed up investigations, documentation, reporting and automation, and I train teams to do the same.</p>
+          <div class="game-types" data-reveal>
+            <p class="game-label">Game types I work with</p>
+            <ul class="game-chips"><li class="glass-chip">Slots</li><li class="glass-chip">Table</li><li class="glass-chip">Live</li><li class="glass-chip">Crash</li><li class="glass-chip">Instant win</li><li class="glass-chip">Scratch card</li><li class="glass-chip">Poker</li><li class="glass-chip">Lottery</li><li class="glass-chip">Bingo</li></ul>
+          </div>
         </div>
       </div>
     </section>
@@ -608,6 +633,30 @@
           if (!raf) raf = requestAnimationFrame(frame);
         }, { passive: true });
       }
+    })();
+  </script>
+  <script>
+    /* About medallion: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
+    (function () {
+      var wrap = document.querySelector('.medal-wrap'), sec = document.getElementById('about');
+      if (!wrap || !sec) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+      function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+      function frame() {
+        cx += (tx - cx) * 0.08; cy += (ty - cy) * 0.08;
+        wrap.style.setProperty('--nx', cx.toFixed(4)); wrap.style.setProperty('--ny', cy.toFixed(4));
+        raf = (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) ? requestAnimationFrame(frame) : 0;
+      }
+      function go() { if (!raf) raf = requestAnimationFrame(frame); }
+      sec.addEventListener('pointermove', function (e) {
+        var r = wrap.getBoundingClientRect();
+        tx = clamp((e.clientX - (r.left + r.width / 2)) / 450);
+        ty = clamp((e.clientY - (r.top + r.height / 2)) / 450);
+        go();
+      }, { passive: true });
+      sec.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
     })();
   </script>
 </body>
