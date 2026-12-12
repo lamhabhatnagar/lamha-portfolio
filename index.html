@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="style.css?v=46">
 </head>
 <body>
 
@@ -125,32 +125,26 @@
       <div class="container two-col about-grid" data-reveal-group>
         <div class="about-side">
           <h2 data-reveal="head">About</h2>
-          <!-- 3D casino-lobby photo tile. Replace the photo: overwrite assets/lamha.webp (+ assets/lamha.jpg as fallback). Any size; the face is kept centred by object-position in style.css. -->
-          <a class="lobby-wrap" href="#contact" aria-label="Get in touch with Lamha Bhatnagar" data-reveal>
-            <span class="lobby-floor" aria-hidden="true"></span>
-            <span class="lobby-glow" aria-hidden="true"></span>
-            <span class="lobby-lift">
-              <span class="lobby-float">
-                <span class="lobby-tile">
-                  <span class="lobby-drop" aria-hidden="true"></span>
-                  <span class="lobby-edge e3" aria-hidden="true"></span>
-                  <span class="lobby-edge e2" aria-hidden="true"></span>
-                  <span class="lobby-edge e1" aria-hidden="true"></span>
-                  <span class="lobby-face">
-                    <picture>
-                      <source srcset="assets/lamha.webp" type="image/webp">
-                      <img src="assets/lamha.jpg" alt="Lamha Bhatnagar" width="1536" height="1024" loading="lazy" decoding="async">
-                    </picture>
-                  </span>
-                  <span class="lobby-ring" aria-hidden="true"><i></i></span>
-                  <span class="lobby-ribbon" aria-hidden="true"><b>Featured</b></span>
-                  <span class="lobby-tag" aria-hidden="true">WA.Technology</span>
-                  <span class="lobby-info"><strong>Lamha Bhatnagar</strong><span>Technical Product &amp; Client Success Manager</span></span>
-                  <span class="lobby-play" aria-hidden="true"><i>&#9654;</i><b>Let&rsquo;s talk</b></span>
+          <!-- Arch-window portrait. Replace the photo: overwrite assets/lamha-cutout.webp (transparent background, about 860x1024, you at the bottom edge). -->
+          <div class="arch-wrap" data-reveal>
+            <span class="arch-glow" aria-hidden="true"></span>
+            <span class="arch-floor" aria-hidden="true"></span>
+            <div class="arch-float">
+              <div class="arch-stage">
+                <span class="arch-edge e3" aria-hidden="true"></span>
+                <span class="arch-edge e2" aria-hidden="true"></span>
+                <span class="arch-edge e1" aria-hidden="true"></span>
+                <span class="arch-frame" aria-hidden="true">
+                  <span class="arch-inner"><span class="arch-cone"></span><span class="arch-land"></span></span>
                 </span>
-              </span>
-            </span>
-          </a>
+                <span class="arch-ring" aria-hidden="true"><i></i></span>
+                <span class="arch-me"><img src="assets/lamha-cutout.webp" alt="Lamha Bhatnagar" width="860" height="1024" loading="lazy" decoding="async"></span>
+              </div>
+            </div>
+            <span class="deco deco-chip-a" aria-hidden="true"><span class="deco-in"><span class="gchip"></span></span></span>
+            <span class="deco deco-chip-b" aria-hidden="true"><span class="deco-in"><span class="gchip"></span></span></span>
+            <span class="deco deco-die" aria-hidden="true"><span class="deco-in"><span class="die"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></span></span></span>
+          </div>
         </div>
         <div class="prose about-text">
           <p data-reveal>I manage the casino product life cycle from staging to production: quality audits, QA/UAT, release readiness and go-live for new games, providers and integrations.</p>
@@ -711,9 +705,9 @@
     })();
   </script>
   <script>
-    /* About tile: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
+    /* About arch: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
     (function () {
-      var wrap = document.querySelector('.lobby-wrap'), sec = document.getElementById('about');
+      var wrap = document.querySelector('.arch-wrap'), sec = document.getElementById('about');
       if (!wrap || !sec) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
