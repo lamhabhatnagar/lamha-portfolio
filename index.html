@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=46">
+  <link rel="stylesheet" href="style.css?v=47">
 </head>
 <body>
 
@@ -125,25 +125,27 @@
       <div class="container two-col about-grid" data-reveal-group>
         <div class="about-side">
           <h2 data-reveal="head">About</h2>
-          <!-- Arch-window portrait. Replace the photo: overwrite assets/lamha-cutout.webp (transparent background, about 860x1024, you at the bottom edge). -->
-          <div class="arch-wrap" data-reveal>
-            <span class="arch-glow" aria-hidden="true"></span>
-            <span class="arch-floor" aria-hidden="true"></span>
-            <div class="arch-float">
-              <div class="arch-stage">
-                <span class="arch-edge e3" aria-hidden="true"></span>
-                <span class="arch-edge e2" aria-hidden="true"></span>
-                <span class="arch-edge e1" aria-hidden="true"></span>
-                <span class="arch-frame" aria-hidden="true">
-                  <span class="arch-inner"><span class="arch-cone"></span><span class="arch-land"></span></span>
+          <!-- Seal-ring portrait. Replace the photo: overwrite assets/lamha-cutout.webp (transparent background, about 860x1024, you at the bottom edge).
+               Edit the rotating text in the <textPath> below (keep the dots as the gold <tspan>s). -->
+          <div class="seal-wrap" data-reveal>
+            <span class="seal-glow" aria-hidden="true"></span>
+            <span class="seal-floor" aria-hidden="true"></span>
+            <div class="seal-float">
+              <div class="seal-stage">
+                <svg class="seal-ring" viewBox="0 0 344 344" aria-hidden="true" focusable="false">
+                  <circle class="seal-line" cx="172" cy="172" r="168"/>
+                  <circle class="seal-line" cx="172" cy="172" r="145"/>
+                  <g class="seal-spin">
+                    <defs><path id="seal-path" d="M172,20 A152,152 0 0,1 172,324 A152,152 0 0,1 172,20 Z"/></defs>
+                    <text class="seal-text"><textPath href="#seal-path">TECHNICAL PRODUCT &amp; CLIENT SUCCESS MANAGER <tspan class="seal-dot">&bull;</tspan> IGAMING AGGREGATION <tspan class="seal-dot">&bull;</tspan> 8 YEARS IN CASINO AGGREGATION <tspan class="seal-dot">&bull;</tspan> </textPath></text>
+                  </g>
+                </svg>
+                <span class="seal-photo">
+                  <span class="seal-bg" aria-hidden="true"></span>
+                  <img src="assets/lamha-cutout.webp" alt="Lamha Bhatnagar" width="860" height="1024" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='assets/lamha.jpg';this.parentNode.classList.add('is-orig')">
                 </span>
-                <span class="arch-ring" aria-hidden="true"><i></i></span>
-                <span class="arch-me"><img src="assets/lamha-cutout.webp" alt="Lamha Bhatnagar" width="860" height="1024" loading="lazy" decoding="async"></span>
               </div>
             </div>
-            <span class="deco deco-chip-a" aria-hidden="true"><span class="deco-in"><span class="gchip"></span></span></span>
-            <span class="deco deco-chip-b" aria-hidden="true"><span class="deco-in"><span class="gchip"></span></span></span>
-            <span class="deco deco-die" aria-hidden="true"><span class="deco-in"><span class="die"><i class="f f1"></i><i class="f f2"></i><i class="f f3"></i><i class="f f4"></i><i class="f f5"></i><i class="f f6"></i></span></span></span>
           </div>
         </div>
         <div class="prose about-text">
@@ -705,9 +707,9 @@
     })();
   </script>
   <script>
-    /* About arch: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
+    /* About seal: pointer tilt + parallax (eased with rAF). Static without JS, on touch and under reduced motion. */
     (function () {
-      var wrap = document.querySelector('.arch-wrap'), sec = document.getElementById('about');
+      var wrap = document.querySelector('.seal-wrap'), sec = document.getElementById('about');
       if (!wrap || !sec) return;
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -726,6 +728,26 @@
         go();
       }, { passive: true });
       sec.addEventListener('pointerleave', function () { tx = 0; ty = 0; go(); });
+      /* ring text slows on hover (playbackRate keeps the rotation continuous) */
+      function rate(r) { var s = wrap.querySelector('.seal-spin'); if (s && s.getAnimations) s.getAnimations().forEach(function (an) { an.updatePlaybackRate(r); }); }
+      wrap.addEventListener('pointerenter', function () { rate(0.444); });
+      wrap.addEventListener('pointerleave', function () { rate(1); });
+    })();
+  </script>
+  <script>
+    /* Seal ring text: stretch the letter-spacing so the text fills the whole circle with no gap or overlap at the seam. */
+    (function () {
+      var tp = document.querySelector('.seal-text textPath'), tx = document.querySelector('.seal-text');
+      if (!tp || !tx || !tx.getComputedTextLength) return;
+      var C = 2 * Math.PI * 152, n = tp.textContent.length;
+      function fit() {
+        tx.style.letterSpacing = '0px';
+        var natural = tx.getComputedTextLength();
+        if (!natural) return;
+        tx.style.letterSpacing = Math.max(0, (C - natural) / n).toFixed(3) + 'px';
+      }
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     })();
   </script>
 </body>
