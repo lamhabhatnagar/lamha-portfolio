@@ -5,8 +5,6 @@
   --chip-hop-1: 8px;            /* first hop height  (intensity) */
   --chip-hop-2: 4px;            /* second hop height */
   --chip-arrow-lift: 3px;       /* arrow move during nudge */
-  --chip-ripple-scale: 1.8;     /* ring size at end of ripple */
-  --chip-ripple-opacity: .55;   /* ring starting opacity */
   --chip-end-hop: 14px;         /* big bounce when reaching page end */
   --chip-end-dur: .9s;          /* duration of the big bounce */
   --chip-enter-dur: .6s;        /* entrance drop */
@@ -916,16 +914,6 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
   5.5% { transform: translateY(0); }
   7.5% { transform: translateY(calc(var(--chip-hop-2) * -1)); }
 }
-/* soft gold ripple ring, synced with the nudge */
-.to-top::after {
-  content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 2px solid var(--accent);
-  opacity: 0; pointer-events: none; will-change: transform, opacity;
-}
-.to-top.show::after { animation: tt-ripple var(--chip-nudge-interval) ease-out var(--tt-delay) infinite; }
-@keyframes tt-ripple {
-  0% { transform: scale(1); opacity: var(--chip-ripple-opacity); }
-  12%, 100% { transform: scale(var(--chip-ripple-scale)); opacity: 0; }
-}
 /* arrival at the bottom: one bigger double-hop, then the normal nudge resumes */
 .to-top.show.at-end { --tt-delay: var(--chip-end-dur); }
 .to-top.show.at-end .tt-body {
@@ -959,8 +947,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 @keyframes tt-arrow { 0%, 10%, 100% { transform: translateY(0); } 4% { transform: translateY(calc(var(--chip-arrow-lift) * -1)); } }
 /* hover / keyboard focus: pause the idle loop, flip the coin, lift 3px, stronger glow */
 .to-top.show:is(:hover, :focus-visible) .tt-body,
-.to-top.show:is(:hover, :focus-visible) .tt-arrow,
-.to-top.show:is(:hover, :focus-visible)::after { animation: none; }
+.to-top.show:is(:hover, :focus-visible) .tt-arrow { animation: none; }
 .to-top:is(:hover, :focus-visible) .tt-chip { animation: tt-flip var(--chip-flip-dur) ease-in-out; }
 @keyframes tt-flip { from { transform: perspective(260px) rotateY(0); } to { transform: perspective(260px) rotateY(360deg); } }
 .to-top:focus-visible .tt-body { transform: translateY(-3px); }
@@ -971,7 +958,7 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 }
 .to-top:active .tt-body { transform: scale(.92); }
 /* tab hidden: freeze everything (class set from the Page Visibility API) */
-.to-top.tt-paused, .to-top.tt-paused *, .to-top.tt-paused::after { animation-play-state: paused !important; }
+.to-top.tt-paused, .to-top.tt-paused * { animation-play-state: paused !important; }
 /* sentinel marking the last ~15% of the page */
 .tt-sentinel { position: absolute; left: 0; width: 1px; pointer-events: none; visibility: hidden; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -983,9 +970,8 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
   .site-footer { padding-bottom: calc(28px + 56px + env(safe-area-inset-bottom)); } /* keep the chip off the footer text */
 }
 @media (prefers-reduced-motion: reduce) {
-  .to-top.show, .to-top.show .tt-body, .to-top.show .tt-arrow, .to-top.show.at-end .tt-body, .to-top.show::after,
+  .to-top.show, .to-top.show .tt-body, .to-top.show .tt-arrow, .to-top.show.at-end .tt-body,
   .to-top:is(:hover, :focus-visible) .tt-chip { animation: none !important; }
-  .to-top::after { display: none; }
   .to-top:hover .tt-body, .to-top:focus-visible .tt-body { transform: none; }
 }
 
