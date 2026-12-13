@@ -1334,3 +1334,21 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 }
 @media (min-width: 901px) and (max-height: 820px) { .bento { --bento-scale: .72; } }
 @media (min-width: 901px) and (max-height: 700px) { .bento { --bento-scale: .62; } }
+
+/* ---- -50% tile hover: the NOW bar replays its drop, the arrow dashes flow, the number glows once ----
+   --drop-up      NOW bar rises back to the BEFORE height   (150ms)
+   --drop-spring  and settles to half height with the site's spring (--fan-ease)  (600ms)
+   --drop-glow    one soft teal glow on the number when the bar lands (500ms)
+   --drop-flow    one loop of the flowing dashes             (1.2s)                                            */
+.bt-teal { --drop-up: 150ms; --drop-spring: 600ms; --drop-glow: 500ms; --drop-flow: 1.2s; outline: none; }
+.bt-teal:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .bt-teal.is-playing .b-now { animation: bt-drop-up var(--drop-up) ease-out both, bt-drop-down var(--drop-spring) var(--fan-ease) var(--drop-up) both; }
+  .bt-teal.is-playing .bento-num { animation: bt-glow var(--drop-glow) ease-out calc(var(--drop-up) + var(--drop-spring) * .45) both; }
+  .bt-teal:focus-visible .arrow-dash { animation: bt-flow var(--drop-flow) linear infinite; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) { .bt-teal:hover .arrow-dash { animation: bt-flow var(--drop-flow) linear infinite; } }
+@keyframes bt-drop-up { from { transform: scaleY(1); } to { transform: scaleY(2); } }
+@keyframes bt-drop-down { from { transform: scaleY(2); } to { transform: scaleY(1); } }
+@keyframes bt-glow { 0%, 100% { text-shadow: 0 0 0 rgba(45,212,191,0); } 40% { text-shadow: 0 0 16px rgba(45,212,191,.75); } }
+@keyframes bt-flow { to { stroke-dashoffset: -8; } }

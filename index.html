@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=57">
+  <link rel="stylesheet" href="style.css?v=58">
 </head>
 <body>
 
@@ -110,7 +110,7 @@
             <span class="bento-pill">+21 more game types</span>
             <span class="bento-sub">Live &middot; Crash &middot; Mines &middot; Plinko &middot; Bingo &middot; Keno&hellip;</span>
           </li>
-          <li class="bento-tile bt-third bt-teal glass-card spotlight" data-reveal>
+          <li class="bento-tile bt-third bt-teal glass-card spotlight" data-reveal tabindex="0">
             <strong class="bento-num" style="--chars:5" data-countup="50" data-prefix="&minus;" data-suffix="%">&minus;50%</strong>
             <span class="bento-label"><span class="stat-label__key">Ticket resolution</span> <span class="stat-label__detail">time</span></span>
             <svg class="bv bv-bars" viewBox="0 -10 140 108" aria-hidden="true" focusable="false">
@@ -806,6 +806,20 @@
           box.appendChild(w);
         }
       });
+      /* -50% tile: replay the "drop" on pointer enter / keyboard focus (CSS does the animating; this only starts a run and ignores re-triggers until it ends) */
+      var drop = bento.querySelector('.bt-teal');
+      if (drop && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var running = false, timer = 0, glow = drop.querySelector('.bento-num');
+        function end() { clearTimeout(timer); drop.classList.remove('is-playing'); running = false; }
+        function play() {
+          if (running || !drop.classList.contains('rv-done')) return; /* not while it is still revealing */
+          running = true; drop.classList.add('is-playing');
+          timer = setTimeout(end, 2000); /* safety net */
+        }
+        glow.addEventListener('animationend', function (e) { if (e.animationName === 'bt-glow') end(); });
+        drop.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'touch') play(); });
+        drop.addEventListener('focus', function () { if (drop.matches(':focus-visible')) play(); });
+      }
       /* tab hidden: freeze the CSS animations */
       document.addEventListener('visibilitychange', function () {
         document.documentElement.classList.toggle('tab-hidden', document.hidden);
