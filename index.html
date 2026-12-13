@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=49">
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 
@@ -77,15 +77,47 @@
         <div class="orb o1" aria-hidden="true"></div>
         <div class="orb o2" aria-hidden="true"></div>
         <div class="orb o3" aria-hidden="true"></div>
-        <aside class="hero-card glass-card spotlight" aria-label="Headline numbers" data-reveal-group>
-          <p class="hc-title">At a glance</p>
-          <div class="hc-row" data-reveal="row"><strong data-countup="30" data-prefix="" data-suffix="+">30+</strong><span>Client platforms taken live</span></div>
-          <div class="hc-row" data-reveal="row"><strong data-countup="300" data-prefix="" data-suffix="+">300+</strong><span>Client brands integrated and taken live</span></div>
-          <div class="hc-row" data-reveal="row"><strong data-countup="80" data-prefix="" data-suffix="+">80+</strong><span>Provider integrations completed</span></div>
-          <div class="hc-row" data-reveal="row"><strong data-countup="6800" data-prefix="" data-suffix="+">6,800+</strong><span>Games integrated</span></div>
-          <div class="hc-row" data-reveal="row"><strong data-countup="50" data-prefix="−" data-suffix="%">−50%</strong><span>Ticket resolution time</span></div>
-          <div class="hc-row" data-reveal="row"><strong data-countup="72" data-prefix="" data-suffix="%">72%</strong><span>SLA compliance, up from 43%</span></div>
-        </aside>
+        <ul class="bento" aria-label="Headline numbers" data-reveal-group>
+          <li class="bento-tile bt-wide glass-card spotlight" data-reveal>
+            <strong class="bento-num" style="--chars:3" data-countup="80" data-prefix="" data-suffix="+">80+</strong>
+            <span class="bento-label">Provider integrations completed</span>
+            <div class="bv bv-dots bv-80" aria-hidden="true" data-dots="80" data-cols="20"></div>
+          </li>
+          <li class="bento-tile bt-sm glass-card spotlight" data-reveal>
+            <strong class="bento-num" style="--chars:3" data-countup="30" data-prefix="" data-suffix="+">30+</strong>
+            <span class="bento-label">Client platforms taken live</span>
+            <div class="bv bv-dots bv-30" aria-hidden="true" data-dots="30" data-cols="15"></div>
+          </li>
+          <li class="bento-tile bt-full glass-card spotlight" data-reveal>
+            <strong class="bento-num" style="--chars:4" data-countup="300" data-prefix="" data-suffix="+">300+</strong>
+            <span class="bento-label">Client brands integrated and taken live</span>
+            <div class="bv bv-dots bv-300" aria-hidden="true" data-dots="150" data-cols="30" data-wave></div>
+          </li>
+          <li class="bento-tile bt-third glass-card spotlight" data-reveal>
+            <strong class="bento-num" style="--chars:6" data-countup="6800" data-prefix="" data-suffix="+">6,800+</strong>
+            <span class="bento-label">Games integrated</span>
+            <div class="bv bv-games" aria-hidden="true" data-games="20"></div>
+          </li>
+          <li class="bento-tile bt-third bt-teal glass-card spotlight" data-reveal>
+            <strong class="bento-num" style="--chars:4" data-countup="50" data-prefix="&minus;" data-suffix="%">&minus;50%</strong>
+            <span class="bento-label">Ticket resolution time</span>
+            <div class="bv bv-bars" aria-hidden="true">
+              <span class="bar"><i class="bar-before"></i><em>before</em></span>
+              <span class="bar"><i class="bar-now"></i><em>now</em></span>
+            </div>
+          </li>
+          <li class="bento-tile bt-third bt-ring glass-card spotlight" data-reveal>
+            <div class="bv bv-ring">
+              <svg viewBox="0 0 72 72" aria-hidden="true" focusable="false">
+                <circle class="ring-track" cx="36" cy="36" r="29"/>
+                <circle class="ring-ghost" cx="36" cy="36" r="29"/>
+                <circle class="ring-bar" cx="36" cy="36" r="29"/>
+              </svg>
+              <strong class="bento-num" style="--chars:3" data-countup="72" data-prefix="" data-suffix="%">72%</strong>
+            </div>
+            <span class="bento-label">SLA compliance, up from 43%</span>
+          </li>
+        </ul>
         </div>
       </div>
     </section>
@@ -650,8 +682,8 @@
       function label(el, v) { return (el.getAttribute('data-prefix') || '') + fmt(v) + (el.getAttribute('data-suffix') || ''); }
       var counters = [].slice.call(document.querySelectorAll('[data-countup]'));
       if (!reduce) counters.forEach(function (el) { el.textContent = label(el, 0); });
-      function count(el, delay) {
-        var end = +el.getAttribute('data-countup'), dur = 1000, t0 = null;
+      function count(el, delay, dur) {
+        var end = +el.getAttribute('data-countup'), t0 = null; dur = dur || 1000;
         setTimeout(function () {
           requestAnimationFrame(function step(t) {
             if (t0 === null) t0 = t;
@@ -669,8 +701,11 @@
         if (io) io.unobserve(g);
         g.querySelectorAll('[data-countup]').forEach(function (el) {
           if (reduce || instant) { el.textContent = label(el, +el.getAttribute('data-countup')); return; }
-          var row = el.closest('[data-reveal="row"]');
-          count(el, (row ? +row.style.getPropertyValue('--ri') : 0) * 90);
+          var row = el.closest('[data-reveal="row"]'), tile = el.closest('[data-reveal=""]');
+          if (tile && tile !== g) { /* bento tiles: start with the tile's own reveal delay */
+            var cs = getComputedStyle(document.documentElement);
+            count(el, parseFloat(cs.getPropertyValue('--reveal-lead')) + (+tile.style.getPropertyValue('--i') || 0) * parseFloat(cs.getPropertyValue('--reveal-stagger')) + 60, 1200);
+          } else count(el, (row ? +row.style.getPropertyValue('--ri') : 0) * 90);
         });
         if (instant || reduce) {
           g.querySelectorAll('[data-reveal]').forEach(function (el) { el.classList.add('rv-done'); });
@@ -705,27 +740,53 @@
 
       /* cursor spotlight on every .spotlight card: one delegated listener, rAF-throttled */
       if (!reduce && window.matchMedia('(hover: hover)').matches) {
-        var raf = 0, card = null, px = 0, py = 0, until = 0;
+        var raf = 0, card = null, px = 0, py = 0;
         /* position in the card's own (possibly rotated / still rotating) coordinate space */
-        function place() {
-          var r = card.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(card).transform);
+        function put(c) {
+          var r = c.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(c).transform);
           var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
-          card.style.setProperty('--mx', (card.offsetWidth / 2 + m.a * dx + m.b * dy) + 'px');
-          card.style.setProperty('--my', (card.offsetHeight / 2 - m.b * dx + m.a * dy) + 'px');
+          c.style.setProperty('--mx', (c.offsetWidth / 2 + m.a * dx + m.b * dy) + 'px');
+          c.style.setProperty('--my', (c.offsetHeight / 2 - m.b * dx + m.a * dy) + 'px');
         }
-        function frame(t) {
-          raf = 0;
-          if (card) place();
-          if (t < until) raf = requestAnimationFrame(frame); /* keep following while the card straightens under a still cursor */
+        function place() {
+          var bento = card.closest('.bento'); /* tiles of one bento share the pointer, so the light flows between them */
+          if (bento) [].forEach.call(bento.children, put); else put(card);
         }
+        function frame() { raf = 0; if (card) place(); }
         document.addEventListener('pointermove', function (e) {
           var c = e.target.closest && e.target.closest('.spotlight');
           if (!c) return;
           card = c; px = e.clientX; py = e.clientY;
-          if (c.classList.contains('hero-card')) until = performance.now() + 650;
           if (!raf) raf = requestAnimationFrame(frame);
         }, { passive: true });
       }
+    })();
+  </script>
+  <script>
+    /* Bento visuals: decorative dots / game tiles are generated here (aria-hidden); their reveal is pure CSS, driven by the shared .is-in class. */
+    (function () {
+      var bento = document.querySelector('.bento');
+      if (!bento) return;
+      [].forEach.call(bento.querySelectorAll('[data-dots]'), function (box) {
+        var n = +box.getAttribute('data-dots'), cols = +box.getAttribute('data-cols'), wave = box.hasAttribute('data-wave');
+        box.style.setProperty('--cols', cols);
+        for (var k = 0; k < n; k++) {
+          var d = document.createElement('i'), col = k % cols, row = (k / cols) | 0;
+          d.style.setProperty('--k', wave ? col + row * 3 : k); /* wave: left to right, then down */
+          box.appendChild(d);
+        }
+      });
+      [].forEach.call(bento.querySelectorAll('[data-games]'), function (box) {
+        for (var k = 0; k < +box.getAttribute('data-games'); k++) {
+          var g = document.createElement('i');
+          g.style.setProperty('--k', k); g.style.setProperty('--o', ((k * 37) % 55 + 35) / 100);
+          box.appendChild(g);
+        }
+      });
+      /* tab hidden: freeze the CSS animations */
+      document.addEventListener('visibilitychange', function () {
+        document.documentElement.classList.toggle('tab-hidden', document.hidden);
+      });
     })();
   </script>
   <script>
