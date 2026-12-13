@@ -1185,13 +1185,14 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   font-weight: 700; color: var(--bento-gold); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
 }
 .bt-teal .bento-num { color: var(--bento-teal); }
-.bento-label { color: #F5F3EE; font-weight: 600; font-size: .9rem; line-height: 1.2; }
-/* label = KEY word (strong) + DETAIL (secondary); the two sizes below are shared by every tile */
-.bento { --lbl-key-lg: clamp(19px, 1.75vw, 25px); --lbl-key-sm: clamp(17px, 1.6vw, 22px); --lbl-detail: clamp(14px, 1.25vw, 18px); }
-.stat-label__key { font-family: var(--serif); font-weight: 800; letter-spacing: -.01em; color: #fff; font-size: var(--lbl-key-sm); }
-.bt-hub .stat-label__key, .bt-300 .stat-label__key { font-size: var(--lbl-key-lg); }
-.stat-label__detail { font-weight: 600; letter-spacing: normal; color: #E2E9F5; font-size: var(--lbl-detail); }
-.bt-hub .stat-label__key, .bt-win .stat-label__key { display: block; } /* narrow tiles: key on its own line, detail below it */
+/* label = KEY word (strong) + DETAIL (secondary). Both sizes follow the big-number size, so they stay in proportion.
+   If a key ever does not fit its tile, lower the two multipliers (e.g. .38 and .27): it changes the whole grid at once. */
+.bento { --lbl-key-mul: .42; --lbl-detail-mul: .30; --lbl-key: calc(var(--stat-number-size) * var(--lbl-key-mul)); --lbl-detail: calc(var(--stat-number-size) * var(--lbl-detail-mul)); }
+.bento-label { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .4em; row-gap: 2px; color: #F5F3EE; font-size: var(--lbl-key); line-height: 1.15; }
+.bt-hub .bento-label, .bt-win .bento-label { flex-direction: column; align-items: flex-start; } /* key on its own line, detail below */
+.bt-ring .bento-label { justify-content: center; }
+.stat-label__key { font-family: var(--serif); font-weight: 800; font-size: var(--lbl-key); line-height: 1.15; letter-spacing: -.01em; color: #fff; white-space: nowrap; }
+.stat-label__detail { font-weight: 600; font-size: var(--lbl-detail); line-height: 1.2; letter-spacing: normal; color: #E2E9F5; white-space: nowrap; }
 .bento-note, .bento-sub { color: #B8C0D4; font-size: .8rem; line-height: 1.35; }
 .bento-pill {
   align-self: flex-start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap;
