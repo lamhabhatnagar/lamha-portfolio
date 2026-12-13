@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=52">
+  <link rel="stylesheet" href="style.css?v=53">
 </head>
 <body>
 
@@ -813,30 +813,43 @@
     })();
   </script>
   <script>
-    /* Bento fit (desktop only): scale the finished grid uniformly so it is as tall as the left hero column
-       (top of the "Open to new opportunities" pill to the bottom of the button row). Same grid, just smaller. */
+    /* Bento fit (desktop only): scale the finished grid uniformly so that
+         scale = min(1, fit to the left hero column, fit to the first screen)
+       - left column: as tall as the pill-top to button-row-bottom block
+       - first screen: the whole grid is visible at scroll 0, with GAP px to spare below it
+       Never below MIN (the page then scrolls for the rest and the grid gets data-fit-min). Same grid, just smaller. */
     (function () {
       var bento = document.querySelector('.bento'), copy = document.querySelector('.hero-copy');
       if (!bento || !copy) return;
       var badge = copy.querySelector('.badge'), actions = copy.querySelector('.hero-actions');
-      var mq = window.matchMedia('(min-width: 901px)'), queued = false, MIN = 0.5;
+      var mq = window.matchMedia('(min-width: 901px)'), queued = false, MIN = 0.6, GAP = 24;
       function set(s, pull, dy) {
         bento.style.setProperty('--bento-scale', s); bento.style.setProperty('--bento-pull', pull + 'px'); bento.style.setProperty('--bento-dy', dy + 'px');
       }
       function fit() {
         queued = false;
-        if (!mq.matches || !badge || !actions) { ['--bento-scale', '--bento-pull', '--bento-dy'].forEach(function (v) { bento.style.removeProperty(v); }); return; }
+        if (!mq.matches || !badge || !actions) { ['--bento-scale', '--bento-pull', '--bento-dy'].forEach(function (v) { bento.style.removeProperty(v); }); bento.removeAttribute('data-fit-min'); return; }
         set(1, 0, 0);                                           /* measure the grid at its natural size */
         var natural = bento.offsetHeight;                       /* layout height: not affected by transforms */
+        function apply(sc) {                                    /* scale, give back the height, then line the top up with the pill */
+          sc = Math.round(sc * 1000) / 1000;
+          var pull = -Math.round(natural * (1 - sc));
+          set(sc, pull, 0);
+          if (sc < 1) set(sc, pull, Math.round(badge.getBoundingClientRect().top - bento.getBoundingClientRect().top));
+          return sc;
+        }
         var avail = actions.getBoundingClientRect().bottom - badge.getBoundingClientRect().top;
-        var s = Math.max(MIN, Math.min(1, avail / natural));
-        s = Math.round(s * 1000) / 1000;
-        set(s, -Math.round(natural * (1 - s)), 0);              /* wrapper keeps only the scaled height */
-        if (s < 1) set(s, -Math.round(natural * (1 - s)), Math.round(badge.getBoundingClientRect().top - bento.getBoundingClientRect().top));
+        var sLeft = apply(Math.min(1, avail / natural));        /* limit 1: the left column */
+        var top0 = badge.getBoundingClientRect().top + window.pageYOffset;           /* grid top at scroll 0 */
+        var sView = (document.documentElement.clientHeight - top0 - GAP) / natural;  /* limit 2: the first screen */
+        var want = Math.min(sLeft, sView), final = Math.max(MIN, want);
+        if (final < sLeft) apply(final);
+        if (want < MIN) bento.setAttribute('data-fit-min', ''); else bento.removeAttribute('data-fit-min');
       }
       function queue() { if (!queued) { queued = true; requestAnimationFrame(fit); } }
       fit();
-      window.addEventListener('resize', queue, { passive: true });
+      window.addEventListener('resize', queue, { passive: true }); /* also fires on browser zoom */
+      window.addEventListener('orientationchange', queue);
       window.addEventListener('load', queue);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
       if (mq.addEventListener) mq.addEventListener('change', queue);
