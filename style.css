@@ -1185,7 +1185,13 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   font-weight: 700; color: var(--bento-gold); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
 }
 .bt-teal .bento-num { color: var(--bento-teal); }
-.bento-label { color: #F5F3EE; font-weight: 600; font-size: .9rem; line-height: 1.3; }
+.bento-label { color: #F5F3EE; font-weight: 600; font-size: .9rem; line-height: 1.2; }
+/* label = KEY word (strong) + DETAIL (secondary); the two sizes below are shared by every tile */
+.bento { --lbl-key-lg: clamp(19px, 1.75vw, 25px); --lbl-key-sm: clamp(17px, 1.6vw, 22px); --lbl-detail: clamp(14px, 1.25vw, 18px); }
+.stat-label__key { font-family: var(--serif); font-weight: 800; letter-spacing: -.01em; color: #fff; font-size: var(--lbl-key-sm); }
+.bt-hub .stat-label__key, .bt-300 .stat-label__key { font-size: var(--lbl-key-lg); }
+.stat-label__detail { font-weight: 600; letter-spacing: normal; color: #E2E9F5; font-size: var(--lbl-detail); }
+.bt-hub .stat-label__key, .bt-win .stat-label__key { display: block; } /* narrow tiles: key on its own line, detail below it */
 .bento-note, .bento-sub { color: #B8C0D4; font-size: .8rem; line-height: 1.35; }
 .bento-pill {
   align-self: flex-start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap;
@@ -1219,7 +1225,7 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 .bv-300 i.t { background: var(--bento-teal); }
 .bv-300 i.t::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 8px 2px var(--bento-teal); opacity: 0; }
 .bt-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.bt-head .bento-label { font-size: 1rem; flex: 1 1 140px; }
+.bt-head .bento-label { flex: 1 1 140px; }
 
 /* 6,800+ game-card fan: pivot below the cards, centred; sized with container units so it never leaves the tile */
 .bt-games { outline: none; }
