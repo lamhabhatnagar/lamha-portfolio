@@ -210,8 +210,10 @@ p { margin: 0 0 1rem; }
 /* ---------- Polish layer ---------- */
 
 /* Hero */
-.hero { position: relative; overflow: hidden; padding: 88px 0 32px; }
-.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--bento-w), 52%)); gap: 48px; align-items: center; }
+.hero { position: relative; overflow: hidden; padding: clamp(40px, 9.5svh, 88px) 0 clamp(20px, 3svh, 32px); }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--bento-w), 48%)); gap: clamp(32px, 4vw, 56px); align-items: stretch; }
+.hero-grid > .hero-copy { align-self: center; }
+.hero-grid > .glass-stage { display: flex; flex-direction: column; }
 .blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: 0; }
 .blob.b1 { width: 420px; height: 420px; background: var(--glow); top: -120px; right: -80px; animation: float 14s ease-in-out infinite; }
 .blob.b2 { width: 320px; height: 320px; background: color-mix(in srgb, var(--accent-2) 22%, transparent); bottom: -140px; left: -80px; animation: float 18s ease-in-out infinite reverse; }
@@ -1164,39 +1166,49 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 /* =====================================================================
    HERO BENTO: six glass stat tiles (reuses .glass-card, .spotlight and the shared reveal)
    New variables:
-   --bento-w          grid width on desktop              (620px)
-   --bento-gap        gap between tiles                  (14px)
+   --bento-w          grid width on desktop (max 48% of the container)  (600px)
+   --bento-gap        gap between tiles                  (11px)
+   --bt-pad / --bt-num / --bt-num-xl / --bt-hub / --bt-ring   tile padding, number sizes, hub and ring size;
+                      they shrink with the viewport height so the grid fits the first screen
    --bento-gold / --bento-teal   figure + visual colours (same gold as before / site teal)
    --bento-fill-lag   pause between a tile starting and its visual filling in (250ms)
    --bento-dot-step   delay between dots / windows       (per visual)
    --bento-blink      teal-dot blink cycle in the 300+ tile (4s)
    --fan-ease         spring easing for the games fan (same curve as the back-to-top chip)
    ===================================================================== */
-:root { --bento-w: 620px; --bento-gap: 14px; --bento-gold: #FFC83D; --bento-teal: #2DD4BF; --bento-fill-lag: 250ms; --bento-blink: 4s; --fan-ease: cubic-bezier(.34, 1.56, .64, 1); }
-.bento { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--bento-gap); }
-.bento-tile { --glass-tint: .6; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; color: #F5F3EE; }
+:root { --bento-w: 600px; --bento-gap: 11px; --bento-gold: #FFC83D; --bento-teal: #2DD4BF; --bento-fill-lag: 250ms; --bento-blink: 4s; --fan-ease: cubic-bezier(.34, 1.56, .64, 1); }
+.bento {
+  --bt-pad: 14px; --bt-num: clamp(28px, 3.2vw, 40px); --bt-num-xl: clamp(36px, 4vw, 52px); --bt-hub: clamp(130px, 21svh, 170px); --bt-ring: clamp(92px, 13.5svh, 118px);
+  list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--bento-gap);
+}
+/* desktop: the grid is exactly as tall as the hero row (= the left column) and its three rows share that height; never shorter than its content */
+@media (min-width: 901px) { .bento { flex: 1 1 auto; grid-template-rows: repeat(3, minmax(min-content, 1fr)); } }
+/* short screens: one more step down */
+@media (max-height: 779px) {
+  .bento { --bt-pad: 12px; --bt-num: clamp(26px, 3vw, 32px); --bt-num-xl: clamp(32px, 3.6vw, 42px); --bt-hub: clamp(120px, 19svh, 150px); --bt-ring: clamp(88px, 13svh, 104px); }
+  .bv-30 i { aspect-ratio: 1.6; }
+}
+.bento-tile { --glass-tint: .6; --glass-radius: 12px; padding: var(--bt-pad); display: flex; flex-direction: column; gap: 4px; min-width: 0; color: #F5F3EE; }
 .bt-wide { grid-column: span 4; } .bt-sm, .bt-third { grid-column: span 2; } .bt-full { grid-column: 1 / -1; }
 .bt-games, .bt-ring { container-type: inline-size; }
 .bento-num {
-  display: inline-block; min-width: calc(var(--chars, 3) * 1ch); font-family: var(--serif); font-size: 2rem; line-height: 1.2;
+  display: inline-block; min-width: calc(var(--chars, 3) * 1ch); font-family: var(--serif); font-size: var(--bt-num); line-height: 1.15;
   font-weight: 700; color: var(--bento-gold); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
 }
-.bento-num-xl { font-size: 3rem; line-height: 1.1; }
+.bento-num-xl { font-size: var(--bt-num-xl); line-height: 1.05; }
 .bt-teal .bento-num { color: var(--bento-teal); }
-.bento-label { color: #F5F3EE; font-weight: 600; font-size: .9rem; line-height: 1.3; }
-.bento-note, .bento-sub { color: #B8C0D4; font-size: .8rem; line-height: 1.35; }
+.bento-label { color: #F5F3EE; font-weight: 600; font-size: 13px; line-height: 1.25; }
 .bento-pill {
-  align-self: flex-start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+  align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap;
   color: var(--bento-gold); border: 1px solid rgba(255,200,61,.55); background: rgba(255,200,61,.14);
 }
-.bv { margin-top: auto; padding-top: 12px; }
+.bv { margin-top: auto; padding-top: 8px; }
 .bt-games .bento-pill, .bt-ring .bento-pill { align-self: center; }
-.bt-games .bento-sub { text-align: center; margin-top: 6px; }
 
 /* 80+ hub */
 .bt-hub { flex-direction: row; align-items: center; gap: 12px; }
 .bt-copy { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; }
-.bv-hub { margin: 0; padding: 0; flex: none; width: clamp(130px, 52%, 220px); }
+.bv-hub { margin: 0; padding: 0; flex: none; width: var(--bt-hub); }
 .bv-hub svg { display: block; width: 100%; height: auto; overflow: visible; }
 .bv-hub circle { fill: var(--bento-gold); }
 .bv-hub circle.t { fill: var(--bento-teal); }
@@ -1205,24 +1217,24 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 .hub-spokes line { stroke: rgba(255,255,255,.14); stroke-width: .8; }
 
 /* 30+ mini browser windows */
-.bv-30 { --cols: 5; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px; max-width: 170px; }
+.bv-30 { --cols: 6; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px; max-width: 150px; }
 .bv-30 i { position: relative; display: block; aspect-ratio: 1.3; border: 1.5px solid var(--bento-teal); border-radius: 4px; }
 .bv-30 i::before { content: ""; position: absolute; left: 0; right: 0; top: 28%; height: 0; border-top: 1.5px solid var(--bento-teal); opacity: .8; }
 .bv-30 i::after { content: ""; position: absolute; left: 2px; top: 1px; width: 3px; height: 3px; border-radius: 50%; background: var(--bento-teal); }
 .bv-30 i.hot::after { box-shadow: 0 0 5px 1px var(--bento-teal); filter: brightness(1.3); }
 
 /* 300+ dot matrix */
-.bv-300 { --cols: 60; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px 0; justify-items: center; --bento-dot-step: 9ms; }
-.bv-300 i { position: relative; display: block; width: 100%; max-width: 5px; aspect-ratio: 1; border-radius: 50%; background: var(--bento-gold); }
+.bv-300 { --cols: 75; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 3px 0; justify-items: center; --bento-dot-step: 7ms; }
+.bv-300 i { position: relative; display: block; width: 100%; max-width: 4px; aspect-ratio: 1; border-radius: 50%; background: var(--bento-gold); }
 .bv-300 i.t { background: var(--bento-teal); }
 .bv-300 i.t::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 8px 2px var(--bento-teal); opacity: 0; }
-.bt-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.bt-head .bento-label { font-size: 1rem; flex: 1 1 140px; }
+.bt-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.bt-head .bento-label { flex: 1 1 140px; }
 
 /* 6,800+ game-card fan: pivot below the cards, centred; sized with container units so it never leaves the tile */
 .bt-games { outline: none; }
 .bt-games:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.bv-fan { --cw: min(76px, 27cqw); position: relative; width: 100%; height: calc(var(--cw) * 1.95); padding: 0; margin-top: 12px; }
+.bv-fan { --cw: min(61px, 27cqw, 7.2svh); position: relative; width: 100%; height: calc(var(--cw) * 1.95); padding: 0; margin-top: 8px; }
 .gcard {
   position: absolute; left: 50%; top: 0; width: var(--cw); height: calc(var(--cw) * 1.55); margin-left: calc(var(--cw) / -2);
   display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(var(--cw) * .12) calc(var(--cw) * .06) calc(var(--cw) * .09);
@@ -1246,7 +1258,7 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 @media (prefers-reduced-motion: no-preference) { .gcard { transition: transform 450ms var(--fan-ease); } }
 
 /* -50%: before / now bars with a dashed arrow */
-.bv-bars { display: block; width: 100%; max-width: 170px; height: auto; padding: 0; margin-top: 12px; overflow: visible; }
+.bv-bars { display: block; width: 100%; max-width: calc(var(--bt-ring) * 1.35); height: auto; padding: 0; margin-top: 8px; overflow: visible; }
 .b-before { fill: rgba(255,255,255,.2); }
 .b-now { fill: var(--bento-teal); }
 .arrow-dash, .arrow-head { stroke: var(--bento-teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1256,13 +1268,13 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 
 /* 72% ring (the ghost arc marks the 43% it started from) */
 .bt-ring { align-items: center; text-align: center; }
-.bv-ring { position: relative; width: min(160px, 100cqw); aspect-ratio: 1; margin: 0 auto 6px; padding: 0; display: grid; place-items: center; }
+.bv-ring { position: relative; width: min(var(--bt-ring), 100cqw); aspect-ratio: 1; margin: 0 auto 4px; padding: 0; display: grid; place-items: center; }
 .bv-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
 .bv-ring circle { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 263.9; }
 .ring-track { stroke: rgba(255,255,255,.12); }
 .ring-ghost { stroke: var(--bento-gold); stroke-opacity: .28; stroke-dashoffset: calc(263.9 * (1 - .43)); }
 .ring-bar { stroke: var(--bento-gold); stroke-dashoffset: calc(263.9 * (1 - .72)); }
-.bv-ring .bento-num { position: relative; font-size: 2.4rem; min-width: 0; text-align: center; }
+.bv-ring .bento-num { position: relative; font-size: calc(min(var(--bt-ring), 100cqw) * .26); min-width: 0; text-align: center; }
 
 /* reveal: tiles come from the shared system (data-reveal on each tile, group = .bento); visuals fill in just after */
 @media (prefers-reduced-motion: no-preference) {
@@ -1300,7 +1312,8 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 /* tablet: 2 columns; mobile: 1 column, compact */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
+  .hero-grid > .glass-stage { display: block; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; max-width: 720px; }
   .bt-wide, .bt-full { grid-column: 1 / -1; }
   .bt-sm, .bt-third { grid-column: span 1; }
   .bt-hub { order: 1; } .bt-300 { order: 2; } .bt-win { order: 3; } .bt-games { order: 4; } .bt-teal { order: 5; } .bt-ring { order: 6; }
@@ -1310,8 +1323,6 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .bt-sm, .bt-third, .bt-wide, .bt-full { grid-column: 1 / -1; }
   .bt-hub, .bt-300, .bt-win, .bt-games, .bt-teal, .bt-ring { order: 0; }
   .bento-tile { padding: 14px 16px; }
-  .bento-num { font-size: 1.7rem; } .bento-num-xl { font-size: 2.4rem; }
-  .bv-300 { --cols: 30; } .bv-300 i { max-width: 6px; }
-  .bv { padding-top: 8px; }
-  .bv-fan { margin-top: 8px; }
+  .bv-300 { --cols: 50; }
+  .bv-fan { --cw: min(61px, 27cqw); }
 }
