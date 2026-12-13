@@ -1183,6 +1183,9 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 }
 .bento-num-xl { font-size: 3rem; line-height: 1.1; }
 .bt-teal .bento-num { color: var(--bento-teal); }
+/* bigger numbers in the 80+ and 30+ tiles (font-size only) */
+.bt-hub .bento-num { font-size: clamp(52px, 5vw, 72px); line-height: 1; } /* tile height is set by the hub graphic and the 30+ tile, so this does not change it */
+.bt-win .bento-num { font-size: clamp(40px, 3.8vw, 50px); line-height: 2.4rem; } /* line box kept at its old height (2rem x 1.2) so the 30+ tile and row stay the same height */
 .bento-label { color: #F5F3EE; font-weight: 600; font-size: .9rem; line-height: 1.3; }
 .bento-note, .bento-sub { color: #B8C0D4; font-size: .8rem; line-height: 1.35; }
 .bento-pill {
