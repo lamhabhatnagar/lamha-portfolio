@@ -1315,3 +1315,12 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .bv { padding-top: 8px; }
   .bv-fan { margin-top: 8px; }
 }
+
+/* ---- Bento fit: on desktop the whole grid is scaled uniformly to the height of the left column (script sets the three vars below) ---- */
+@media (min-width: 901px) {
+  .bento {
+    --bento-scale: .85; --bento-pull: -90px; --bento-dy: 0px; /* fallbacks until the script measures */
+    transform: translateY(var(--bento-dy)) scale(var(--bento-scale)); transform-origin: top right;
+    margin-bottom: var(--bento-pull); /* gives back the height the scale removed, so the hero row is not stretched */
+  }
+}

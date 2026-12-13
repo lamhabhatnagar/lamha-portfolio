@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=51">
+  <link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
 
@@ -762,7 +762,8 @@
         /* position in the card's own (possibly rotated / still rotating) coordinate space */
         function put(c) {
           var r = c.getBoundingClientRect(), m = new DOMMatrix(getComputedStyle(c).transform);
-          var dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
+          var k = c.closest('.bento') ? r.width / c.offsetWidth : 1; /* the bento may be scaled: convert screen px to the tile's own px */
+          var dx = (px - (r.left + r.width / 2)) / k, dy = (py - (r.top + r.height / 2)) / k;
           c.style.setProperty('--mx', (c.offsetWidth / 2 + m.a * dx + m.b * dy) + 'px');
           c.style.setProperty('--my', (c.offsetHeight / 2 - m.b * dx + m.a * dy) + 'px');
         }
@@ -809,6 +810,37 @@
       document.addEventListener('visibilitychange', function () {
         document.documentElement.classList.toggle('tab-hidden', document.hidden);
       });
+    })();
+  </script>
+  <script>
+    /* Bento fit (desktop only): scale the finished grid uniformly so it is as tall as the left hero column
+       (top of the "Open to new opportunities" pill to the bottom of the button row). Same grid, just smaller. */
+    (function () {
+      var bento = document.querySelector('.bento'), copy = document.querySelector('.hero-copy');
+      if (!bento || !copy) return;
+      var badge = copy.querySelector('.badge'), actions = copy.querySelector('.hero-actions');
+      var mq = window.matchMedia('(min-width: 901px)'), queued = false, MIN = 0.5;
+      function set(s, pull, dy) {
+        bento.style.setProperty('--bento-scale', s); bento.style.setProperty('--bento-pull', pull + 'px'); bento.style.setProperty('--bento-dy', dy + 'px');
+      }
+      function fit() {
+        queued = false;
+        if (!mq.matches || !badge || !actions) { ['--bento-scale', '--bento-pull', '--bento-dy'].forEach(function (v) { bento.style.removeProperty(v); }); return; }
+        set(1, 0, 0);                                           /* measure the grid at its natural size */
+        var natural = bento.offsetHeight;                       /* layout height: not affected by transforms */
+        var avail = actions.getBoundingClientRect().bottom - badge.getBoundingClientRect().top;
+        var s = Math.max(MIN, Math.min(1, avail / natural));
+        s = Math.round(s * 1000) / 1000;
+        set(s, -Math.round(natural * (1 - s)), 0);              /* wrapper keeps only the scaled height */
+        if (s < 1) set(s, -Math.round(natural * (1 - s)), Math.round(badge.getBoundingClientRect().top - bento.getBoundingClientRect().top));
+      }
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(fit); } }
+      fit();
+      window.addEventListener('resize', queue, { passive: true });
+      window.addEventListener('load', queue);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
+      if (mq.addEventListener) mq.addEventListener('change', queue);
+      if ('ResizeObserver' in window) { var ro = new ResizeObserver(queue); ro.observe(copy); ro.observe(bento); }
     })();
   </script>
   <script>
