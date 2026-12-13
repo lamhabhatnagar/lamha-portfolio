@@ -1,3 +1,17 @@
+/* Back-to-top chip motion: tweak timings/intensity here */
+:root {
+  --chip-nudge-interval: 7s;    /* time between nudges */
+  --chip-nudge-delay: 1.2s;     /* wait after appearing before the first nudge */
+  --chip-hop-1: 8px;            /* first hop height  (intensity) */
+  --chip-hop-2: 4px;            /* second hop height */
+  --chip-arrow-lift: 3px;       /* arrow move during nudge */
+  --chip-ripple-scale: 1.8;     /* ring size at end of ripple */
+  --chip-ripple-opacity: .55;   /* ring starting opacity */
+  --chip-end-hop: 14px;         /* big bounce when reaching page end */
+  --chip-end-dur: .9s;          /* duration of the big bounce */
+  --chip-enter-dur: .6s;        /* entrance drop */
+  --chip-flip-dur: .5s;         /* hover coin flip */
+}
 /* ---------- Tokens: Midnight & Gold ---------- */
 :root {
   color-scheme: dark light;
@@ -888,12 +902,41 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
   color: var(--accent); cursor: pointer; -webkit-tap-highlight-color: transparent;
   opacity: 0; transform: translateY(12px); visibility: hidden; pointer-events: none;
   transition: opacity .3s ease, transform .3s ease, visibility 0s linear .3s;
+  --tt-delay: var(--chip-nudge-delay);
 }
-.to-top.show { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .3s ease, transform .3s ease, visibility 0s; }
+.to-top.show { opacity: 1; transform: none; visibility: visible; pointer-events: auto; transition: opacity .3s ease, transform .3s ease, visibility 0s; will-change: transform, opacity; animation: tt-enter var(--chip-enter-dur) cubic-bezier(.34,1.56,.64,1); }
+@keyframes tt-enter { from { opacity: 0; transform: translateY(-24px); } }
 .to-top:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .tt-body { position: absolute; inset: 0; display: block; border-radius: 50%; transition: transform .2s ease-out; }
-.to-top.dropped .tt-body { animation: tt-drop .6s cubic-bezier(.3,1.6,.5,1); }
-@keyframes tt-drop { from { transform: scale(.8); } }
+/* idle nudge: two small hops in the first 10% of the cycle, then a long rest */
+.to-top.show .tt-body { will-change: transform; animation: tt-nudge var(--chip-nudge-interval) ease-in-out var(--tt-delay) infinite; }
+@keyframes tt-nudge {
+  0%, 10%, 100% { transform: translateY(0); }
+  3%   { transform: translateY(calc(var(--chip-hop-1) * -1)); }
+  5.5% { transform: translateY(0); }
+  7.5% { transform: translateY(calc(var(--chip-hop-2) * -1)); }
+}
+/* soft gold ripple ring, synced with the nudge */
+.to-top::after {
+  content: ""; position: absolute; inset: 9%; border-radius: 50%; border: 2px solid var(--accent);
+  opacity: 0; pointer-events: none; will-change: transform, opacity;
+}
+.to-top.show::after { animation: tt-ripple var(--chip-nudge-interval) ease-out var(--tt-delay) infinite; }
+@keyframes tt-ripple {
+  0% { transform: scale(1); opacity: var(--chip-ripple-opacity); }
+  12%, 100% { transform: scale(var(--chip-ripple-scale)); opacity: 0; }
+}
+/* arrival at the bottom: one bigger double-hop, then the normal nudge resumes */
+.to-top.show.at-end { --tt-delay: var(--chip-end-dur); }
+.to-top.show.at-end .tt-body {
+  animation: tt-nudge var(--chip-nudge-interval) ease-in-out var(--tt-delay) infinite, tt-bounce var(--chip-end-dur) ease-in-out 1;
+}
+@keyframes tt-bounce {
+  0%, 100% { transform: translateY(0); }
+  25% { transform: translateY(calc(var(--chip-end-hop) * -1)); }
+  50% { transform: translateY(0); }
+  75% { transform: translateY(calc(var(--chip-end-hop) * -.6)); }
+}
 /* soft gold glow under the chip (strengthens on hover via opacity) */
 .tt-body::before {
   content: ""; position: absolute; inset: 9%; border-radius: 50%; pointer-events: none; opacity: .6;
@@ -910,16 +953,27 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
 .tt-bar { stroke: var(--accent); }
 .tt-arrow {
   position: absolute; inset: 0; margin: auto; width: 22px; height: 22px; display: block;
-  animation: tt-bob 2.4s ease-in-out infinite;
+  will-change: transform;
 }
-@keyframes tt-bob { 0%, 100% { transform: translateY(1.5px); } 50% { transform: translateY(-1.5px); } }
+.to-top.show .tt-arrow { animation: tt-arrow var(--chip-nudge-interval) ease-in-out var(--tt-delay) infinite; }
+@keyframes tt-arrow { 0%, 10%, 100% { transform: translateY(0); } 4% { transform: translateY(calc(var(--chip-arrow-lift) * -1)); } }
+/* hover / keyboard focus: pause the idle loop, flip the coin, lift 3px, stronger glow */
+.to-top.show:is(:hover, :focus-visible) .tt-body,
+.to-top.show:is(:hover, :focus-visible) .tt-arrow,
+.to-top.show:is(:hover, :focus-visible)::after { animation: none; }
+.to-top:is(:hover, :focus-visible) .tt-chip { animation: tt-flip var(--chip-flip-dur) ease-in-out; }
+@keyframes tt-flip { from { transform: perspective(260px) rotateY(0); } to { transform: perspective(260px) rotateY(360deg); } }
+.to-top:focus-visible .tt-body { transform: translateY(-3px); }
+.to-top:focus-visible .tt-body::before { opacity: 1; }
 @media (hover: hover) {
   .to-top:hover .tt-body { transform: translateY(-3px); }
-  .to-top:hover .tt-chip { transform: rotate(90deg); }
   .to-top:hover .tt-body::before { opacity: 1; }
-  .to-top:hover .tt-arrow { animation-duration: 1.2s; }
 }
-.to-top:active .tt-body { transform: scale(.94); }
+.to-top:active .tt-body { transform: scale(.92); }
+/* tab hidden: freeze everything (class set from the Page Visibility API) */
+.to-top.tt-paused, .to-top.tt-paused *, .to-top.tt-paused::after { animation-play-state: paused !important; }
+/* sentinel marking the last ~15% of the page */
+.tt-sentinel { position: absolute; left: 0; width: 1px; pointer-events: none; visibility: hidden; }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .tt-chip { background: #0B1020; }
 }
@@ -929,8 +983,10 @@ h1, h2, h3, .logo-text, .hc-row strong { letter-spacing: -.01em; }
   .site-footer { padding-bottom: calc(28px + 56px + env(safe-area-inset-bottom)); } /* keep the chip off the footer text */
 }
 @media (prefers-reduced-motion: reduce) {
-  .to-top:hover .tt-chip { transform: none; }
-  .to-top:hover .tt-body { transform: none; }
+  .to-top.show, .to-top.show .tt-body, .to-top.show .tt-arrow, .to-top.show.at-end .tt-body, .to-top.show::after,
+  .to-top:is(:hover, :focus-visible) .tt-chip { animation: none !important; }
+  .to-top::after { display: none; }
+  .to-top:hover .tt-body, .to-top:focus-visible .tt-body { transform: none; }
 }
 
 /* ================= Gold as an accent: neutral overrides =================

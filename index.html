@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=48">
+  <link rel="stylesheet" href="style.css?v=49">
 </head>
 <body>
 
@@ -508,6 +508,28 @@
         window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
         var logo = document.querySelector('.logo');
         if (logo) logo.focus({ preventScroll: true });
+      });
+      /* last ~15% of the page: one bigger bounce per arrival, reset when scrolling back up */
+      var sentinel = document.createElement('div');
+      sentinel.className = 'tt-sentinel'; sentinel.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(sentinel);
+      function sizeSentinel() {
+        var h = document.documentElement.scrollHeight;
+        sentinel.style.top = Math.round(h * 0.85) + 'px';
+        sentinel.style.height = Math.max(1, Math.round(h * 0.15)) + 'px';
+      }
+      sizeSentinel();
+      window.addEventListener('resize', sizeSentinel, { passive: true });
+      window.addEventListener('load', sizeSentinel);
+      if ('ResizeObserver' in window) new ResizeObserver(sizeSentinel).observe(document.body);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          btn.classList.toggle('at-end', es[es.length - 1].isIntersecting);
+        }).observe(sentinel);
+      }
+      /* pause all chip animations while the tab is hidden */
+      document.addEventListener('visibilitychange', function () {
+        btn.classList.toggle('tt-paused', document.hidden);
       });
       update();
     })();
