@@ -211,7 +211,7 @@ p { margin: 0 0 1rem; }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; padding: 88px 0 32px; }
-.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--bento-w), 48%)); gap: 48px; align-items: center; }
+.hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(var(--bento-w), 52%)); gap: 48px; align-items: center; }
 .blob { position: absolute; border-radius: 50%; filter: blur(70px); z-index: 0; }
 .blob.b1 { width: 420px; height: 420px; background: var(--glow); top: -120px; right: -80px; animation: float 14s ease-in-out infinite; }
 .blob.b2 { width: 320px; height: 320px; background: color-mix(in srgb, var(--accent-2) 22%, transparent); bottom: -140px; left: -80px; animation: float 18s ease-in-out infinite reverse; }
@@ -1164,84 +1164,154 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 /* =====================================================================
    HERO BENTO: six glass stat tiles (reuses .glass-card, .spotlight and the shared reveal)
    New variables:
-   --bento-w          grid width on desktop              (570px)
+   --bento-w          grid width on desktop              (620px)
    --bento-gap        gap between tiles                  (14px)
    --bento-gold / --bento-teal   figure + visual colours (same gold as before / site teal)
    --bento-fill-lag   pause between a tile starting and its visual filling in (250ms)
-   --bento-dot-step   delay between dots                 (per visual, see .bv-80 etc.)
+   --bento-dot-step   delay between dots / windows       (per visual)
+   --bento-blink      teal-dot blink cycle in the 300+ tile (4s)
+   --fan-ease         spring easing for the games fan (same curve as the back-to-top chip)
    ===================================================================== */
-:root { --bento-w: 570px; --bento-gap: 14px; --bento-gold: #FFC83D; --bento-teal: #2DD4BF; --bento-fill-lag: 250ms; }
+:root { --bento-w: 620px; --bento-gap: 14px; --bento-gold: #FFC83D; --bento-teal: #2DD4BF; --bento-fill-lag: 250ms; --bento-blink: 4s; --fan-ease: cubic-bezier(.34, 1.56, .64, 1); }
 .bento { list-style: none; margin: 0; padding: 0; position: relative; z-index: 1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--bento-gap); }
 .bento-tile { --glass-tint: .6; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; min-width: 0; color: #F5F3EE; }
-.bt-wide { grid-column: span 4; } .bt-sm { grid-column: span 2; } .bt-full { grid-column: 1 / -1; } .bt-third { grid-column: span 2; }
+.bt-wide { grid-column: span 4; } .bt-sm, .bt-third { grid-column: span 2; } .bt-full { grid-column: 1 / -1; }
+.bt-games, .bt-ring { container-type: inline-size; }
 .bento-num {
   display: inline-block; min-width: calc(var(--chars, 3) * 1ch); font-family: var(--serif); font-size: 2rem; line-height: 1.2;
   font-weight: 700; color: var(--bento-gold); white-space: nowrap; font-variant-numeric: tabular-nums; letter-spacing: -.01em;
 }
+.bento-num-xl { font-size: 3rem; line-height: 1.1; }
 .bt-teal .bento-num { color: var(--bento-teal); }
 .bento-label { color: #F5F3EE; font-weight: 600; font-size: .9rem; line-height: 1.3; }
+.bento-note, .bento-sub { color: #B8C0D4; font-size: .8rem; line-height: 1.35; }
+.bento-pill {
+  align-self: flex-start; margin-top: 8px; padding: 4px 12px; border-radius: 999px; font-size: .78rem; font-weight: 700; white-space: nowrap;
+  color: var(--bento-gold); border: 1px solid rgba(255,200,61,.55); background: rgba(255,200,61,.14);
+}
 .bv { margin-top: auto; padding-top: 12px; }
+.bt-games .bento-pill, .bt-ring .bento-pill { align-self: center; }
+.bt-games .bento-sub { text-align: center; margin-top: 6px; }
 
-/* dot matrices (80+, 30+, 300+) */
-.bv-dots { display: grid; grid-template-columns: repeat(var(--cols, 10), minmax(0, 1fr)); gap: 6px 0; align-items: center; justify-items: center; }
-.bv-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--bento-gold); }
-.bv-30 i { background: var(--bento-teal); border-radius: 2px; width: 7px; height: 7px; }
-.bv-300 { gap: 5px 0; } .bv-300 i { width: 4px; height: 4px; }
-.bv-80 { --bento-dot-step: 14ms; } .bv-30 { --bento-dot-step: 24ms; } .bv-300 { --bento-dot-step: 14ms; }
+/* 80+ hub */
+.bt-hub { flex-direction: row; align-items: center; gap: 12px; }
+.bt-copy { display: flex; flex-direction: column; gap: 4px; flex: 1 1 0; min-width: 0; }
+.bv-hub { margin: 0; padding: 0; flex: none; width: clamp(130px, 52%, 220px); }
+.bv-hub svg { display: block; width: 100%; height: auto; overflow: visible; }
+.bv-hub circle { fill: var(--bento-gold); }
+.bv-hub circle.t { fill: var(--bento-teal); }
+.bv-hub .hub-core { fill: var(--bento-gold); }
+.bv-hub .hub-text { fill: #0B1020; font: 700 15px var(--serif); }
+.hub-spokes line { stroke: rgba(255,255,255,.14); stroke-width: .8; }
 
-/* game tiles (6,800+) */
-.bv-games { position: relative; overflow: hidden; display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; border-radius: 8px; --bento-dot-step: 22ms; }
-.bv-games i { aspect-ratio: 1.25; border-radius: 5px; background: linear-gradient(135deg, var(--bento-gold), var(--bento-teal)); opacity: var(--o, .6); }
-.bv-games::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-120%); background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.3) 50%, transparent 70%); }
+/* 30+ mini browser windows */
+.bv-30 { --cols: 5; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 6px; max-width: 170px; }
+.bv-30 i { position: relative; display: block; aspect-ratio: 1.3; border: 1.5px solid var(--bento-teal); border-radius: 4px; }
+.bv-30 i::before { content: ""; position: absolute; left: 0; right: 0; top: 28%; height: 0; border-top: 1.5px solid var(--bento-teal); opacity: .8; }
+.bv-30 i::after { content: ""; position: absolute; left: 2px; top: 1px; width: 3px; height: 3px; border-radius: 50%; background: var(--bento-teal); }
+.bv-30 i.hot::after { box-shadow: 0 0 5px 1px var(--bento-teal); filter: brightness(1.3); }
 
-/* before / now bars (-50%): "now" is exactly half the height of "before" */
-.bv-bars { display: flex; align-items: flex-end; gap: 16px; }
-.bar { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.bar i { display: block; width: 34px; border-radius: 6px 6px 3px 3px; transform-origin: bottom; }
-.bar-before { height: 48px; background: rgba(255,255,255,.22); }
-.bar-now { height: 24px; background: var(--bento-teal); }
-.bar em { font-style: normal; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #B8C0D4; }
+/* 300+ dot matrix */
+.bv-300 { --cols: 60; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 4px 0; justify-items: center; --bento-dot-step: 9ms; }
+.bv-300 i { position: relative; display: block; width: 100%; max-width: 5px; aspect-ratio: 1; border-radius: 50%; background: var(--bento-gold); }
+.bv-300 i.t { background: var(--bento-teal); }
+.bv-300 i.t::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; box-shadow: 0 0 8px 2px var(--bento-teal); opacity: 0; }
+.bt-head { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.bt-head .bento-label { font-size: 1rem; flex: 1 1 140px; }
 
-/* ring (72%, ghost arc marks the 43% it started from) */
-.bt-ring { align-items: flex-start; }
-.bv-ring { position: relative; width: 76px; height: 76px; margin: 0 0 6px; padding: 0; display: grid; place-items: center; }
+/* 6,800+ game-card fan: pivot below the cards, centred; sized with container units so it never leaves the tile */
+.bt-games { outline: none; }
+.bt-games:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.bv-fan { --cw: min(76px, 27cqw); position: relative; width: 100%; height: calc(var(--cw) * 1.95); padding: 0; margin-top: 12px; }
+.gcard {
+  position: absolute; left: 50%; top: 0; width: var(--cw); height: calc(var(--cw) * 1.55); margin-left: calc(var(--cw) / -2);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: calc(var(--cw) * .12) calc(var(--cw) * .06) calc(var(--cw) * .09);
+  border-radius: calc(var(--cw) * .14); border: 1px solid rgba(255,255,255,.32); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 6px 14px rgba(0,0,0,.35);
+  transform-origin: 50% 260%; transform: rotate(calc(var(--a) * 1deg)); text-align: center; color: #fff; will-change: transform;
+}
+.gcard:nth-child(1) { background: linear-gradient(160deg, #8B7BFF, #4B3BC9); }
+.gcard:nth-child(2) { background: linear-gradient(160deg, #2DD4BF, #0F7F72); }
+.gcard:nth-child(3) { background: linear-gradient(160deg, #2C3C6C, #111A33); }
+.gcard:nth-child(4) { background: linear-gradient(160deg, #FFD36B, #E0952A); color: #0B1020; }
+.gcard svg { width: 62%; flex: 1 1 auto; min-height: 0; overflow: visible; }
+.gcard em { font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; line-height: 1.05; font-size: max(5.5px, calc(var(--cw) * .115)); opacity: .8; transition: opacity 300ms ease-out; }
+.g-slot text { fill: #fff; font: 800 22px var(--serif); }
+.g-wheel *, .g-chip circle { fill: none; stroke: #fff; stroke-width: 1.3; stroke-linecap: round; }
+.g-wheel .fill, .g-chip .fill { fill: #fff; stroke: none; }
+.g-crash { fill: none; stroke: #0B1020; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+/* open on hover / keyboard focus; always open on touch */
+.bt-games:is(:hover, :focus-visible, :focus-within) .gcard { transform: rotate(calc(var(--ao) * 1deg)); }
+.bt-games:is(:hover, :focus-visible, :focus-within) .gcard em { opacity: 1; }
+@media (hover: none) { .gcard { transform: rotate(calc(var(--ao) * 1deg)); } .gcard em { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { .gcard { transition: transform 450ms var(--fan-ease); } }
+
+/* -50%: before / now bars with a dashed arrow */
+.bv-bars { display: block; width: 100%; max-width: 170px; height: auto; padding: 0; margin-top: 12px; overflow: visible; }
+.b-before { fill: rgba(255,255,255,.2); }
+.b-now { fill: var(--bento-teal); }
+.arrow-dash, .arrow-head { stroke: var(--bento-teal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.arrow-dash { stroke-dasharray: 4 4; }
+.b-lab { fill: #B8C0D4; font: 700 8px var(--sans, system-ui); letter-spacing: .08em; }
+.b-before, .b-now { transform-box: fill-box; transform-origin: bottom; }
+
+/* 72% ring (the ghost arc marks the 43% it started from) */
+.bt-ring { align-items: center; text-align: center; }
+.bv-ring { position: relative; width: min(160px, 100cqw); aspect-ratio: 1; margin: 0 auto 6px; padding: 0; display: grid; place-items: center; }
 .bv-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
-.bv-ring circle { fill: none; stroke-width: 6; stroke-linecap: round; }
+.bv-ring circle { fill: none; stroke-width: 9; stroke-linecap: round; stroke-dasharray: 263.9; }
 .ring-track { stroke: rgba(255,255,255,.12); }
-.ring-ghost { stroke: var(--bento-gold); stroke-opacity: .28; stroke-dasharray: 182.2; stroke-dashoffset: calc(182.2 * (1 - .43)); }
-.ring-bar { stroke: var(--bento-gold); stroke-dasharray: 182.2; stroke-dashoffset: calc(182.2 * (1 - .72)); }
-.bv-ring .bento-num { position: relative; font-size: 1.15rem; min-width: 0; text-align: center; }
+.ring-ghost { stroke: var(--bento-gold); stroke-opacity: .28; stroke-dashoffset: calc(263.9 * (1 - .43)); }
+.ring-bar { stroke: var(--bento-gold); stroke-dashoffset: calc(263.9 * (1 - .72)); }
+.bv-ring .bento-num { position: relative; font-size: 2.4rem; min-width: 0; text-align: center; }
 
 /* reveal: tiles come from the shared system (data-reveal on each tile, group = .bento); visuals fill in just after */
 @media (prefers-reduced-motion: no-preference) {
-  .js .bento:not(.is-in) .bv-dots i, .js .bento:not(.is-in) .bv-games i { opacity: .12; transform: scale(.4); }
-  .js .bento:not(.is-in) .bar-now { transform: scaleY(0); }
-  .js .bento:not(.is-in) .ring-bar { stroke-dashoffset: 182.2; }
-  .js .bento.is-in .bv-dots i, .js .bento.is-in .bv-games i {
+  .js .bento:not(.is-in) .bv-300 i, .js .bento:not(.is-in) .bv-30 i { opacity: .1; transform: scale(.4); }
+  .js .bento:not(.is-in) .hub-ring { opacity: 0; transform: scale(.55); }
+  .js .bento:not(.is-in) .b-before, .js .bento:not(.is-in) .b-now { transform: scaleY(0); }
+  .js .bento:not(.is-in) .arrow-draw { stroke-dashoffset: 1; }
+  .js .bento:not(.is-in) .arrow-head, .js .bento:not(.is-in) .b-lab { opacity: 0; }
+  .js .bento:not(.is-in) .ring-bar { stroke-dashoffset: 263.9; }
+  .hub-ring { transform-box: view-box; transform-origin: 50% 50%; }
+  .arrow-draw { stroke-dasharray: 1; }
+  .js .bento.is-in .bv-300 i, .js .bento.is-in .bv-30 i {
     transition: opacity 350ms var(--reveal-ease), transform 350ms var(--reveal-ease);
-    transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag) + var(--k, 0) * var(--bento-dot-step, 20ms));
+    transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag) + var(--k, 0) * var(--bento-dot-step, 22ms));
   }
-  .js .bento.is-in .bar-now { transition: transform 900ms var(--reveal-ease); transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag)); }
+  .bv-30 { --bento-dot-step: 24ms; }
+  .js .bento.is-in .hub-ring {
+    transition: opacity 450ms var(--reveal-ease), transform 450ms var(--reveal-ease);
+    transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag) + var(--r, 0) * 160ms);
+  }
+  .js .bento.is-in .b-before, .js .bento.is-in .b-now { transition: transform 900ms var(--reveal-ease); transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag)); }
+  .js .bento.is-in .arrow-draw { transition: stroke-dashoffset 700ms var(--reveal-ease); transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag) + 850ms); }
+  .js .bento.is-in .arrow-head, .js .bento.is-in .b-lab { transition: opacity 400ms ease-out; transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag) + 1400ms); }
   .js .bento.is-in .ring-bar { transition: stroke-dashoffset 1200ms var(--reveal-ease); transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag)); }
-  .js .bento.is-in .bv-games::after { animation: bento-shimmer 1100ms ease-in-out 1 both; animation-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + 900ms); }
-  .js .bento.rv-instant .bv *, .js .bento.rv-instant .bv::after { transition: none !important; animation: none !important; }
-  .tab-hidden .bento * { animation-play-state: paused; }
+  /* teal dots blink gently, staggered, once the wave has passed */
+  .js .bento.is-in .bv-300 i.t::after {
+    animation: bento-blink var(--bento-blink) ease-in-out infinite;
+    animation-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + var(--bento-fill-lag) + 1500ms + var(--b, 0) * 330ms);
+  }
+  .js .bento.rv-instant .bv *, .js .bento.rv-instant .bv svg * { transition: none !important; }
+  .tab-hidden .bento *, .tab-hidden .bento *::after { animation-play-state: paused; }
 }
-@keyframes bento-shimmer { to { transform: translateX(120%); } }
+@keyframes bento-blink { 0%, 55%, 100% { opacity: 0; } 25% { opacity: .9; } }
 
 /* tablet: 2 columns; mobile: 1 column, compact */
 @media (max-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 720px; }
-  .bt-wide, .bt-sm, .bt-third { grid-column: span 1; }
-  .bt-full, .bt-ring { grid-column: 1 / -1; }
-  .bt-ring { flex-direction: row; align-items: center; gap: 16px; }
-  .bt-ring .bv-ring { margin: 0; flex: none; }
+  .bt-wide, .bt-full { grid-column: 1 / -1; }
+  .bt-sm, .bt-third { grid-column: span 1; }
+  .bt-hub { order: 1; } .bt-300 { order: 2; } .bt-win { order: 3; } .bt-games { order: 4; } .bt-teal { order: 5; } .bt-ring { order: 6; }
 }
 @media (max-width: 560px) {
   .bento { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .bt-wide, .bt-sm, .bt-third, .bt-full { grid-column: 1 / -1; }
+  .bt-sm, .bt-third, .bt-wide, .bt-full { grid-column: 1 / -1; }
+  .bt-hub, .bt-300, .bt-win, .bt-games, .bt-teal, .bt-ring { order: 0; }
   .bento-tile { padding: 14px 16px; }
-  .bento-num { font-size: 1.7rem; }
+  .bento-num { font-size: 1.7rem; } .bento-num-xl { font-size: 2.4rem; }
+  .bv-300 { --cols: 30; } .bv-300 i { max-width: 6px; }
   .bv { padding-top: 8px; }
+  .bv-fan { margin-top: 8px; }
 }
