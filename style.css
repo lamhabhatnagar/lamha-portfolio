@@ -1468,3 +1468,40 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 @media (max-width: 900px) { .ai-rail { --rail-link: 14px; } }
 @media (max-width: 760px) { .ai-list > li.ai-banner { flex-wrap: wrap; } .ai-rail { order: 3; margin: 2px 0 0 44px; } }
 @media (max-width: 600px) { .ai-rail { display: none; } }
+
+/* ---- AI banner: one-shot "signal" along the rail on hover (fine pointers only) ----
+   --sig-dur   time for the dot to travel the rail (1100ms); each element's flash is timed by --sd (set per element below)  */
+.ai-rail { --sig-dur: 1100ms; }
+.rd { position: absolute; left: 8px; right: 8px; top: 50%; height: 0; opacity: 0; pointer-events: none; }
+.rd::after {
+  content: ""; position: absolute; right: -4px; top: -4px; width: 8px; height: 8px; border-radius: 50%; background: #5FD0B8;
+  box-shadow: 0 0 10px 2px rgba(95,208,184,.7), 0 0 16px 4px rgba(182,168,255,.45);
+}
+.ai-rail > :nth-child(1) { --sd: 0ms; }
+.ai-rail > :nth-child(2) { --sd: 65ms; }
+.ai-rail > :nth-child(3) { --sd: 137ms; }
+.ai-rail > :nth-child(4) { --sd: 235ms; }
+.ai-rail > :nth-child(5) { --sd: 341ms; }
+.ai-rail > :nth-child(6) { --sd: 343ms; }
+.ai-rail > :nth-child(7) { --sd: 375ms; }
+.ai-rail > :nth-child(8) { --sd: 457ms; }
+.ai-rail > :nth-child(9) { --sd: 559ms; }
+.ai-rail > :nth-child(10) { --sd: 565ms; }
+.ai-rail > :nth-child(11) { --sd: 613ms; }
+.ai-rail > :nth-child(12) { --sd: 735ms; }
+.ai-rail > :nth-child(13) { --sd: 1000ms; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .ai-banner.is-playing .rd { animation: rail-travel var(--sig-dur) cubic-bezier(.42, 0, .58, 1) both, rail-dot-fade var(--sig-dur) linear both; }
+  .ai-banner.is-playing .rn { animation: rail-node 300ms ease-out var(--sd, 0ms) both; }
+  .ai-banner.is-playing .rl { animation: rail-link 300ms ease-out var(--sd, 0ms) both; }
+  .ai-banner.is-playing .rg { animation: rail-gate 350ms ease-out var(--sd, 0ms) both; }
+  .ai-banner.is-playing .rg path { animation: rail-check 350ms ease-out var(--sd, 0ms) both; }
+}
+@keyframes rail-travel { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes rail-dot-fade { 0%, 100% { opacity: 0; } 6%, 94% { opacity: 1; } }
+@keyframes rail-node { 40% { box-shadow: 0 0 12px rgba(182,168,255,.8); } }
+@keyframes rail-link { 45% { box-shadow: 0 0 8px rgba(95,208,184,.8); } }
+@keyframes rail-gate { 50% { transform: scale(1.25); box-shadow: 0 0 20px rgba(95,208,184,.9); } }
+@keyframes rail-check { 50% { stroke: #fff; } }
+/* reduced motion: only a static brightness change on hover */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: reduce) { .ai-banner:hover .rg { box-shadow: 0 0 16px rgba(95,208,184,.8); } }
