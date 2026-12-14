@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=57">
+  <link rel="stylesheet" href="style.css?v=58">
 </head>
 <body>
 
@@ -172,9 +172,10 @@
         "Arcade games"
         ];
       </script>
-      <div class="container two-col about-grid" data-reveal-group>
+      <div class="container about-grid" data-reveal-group>
+        <h2 class="about-title" data-reveal="head">About</h2>
+        <div class="about-body">
         <div class="about-side">
-          <h2 data-reveal="head">About</h2>
           <!-- Seal-ring portrait. Replace the photo: overwrite assets/lamha-clean.webp (your photo with its original background, window removed; any size, face roughly centre).
                Edit the rotating text in the <textPath> below (keep the dots as the gold <tspan>s). -->
           <div class="seal-wrap" data-reveal>
@@ -198,52 +199,50 @@
             </div>
           </div>
         </div>
-        <div class="prose about-text">
-          <p data-reveal>I manage the casino product life cycle from staging to production: quality audits, QA/UAT, release readiness and go-live for new games, providers and integrations.</p>
-          <p data-reveal>Day to day I work with Development, IT, Finance, Legal, Account Management and Casino Operations to protect uptime, player experience and GGR.</p>
-          <p data-reveal>I also use AI tools (ChatGPT, Claude, Gemini) daily to speed up investigations, documentation, reporting and automation, and I train teams to do the same.</p>
+        <div class="about-text">
+          <h3 class="about-headline" data-reveal>From <span class="about-grad">staging to production</span>, I make provider and client integrations ready to go live.</h3>
+          <p class="about-intro" data-reveal>I manage the casino product life cycle: quality audits, QA/UAT, release readiness and go-live for new games, providers and integrations.</p>
+          <hr class="about-rule" data-reveal>
+          <div class="about-cols">
+            <div data-reveal>
+              <p class="about-label">Day to day</p>
+              <p class="about-copy">I work with <strong>Development, IT, Finance, Legal, Account Management and Casino Operations</strong> to protect uptime, player experience and GGR.</p>
+            </div>
+            <div data-reveal>
+              <p class="about-label">With AI</p>
+              <p class="about-copy">I use <strong>ChatGPT, Claude and Gemini</strong> daily to speed up investigations, documentation, reporting and automation, and <strong>I train teams to do the same</strong>.</p>
+            </div>
+          </div>
           <div class="game-types" data-reveal>
-            <p class="game-label">Types of provider games I&rsquo;ve integrated</p>
-            <ul class="game-chips" id="game-chips"><noscript><li class="glass-chip">Slots, table games, live casino, crash and more</li></noscript></ul>
+            <p class="about-label">Types of provider games I&rsquo;ve integrated</p>
+            <p class="game-line" id="game-line"><noscript>Slots &middot; Megaways &middot; Jackpot slots &middot; Table games &middot; Live casino &middot; Crash &middot; and more</noscript></p>
             <script>
               (function () {
-                var types = window.GAME_TYPES || [], ul = document.getElementById('game-chips');
-                if (!ul || !types.length) return;
-                var mq = window.matchMedia('(max-width: 699px)');
-                var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                var items = types.map(function (t) { var li = document.createElement('li'); li.className = 'glass-chip'; li.textContent = t; ul.appendChild(li); return li; });
-                var more = document.createElement('li'), btn = document.createElement('button');
-                btn.type = 'button'; btn.className = 'glass-chip game-more'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'game-chips');
-                more.appendChild(btn); ul.appendChild(more);
-                var open = false, busy = false;
-                function limit() { return mq.matches ? 8 : 12; }
-                function apply() {
-                  var n = limit(), hidden = Math.max(0, items.length - n);
-                  items.forEach(function (li, i) { li.classList.toggle('is-extra', i >= n); li.style.setProperty('--k', Math.max(0, i - n)); });
-                  more.hidden = hidden === 0;
-                  btn.textContent = open ? 'Show less' : '+' + hidden + ' more';
+                var types = window.GAME_TYPES || [], line = document.getElementById('game-line');
+                if (!line || !types.length) return;
+                var SHOW = 12, hidden = Math.max(0, types.length - SHOW), open = false;
+                function item(t, extra, k) {
+                  var s = document.createElement('span'); s.className = 'game-item' + (extra ? ' is-extra' : ''); s.textContent = t;
+                  if (extra) { s.hidden = true; s.style.setProperty('--k', k); }
+                  return s;
                 }
-                function animate(from, to, done) {
-                  if (reduce) { done(); return; }
-                  busy = true; ul.style.overflow = 'hidden'; ul.style.height = from + 'px'; ul.offsetHeight;
-                  ul.style.transition = 'height .4s ease'; ul.style.height = to + 'px';
-                  setTimeout(function () { ul.style.height = ul.style.overflow = ul.style.transition = ''; busy = false; done(); }, 420);
-                }
+                var items = types.map(function (t, i) { return item(t, i >= SHOW, i - SHOW); });
+                items.forEach(function (s) { line.appendChild(s); });
+                if (!hidden) return;
+                var btn = document.createElement('button');
+                btn.type = 'button'; btn.className = 'game-more'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'game-line');
+                line.appendChild(btn);
+                function label() { btn.textContent = open ? 'Show less' : '+' + hidden + ' more'; }
                 btn.addEventListener('click', function () {
-                  if (busy) return;
-                  var h0 = ul.offsetHeight;
-                  open = !open; ul.classList.toggle('open', open);
-                  btn.setAttribute('aria-expanded', open); apply();
-                  var h1 = ul.offsetHeight;
-                  if (!open) { ul.classList.add('open'); ul.classList.add('is-closing'); /* keep extras visible while the height shrinks */
-                    animate(h0, h1, function () { ul.classList.remove('open', 'is-closing'); }); }
-                  else animate(h0, h1, function () {});
+                  open = !open; btn.setAttribute('aria-expanded', open);
+                  items.forEach(function (s, i) { if (i >= SHOW) { s.hidden = !open; } });
+                  line.classList.toggle('open', open); label();
                 });
-                mq.addEventListener ? mq.addEventListener('change', apply) : mq.addListener(apply);
-                apply();
+                label();
               })();
             </script>
           </div>
+        </div>
         </div>
       </div>
     </section>

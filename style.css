@@ -1115,19 +1115,30 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
    Ring text: edit the <textPath> in index.html
    ===================================================================== */
 #about { overflow: hidden; overflow: clip; }
-.about-side { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
+.about-grid { display: block; }
+.about-title { margin: 0 0 36px; }
+.about-body { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 60px; align-items: flex-start; }
+.about-side { min-width: 0; }
 .about-text { min-width: 0; }
-.about-text p { margin: 0 0 16px; }
+.about-headline { margin: 0; max-width: 760px; font-family: inherit; font-size: clamp(28px, 3vw, 38px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; color: var(--text-strong); }
+.about-grad { background: linear-gradient(90deg, #B6A8FF, #5FD0B8); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.about-intro { margin: 18px 0 0; max-width: 640px; font-size: 17.5px; line-height: 1.65; color: var(--muted); }
+.about-rule { border: 0; height: 1px; margin: 26px 0; background: rgba(255,255,255,.1); }
+.about-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; }
+.about-label { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #9FB0CC; }
+.about-copy { margin: 0; font-size: 16.5px; line-height: 1.65; color: var(--muted); }
+.about-copy strong { color: var(--text-strong); font-weight: 700; }
 .game-types { margin-top: 26px; }
-.game-label { margin: 0 0 10px; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.game-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.game-chips li { padding: 4px 12px; font-size: .88rem; color: var(--text-strong); }
-.game-chips .game-more { padding: 4px 12px; font: inherit; font-size: .88rem; color: var(--text-strong); cursor: pointer; }
-.game-chips .game-more:hover { transform: translateY(-1px); }
-.game-chips:not(.open) .is-extra { display: none; }
-.game-chips.open .is-extra { animation: chip-in .35s ease-out backwards; animation-delay: calc(var(--k, 0) * 30ms); }
-.game-chips.is-closing .is-extra { animation: none; }
-@keyframes chip-in { from { opacity: 0; transform: translateY(6px); } }
+.game-line { margin: 0; font-size: 16.5px; line-height: 1.8; color: var(--muted); }
+.game-item { white-space: nowrap; transition: color .2s ease, transform .2s ease; display: inline-block; }
+.game-item::after { content: "\00B7"; display: inline-block; margin: 0 .55em; color: var(--accent-2); font-weight: 800; }
+.game-item:hover { color: var(--text-strong); transform: translateY(-1px); }
+.game-more { font: inherit; font-weight: 700; color: var(--accent-2); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
+.game-more:hover { text-decoration: underline; text-underline-offset: 3px; }
+.game-line.open .is-extra { animation: game-in .35s ease-out backwards; animation-delay: calc(var(--k, 0) * 25ms); }
+@keyframes game-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .game-line.open .is-extra { animation: none; } .game-item { transition: none; } }
+@media (prefers-color-scheme: light) { .about-rule { background: rgba(11,16,32,.12); } .about-label { color: var(--muted); } }
 
 .seal-wrap {
   --seal-size: 340px; --photo-ratio: .77; --seal-spin: 40s; --seal-tilt: 6; --seal-float: 7s; --seal-lift: 6px; --shine-strength: .3;
@@ -1176,12 +1187,12 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   box-shadow: inset 0 0 22px rgba(0,0,0,.35);
   background: linear-gradient(135deg, rgba(255,255,255,calc(var(--shine-strength) * .12)), rgba(255,255,255,0) 40%); }
 
-/* tablet + phone: one column, seal first */
-@media (max-width: 1099px) {
-  .about-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .about-side { display: contents; }
-  .about-side .seal-wrap { order: -1; justify-self: center; }
+/* tablet + phone: heading, ring, then text */
+@media (max-width: 900px) {
+  .about-body { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .about-side { display: flex; justify-content: center; }
 }
+@media (max-width: 640px) { .about-cols { grid-template-columns: 1fr; gap: 22px; } }
 @media (max-width: 699px) { .seal-wrap { --seal-size: 260px; } .seal-text { font-size: 11.5px; } }
 @media (prefers-reduced-motion: reduce) {
   .seal-float, .seal-spin { animation: none; }
