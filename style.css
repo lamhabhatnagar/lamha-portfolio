@@ -1447,3 +1447,24 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .ai-list > li, .ai-list > li.ai-wide { grid-column: 1 / -1; }
   .aiv-log { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---- AI banner: "checkpoint rail" (node - link - gate - link - node ...), drawn left to right once on reveal ----
+   --rail-link   link width (26px; 14px under 900px)
+   --rail-step   delay between rail elements (70ms)  */
+.ai-rail { --rail-link: 26px; --rail-step: 70ms; flex: none; margin-left: auto; display: inline-flex; align-items: center; position: relative; z-index: 1; }
+.rn { flex: none; width: 16px; height: 16px; border-radius: 50%; background: #10172C; border: 2px solid #B6A8FF; box-sizing: border-box; }
+.rl { flex: none; width: var(--rail-link); height: 3px; border-radius: 3px; background: linear-gradient(90deg, #B6A8FF, #5FD0B8); transform-origin: left; }
+.rg { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #0A0F1E; border: 2px solid #5FD0B8; box-sizing: border-box; box-shadow: 0 0 12px rgba(95,208,184,.5); }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal-group]:not(.is-in) .rn { opacity: 0; transform: scale(.5); }
+  .js [data-reveal-group]:not(.is-in) .rl { transform: scaleX(0); }
+  .js [data-reveal-group]:not(.is-in) .rg { transform: scale(0); }
+  .js .is-in .rn, .js .is-in .rl, .js .is-in .rg { transition-delay: calc(var(--reveal-lead) + var(--i, 0) * var(--reveal-stagger) + 300ms + var(--k, 0) * var(--rail-step)); }
+  .js .is-in .rn { transition: opacity 300ms ease-out, transform 300ms ease-out; }
+  .js .is-in .rl { transition: transform 300ms ease-out; }
+  .js .is-in .rg { transition: transform 400ms var(--fan-ease); }
+  .js .rv-instant .rn, .js .rv-instant .rl, .js .rv-instant .rg { transition: none !important; }
+}
+@media (max-width: 900px) { .ai-rail { --rail-link: 14px; } }
+@media (max-width: 760px) { .ai-list > li.ai-banner { flex-wrap: wrap; } .ai-rail { order: 3; margin: 2px 0 0 44px; } }
+@media (max-width: 600px) { .ai-rail { display: none; } }
