@@ -434,7 +434,9 @@ h1, h2, h3, .logo-text { letter-spacing: -.01em; }
 }
 :root[data-theme="light"] .career { --tl-title: var(--text); --tl-body: var(--muted);
     --tl-text-shadow: none; }
-.career { overflow-x: clip; }
+/* Years can poke a few px past the last card (negative letter-spacing, text stroke, mouse parallax, reveal slide).
+   Widen the clip box sideways without moving the layout so the '6' of 2026 is never cut. */
+.career { overflow-x: clip; padding-inline: 24px; margin-inline: -24px; }
 .career-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 20px; }
 
 /* group brackets above the steps */
