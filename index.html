@@ -6,14 +6,14 @@
   <title>Lamha Bhatnagar | Technical Product &amp; Client Success Manager</title>
   <meta name="description" content="Lamha Bhatnagar: Technical Product & Client Success Manager in iGaming aggregator and platform operations. Release readiness, cross-team delivery, AI-enabled support leadership.">
   <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
-  <meta name="color-scheme" content="dark light">
+  <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B1020">
   <script>
     /* theme: saved choice, else the visitor's system setting; set before the CSS paints so there is no flash */
     (function () {
       var t = null;
       try { t = localStorage.getItem('theme'); } catch (e) {}
-      if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      if (t !== 'light' && t !== 'dark') t = 'dark'; /* default is always dark; the system setting is ignored. Stricter option (ignore the saved choice too): delete the localStorage line above so t stays null -> dark */
       document.documentElement.setAttribute('data-theme', t);
       var m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', t === 'light' ? '#F7F5EF' : '#0B1020');
     })();
@@ -969,11 +969,10 @@
     })();
   </script>
   <script>
-    /* theme toggle: remembers an explicit choice; without one, follows the system setting live */
+    /* theme toggle: remembers an explicit choice; without one the site stays dark (the system setting is ignored) */
     (function () {
       var root = document.documentElement, btn = document.getElementById('theme-toggle');
       if (!btn) return;
-      var mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       function apply(t) {
         root.setAttribute('data-theme', t);
@@ -988,10 +987,6 @@
         apply(next);
         try { localStorage.setItem('theme', next); } catch (e) {}
       });
-      if (mq) {
-        var follow = function (e) { var saved = null; try { saved = localStorage.getItem('theme'); } catch (x) {} if (!saved) apply(e.matches ? 'light' : 'dark'); };
-        mq.addEventListener ? mq.addEventListener('change', follow) : mq.addListener(follow);
-      }
     })();
   </script>
   <script>
