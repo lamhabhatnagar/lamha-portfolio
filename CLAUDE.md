@@ -15,10 +15,9 @@ Never publish changes without my review. For every change to the site, follow th
 3. Before asking me anything, give me a preview section containing:
    - A short plain-language summary of what changed (which sections or files).
    - The diff, or a clear before/after of the changed text.
-   - A ready-to-run command to preview the branch locally, in this format:
-     cd ~/Desktop/"Lamha Portfolio" && git checkout <branch-name> && open index.html
-   - If the page needs a local server to display correctly, also give:
-     python3 -m http.server 8000 (then open http://localhost:8000)
+   - A ready-to-run command to preview the branch locally, using a local web server (do NOT use "open index.html": opened as a file, the browser blocks the tool icons, which are loaded as CSS masks, so they look missing):
+     cd ~/Desktop/"Lamha Portfolio" && git checkout <branch-name> && python3 -m http.server 8000
+     then open http://localhost:8000 (press Ctrl+C in the terminal to stop the server).
    - What to check in the preview, including mobile width.
 4. Stop and wait. Do not publish until I explicitly say "publish" (or "approved").
 5. Only after I approve: merge the branch into main, push, and tell me the live URL and that GitHub Pages may take a minute or two to update.
