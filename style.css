@@ -1705,18 +1705,13 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 }
 :root[data-theme="light"] .tl-year { filter: drop-shadow(0 0 22px rgba(77,63,200,.16)); }
 
-/* "Let's talk": deep navy band with a gold call to action (the strong anchor of the light page) */
+/* "Let's talk": light warm-to-mint band with a white card and a gold call to action */
 :root[data-theme="light"] .contact {
-  --text: #F5F3EE; --text-strong: #F5F3EE; --muted: #C9CFE6; --hairline: rgba(255,255,255,.14);
-  --tint-rgb: 13,16,32; --spot-rgb: 255,255,255;
-  background: linear-gradient(135deg, #0D1020 0%, #1B1F4A 55%, #0F3B3A 100%);
-  color: #F5F3EE; border-block: 0;
+  background: linear-gradient(135deg, #FFEFCB 0%, #FDE7DC 45%, #DDF2EC 100%);
+  color: var(--text); border-block: 1px solid var(--line);
 }
-:root[data-theme="light"] .contact .contact-panel { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.16); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
-:root[data-theme="light"] .contact h2 { color: #FFFFFF; }
-:root[data-theme="light"] .contact .lead, :root[data-theme="light"] .contact .langs { color: #C9CFE6; }
-:root[data-theme="light"] .contact .btn.primary { background: #F2B84B; color: #0B1020; border-color: #F2B84B; box-shadow: 0 12px 28px -12px rgba(242,184,75,.7); }
-:root[data-theme="light"] .contact .btn-li { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.3); color: #FFFFFF; }
+:root[data-theme="light"] .contact .contact-panel { box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 30px 60px -34px rgba(61,48,170,.4), 0 2px 8px rgba(20,23,43,.06); }
+:root[data-theme="light"] .contact .btn.primary { box-shadow: 0 12px 26px -12px rgba(184,122,10,.6); }
 
-/* footer continues the navy so the page ends on a solid base */
-:root[data-theme="light"] .site-footer { background: #0D1020; color: #AEB5D2; border-top: 0; }
+/* footer: light, matching the page */
+:root[data-theme="light"] .site-footer { background: #F2EFE6; color: var(--muted); border-top: 1px solid var(--line); }
