@@ -1535,7 +1535,7 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 /* =====================================================================
    THEME: toggle button + light-mode component overrides
    Dark mode is the default :root. Light values live in :root[data-theme="light"] (top of file)
-   and below. "Dark islands" (hero tiles, contact panel, code panels, back-to-top chip) stay navy in
+   and below. "Dark panels (code and log panels) stay navy in
    light mode on purpose, as strong anchors on the off-white page.
    ===================================================================== */
 .nav-theme { display: flex; }
@@ -1559,21 +1559,6 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   }
 }
 
-/* ---- dark islands inside the light theme: re-declare the dark token set so everything inside reads correctly ---- */
-:root[data-theme="light"] :is(.to-top) {
-  --text: #F5F3EE; --muted: #B8C0D4; --text-strong: #F5F3EE; --text-muted: #B8C0D4;
-  --line: #252F4A; --line-neutral: rgba(245,243,238,.14); --chip-bg: rgba(245,243,238,.06); --focus: #F5F3EE;
-  --gold: #F2B84B; --accent: #F2B84B; --accent-2: #2DD4BF; --accent-ink: #0B1020;
-  --tint-rgb: 11,16,32; --spot-rgb: 255,255,255; --hairline: rgba(255,255,255,.1); --track: rgba(255,255,255,.12);
-  --glass-bg: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.025));
-  --glass-reflect: .055;
-  --glass-line: linear-gradient(135deg, rgba(255,255,255,.65), rgba(255,255,255,.14) 45%, rgba(255,255,255,.05) 75%, rgba(255,255,255,.14));
-  --glass-highlight: inset 0 1px 0 rgba(255,255,255,.25);
-  --glass-shadow: 0 18px 40px -16px rgba(13,16,32,.55);
-  --glass-chip-bg: rgba(245,243,238,.06); --glass-chip-line: rgba(245,243,238,.14);
-  --glass-glow-rgb: 234,179,8;
-}
-:root[data-theme="light"] .tt-chip { background: rgba(13,16,32,.94); }
 
 /* ---- page-level light touches ---- */
 :root[data-theme="light"] .site-header { background: color-mix(in srgb, var(--bg) 86%, transparent); box-shadow: 0 1px 0 rgba(20,23,43,.04); }
@@ -1720,3 +1705,17 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 :root[data-theme="light"] .contact .btn-li { background: #FFFFFF; border: 1px solid rgba(20,23,43,.16); color: var(--text); box-shadow: 0 6px 16px -10px rgba(20,23,43,.25); }
 :root[data-theme="light"] .contact .btn-li:hover { border-color: rgba(20,23,43,.32); background: #FFFFFF; }
 :root[data-theme="light"] .contact .lead, :root[data-theme="light"] .contact .langs { color: var(--muted); opacity: 1; }
+
+/* ---- light: back-to-top chip becomes a solid gold casino chip (colour only: no geometry, motion or markup changes)
+   circles inside .tt-chip svg: 1 = outer ring, 2 = dashed notches, 3 = inner thin ring + disc ---- */
+:root[data-theme="light"] .tt-chip { background: #E8B95A; -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-theme="light"] .tt-chip circle:nth-of-type(1) { stroke: #B87A0A; }
+:root[data-theme="light"] .tt-chip circle:nth-of-type(2) { stroke: #FFF3D6; }
+:root[data-theme="light"] .tt-chip circle:nth-of-type(3) { stroke: #B87A0A; stroke-opacity: .6; fill: rgba(255,255,255,.25); }
+:root[data-theme="light"] .tt-arrow { color: #14172B; }
+:root[data-theme="light"] .tt-track { stroke: rgba(20,23,43,.12); }
+:root[data-theme="light"] .tt-bar { stroke: #B87A0A; }
+:root[data-theme="light"] .tt-body::before { box-shadow: 0 8px 18px -6px rgba(184,122,10,.55); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root[data-theme="light"] .tt-chip { background: #E8B95A; }
+}
