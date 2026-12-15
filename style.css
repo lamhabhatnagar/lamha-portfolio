@@ -436,7 +436,7 @@ h1, h2, h3, .logo-text { letter-spacing: -.01em; }
     --tl-text-shadow: none; }
 /* Years can poke a few px past the last card (negative letter-spacing, text stroke, mouse parallax, reveal slide).
    Widen the clip box sideways without moving the layout so the '6' of 2026 is never cut. */
-.career { overflow-x: clip; padding-inline: 24px; margin-inline: -24px; }
+.career { overflow-x: clip; padding-inline: min(24px, var(--page-gutter)); margin-inline: calc(-1 * min(24px, var(--page-gutter))); }
 .career-title { font-family: var(--serif); font-size: 1.3rem; margin-bottom: 20px; }
 
 /* group brackets above the steps */
@@ -1807,3 +1807,9 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   --glass-bg: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.42));
 }
 :root[data-theme="light"] .career { --tl-year-fade: .6; }
+
+/* ---- timeline years: give the painted box room on both sides.
+   The year is gradient text (background-clip: text) with a mask, and both only paint inside the element's own box. The box is exactly
+   the card width, and "2026" at this size plus its negative letter-spacing is a few px wider, so the right edge of the 6 was cut off.
+   Equal padding and negative margin widen the painted box sideways without moving the text or the layout. ---- */
+.tl-year-num { padding-inline: .25em; margin-inline: -.25em; }
