@@ -1796,3 +1796,12 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .nav .nav-track.has-thumb a[aria-current="true"], .nav .nav-track.has-thumb a[aria-current="true"]:is(:hover, :focus-visible) { background: transparent; box-shadow: none; }
 }
 @media (min-width: 901px) and (max-width: 1100px) { .nav .nav-track a { padding: 6px 11px; } }
+
+/* ---- light: translucent Experience cards so the big years show through the top, as in dark mode
+   The shared light glass fill is nearly opaque white (--glass-bg, ~100% to 88%), which hid the years. Here the fill is
+   ~66% to 42% white: enough for the years to read softly through the 6px blur, while the gold date line and muted text keep 4.5:1.
+   Card border, shadow, the current-role gold tint layer, hover lift and animations are untouched. ---- */
+:root[data-theme="light"] .career .tl-card {
+  --glass-bg: linear-gradient(135deg, rgba(255,255,255,.66), rgba(255,255,255,.42));
+}
+:root[data-theme="light"] .career { --tl-year-fade: .6; }
