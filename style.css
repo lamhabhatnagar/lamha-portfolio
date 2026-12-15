@@ -1729,3 +1729,26 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 :root[data-theme="light"] .rg path { stroke: #FFFFFF; }
 :root[data-theme="light"] .rn { box-shadow: 0 4px 10px -4px rgba(109,91,255,.55); }
 :root[data-theme="light"] .rl { background: linear-gradient(90deg, #6D5BFF, #0E9F86); }
+
+/* ---- light: stronger hover / keyboard-focus glow on Tools & stack chips (colour + shadow only; lift, timing and easing come from the base rule) ----
+   The light resting rule (:root[data-theme] .stack-card .chip = 0,4,0) beat the base hover rule (0,3,0), so the glow never showed.
+   This rule is 0,5,0 and uses each chip's own --brand. */
+:root[data-theme="light"] .stack-card .chip:is(:hover, :focus-visible) {
+  border-color: color-mix(in srgb, var(--brand, #14172B) 85%, transparent);
+  background: color-mix(in srgb, var(--brand, #14172B) 8%, #FFFFFF);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--brand, #14172B) 20%, transparent),
+    0 12px 26px -8px color-mix(in srgb, var(--brand, #14172B) 60%, transparent),
+    0 4px 10px -4px color-mix(in srgb, var(--brand, #14172B) 40%, transparent);
+}
+:root[data-theme="light"] .stack-card .chip .chip-icon { transition: background-color 250ms ease-out, border-color 250ms ease-out; }
+:root[data-theme="light"] .stack-card .chip .chip-icon::before { transition: background-color 250ms ease-out; }
+/* brand fill with a little navy mixed in (70% brand keeps the white glyph at 3:1+ even for the lightest brand colours) */
+:root[data-theme="light"] .stack-card .chip:is(:hover, :focus-visible) .chip-icon {
+  background: color-mix(in srgb, var(--brand, #14172B) 70%, #14172B);
+  border-color: color-mix(in srgb, var(--brand, #14172B) 70%, #14172B);
+}
+:root[data-theme="light"] .stack-card .chip:is(:hover, :focus-visible) .chip-icon::before { background-color: #FFFFFF; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="light"] .stack-card .chip .chip-icon, :root[data-theme="light"] .stack-card .chip .chip-icon::before { transition: none; }
+}
