@@ -1719,3 +1719,13 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root[data-theme="light"] .tt-chip { background: #E8B95A; }
 }
+
+/* ---- light: "Human in the loop" checkpoint rail (colour only; the hover signal animation is untouched) ----
+   open nodes stay white with an indigo ring; checkpoints become solid teal with a white tick */
+:root[data-theme="light"] .rg {
+  background: #0E9F86; border-color: #FFFFFF;
+  box-shadow: 0 0 0 2px rgba(14,159,134,.35), 0 8px 16px -6px rgba(14,159,134,.65);
+}
+:root[data-theme="light"] .rg path { stroke: #FFFFFF; }
+:root[data-theme="light"] .rn { box-shadow: 0 4px 10px -4px rgba(109,91,255,.55); }
+:root[data-theme="light"] .rl { background: linear-gradient(90deg, #6D5BFF, #0E9F86); }
