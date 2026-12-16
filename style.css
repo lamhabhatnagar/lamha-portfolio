@@ -1813,14 +1813,3 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
    the card width, and "2026" at this size plus its negative letter-spacing is a few px wider, so the right edge of the 6 was cut off.
    Equal padding and negative margin widen the painted box sideways without moving the text or the layout. ---- */
 .tl-year-num { padding-inline: .25em; margin-inline: -.25em; }
-
-/* ---- Experience role cards: one-line summary, "Show more" toggle, tools footer ---- */
-.job-line { margin: 0 0 12px; color: var(--text-strong); font-weight: 500; }
-.js .job-list.is-collapsed .job-extra { display: none; }
-.job-more {
-  margin: 4px 0 0; padding: 4px 0; border: 0; background: none; font: inherit; font-size: .88rem; font-weight: 600;
-  color: var(--gold); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--gold) 45%, transparent);
-}
-.job-more:hover { text-decoration-color: currentColor; }
-.job-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
-.job-tools { margin: 16px 0 0; font-size: .8rem; color: var(--muted); }
