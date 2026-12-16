@@ -1813,3 +1813,21 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
    the card width, and "2026" at this size plus its negative letter-spacing is a few px wider, so the right edge of the 6 was cut off.
    Equal padding and negative margin widen the painted box sideways without moving the text or the layout. ---- */
 .tl-year-num { padding-inline: .25em; margin-inline: -.25em; }
+
+/* ---- Experience: company label row + role-span progress bar on the two company cards ---- */
+.co-label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 0 0 14px; }
+.co-name { font-size: .8rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); }
+.co-pill { padding: 4px 11px; font-size: 12px; line-height: 1.3; color: var(--text-strong); }
+.co-bar { display: flex; gap: 6px; margin: 4px 0 20px; }
+.co-seg { flex: var(--w) 1 0; min-width: 0; }
+.co-seg i { display: block; height: 8px; border-radius: 999px; background: color-mix(in srgb, var(--text) 22%, transparent); transform-origin: left center; }
+.co-seg:nth-child(2) i { background: color-mix(in srgb, var(--text) 40%, transparent); }
+.co-seg.is-now i { background: var(--accent-2-vivid); box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2-vivid) 55%, transparent); }
+.co-cap { display: block; margin-top: 6px; font-size: 12px; line-height: 1.3; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.co-seg.is-now .co-cap { color: var(--accent-2); font-weight: 600; }
+@media (max-width: 639px) { .co-r { display: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal-group]:not(.is-in) .co-seg i { transform: scaleX(0); }
+  .js .is-in .co-seg i { transition: transform .9s cubic-bezier(.4, 0, .2, 1) calc(.35s + var(--k, 0) * .3s); }
+}
+.co-cap b { font-weight: inherit; }
