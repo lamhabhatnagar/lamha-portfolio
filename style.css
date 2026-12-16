@@ -1824,3 +1824,34 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
 .job-more:hover { text-decoration-color: currentColor; }
 .job-more:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
 .job-tools { margin: 16px 0 0; font-size: .8rem; color: var(--muted); }
+
+/* ---- Experience: one WA.Technology card, the three roles as an inner rail ---- */
+.job-body header.wa-head { padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line); }
+.wa-head h3 { font-size: 1.6rem; }
+.wa-head .org { margin: 4px 0 0; font-size: .88rem; color: var(--muted); }
+.role-rail { list-style: none; margin: 0; padding: 0 0 0 34px; position: relative; }
+.role-rail::before {
+  content: ""; position: absolute; left: 6px; top: 8px; bottom: 6px; width: 2px; border-radius: 2px;
+  background: linear-gradient(to bottom, var(--gold), color-mix(in srgb, var(--gold) 6%, transparent));
+}
+.role-rail > .wa-role { position: relative; margin: 0 0 26px; padding: 0; }
+.role-rail > .wa-role:last-child { margin-bottom: 0; }
+.role-rail > .wa-role::before {
+  content: ""; position: absolute; left: -34px; top: 6px; width: 10px; height: 10px; box-sizing: content-box; border-radius: 50%;
+  border: 2px solid var(--gold); background: var(--bg);
+}
+.role-rail > .wa-role.is-current::before { background: var(--gold); box-shadow: 0 0 0 5px color-mix(in srgb, var(--gold) 22%, transparent); }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 24px; margin-bottom: 6px; }
+.role-head h4 { margin: 0; font-size: 1.08rem; font-weight: 700; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.role-dates { margin: 0; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.role-rail .job-line { margin: 0 0 10px; }
+.role-rail .wa-role ul { max-width: 90ch; padding-left: 1.2rem; margin: 0; }
+.role-rail .wa-role li { margin-bottom: 8px; }
+.job-list.is-open .job-extra { animation: job-in .3s ease-out backwards; }
+@keyframes job-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (max-width: 640px) {
+  .role-head { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .role-rail { padding-left: 28px; }
+  .role-rail > .wa-role::before { left: -28px; }
+}
+@media (prefers-reduced-motion: reduce) { .job-list.is-open .job-extra { animation: none; } }
