@@ -5,7 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lamha Bhatnagar | Technical Product &amp; Client Success Manager</title>
   <meta name="description" content="Lamha Bhatnagar: Technical Product & Client Success Manager in iGaming aggregator and platform operations. Release readiness, cross-team delivery, AI-enabled support leadership.">
-  <script>if ('IntersectionObserver' in window) document.documentElement.classList.add('js');</script>
+  <script>
+    if ('IntersectionObserver' in window) document.documentElement.classList.add('js');
+    /* reveal safety net: each scroll-reveal script registers a function here; the guard script at the end of <body> calls them if an observer is slow or never fires */
+    window.__rv = [];
+    window.__near = function (el) { var r = el.getBoundingClientRect(), h = window.innerHeight || document.documentElement.clientHeight; return r.bottom < 0 || r.top < h * 1.15; };
+  </script>
+  <noscript><style>[data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }</style></noscript>
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0B1020">
   <script>
@@ -23,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=65">
+  <link rel="stylesheet" href="style.css?v=66">
 </head>
 <body>
 
@@ -673,16 +679,17 @@
       /* line draw + staggered reveal */
       if (!('IntersectionObserver' in window)) return;
       document.documentElement.classList.add('tl-anim');
+      function draw() {
+        if (list.classList.contains('drawn')) return;
+        list.classList.add('drawn');
+        io.disconnect();
+        setTimeout(function () { list.classList.add('settled'); }, 3000); // drop the entrance delays so hover is instant
+      }
       var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            list.classList.add('drawn');
-            io.disconnect();
-            setTimeout(function () { list.classList.add('settled'); }, 3000); // drop the entrance delays so hover is instant
-          }
-        });
-      }, { threshold: 0.15 });
+        entries.forEach(function (e) { if (e.isIntersecting) draw(); });
+      }, { threshold: 0.05, rootMargin: '0px 0px 15% 0px' }); /* small threshold: the timeline is very tall on phones */
       io.observe(list);
+      if (window.__rv) window.__rv.push(function (all) { if (all || window.__near(list)) draw(); });
     })();
   </script>
 
@@ -709,16 +716,19 @@
         }
         requestAnimationFrame(step);
       }
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          io.unobserve(e.target);
-          e.target.querySelectorAll('.case-result .fig').forEach(function (f) {
-            setTimeout(function () { run(f); }, +f.getAttribute('data-delay') || 0);
-          });
+      function start(card, instant) {
+        if (card.__started) return; card.__started = true;
+        io.unobserve(card);
+        card.querySelectorAll('.case-result .fig').forEach(function (f) {
+          if (instant) { f.classList.add('in'); if (f.hasAttribute('data-count')) f.textContent = fmt(+f.getAttribute('data-count')) + (f.getAttribute('data-suffix') || ''); return; }
+          setTimeout(function () { run(f); }, +f.getAttribute('data-delay') || 0);
         });
-      }, { threshold: 0.35 });
+      }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) start(e.target, false); });
+      }, { threshold: 0.05, rootMargin: '0px 0px -10% 0px' });
       cards.forEach(function (c) { io.observe(c); });
+      if (window.__rv) window.__rv.push(function (all) { cards.forEach(function (c) { if (all || window.__near(c)) start(c, all); }); });
     })();
   </script>
   <script>
@@ -794,13 +804,12 @@
         if (e.propertyName === 'opacity' && e.target.hasAttribute && e.target.hasAttribute('data-reveal')) e.target.classList.add('rv-done');
       });
 
+      /* small threshold + a little room below the screen, so tall groups (bento, timeline) reveal even when only a sliver is visible */
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          var tall = e.intersectionRect.height >= 0.25 * window.innerHeight; /* very tall groups on phones */
-          if (e.isIntersecting && (e.intersectionRatio >= 0.2 || tall)) reveal(e.target, false);
-        });
-      }, { threshold: [0, 0.2] });
+        es.forEach(function (e) { if (e.isIntersecting) reveal(e.target, false); });
+      }, { threshold: [0, 0.05], rootMargin: '0px 0px 15% 0px' });
       groups.forEach(function (g) { io.observe(g); });
+      if (window.__rv) window.__rv.push(function (all) { groups.forEach(function (g) { if (!g.classList.contains('is-in') && (all || window.__near(g))) reveal(g, all); }); });
 
       /* jumping to a section (nav link or #hash): show everything in it at once */
       function jump(id) {
@@ -1040,6 +1049,28 @@
       window.addEventListener('resize', place);
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(place);
       window.addEventListener('load', place);
+    })();
+  </script>
+  <script>
+    /* Reveal guard: nothing may stay invisible. If an in-app browser (LinkedIn, Instagram...) delivers IntersectionObserver callbacks late or never,
+       reveal what is in or above the screen shortly after load and after every scroll/touch, and reveal everything if the observer is dead. */
+    (function () {
+      var rv = window.__rv || [], alive = false;
+      function run(all) { for (var i = 0; i < rv.length; i++) { try { rv[i](all); } catch (e) {} } }
+      try {
+        var probe = new IntersectionObserver(function () { alive = true; probe.disconnect(); });
+        probe.observe(document.documentElement);
+      } catch (e) {}
+      var t = 0;
+      function later() { clearTimeout(t); t = setTimeout(function () { run(!alive); }, 200); }
+      ['scroll', 'touchmove', 'touchend', 'resize', 'orientationchange'].forEach(function (n) { window.addEventListener(n, later, { passive: true }); });
+      function go() {
+        setTimeout(function () { run(false); }, 400);
+        setTimeout(function () { run(false); }, 1500);
+        setTimeout(function () { run(!alive); }, 2500);
+      }
+      if (document.readyState === 'complete') go(); else window.addEventListener('load', go);
+      window.addEventListener('pageshow', function (e) { if (e.persisted) run(false); });
     })();
   </script>
 </body>
