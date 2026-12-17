@@ -1846,3 +1846,114 @@ html:not(.tl-anim) .is-current .tl-dot { background: var(--gold); box-shadow: 0 
   .nav .nav-track a { flex: none; white-space: nowrap; padding: 6px 0; }
   .nav ul > li:last-child a { white-space: nowrap; }
 }
+
+/* =====================================================================
+   AI-enabled ways of working: nine-tile bento (replaces the old .ai-list tiles)
+   Reuses .glass-card / .spotlight / the shared reveal / .ai-bar / .ai-num / .aiv-* mini-visual styles / the checkpoint rail.
+   Desktop: 6 columns x 3 rows (grid-area), rows sized with vh so heading + grid + strip fit one screen. Under 900px: 2 columns, under 560px: 1 column, natural heights.
+   Looping animations exist only when motion is allowed; the default (reduced motion) styles are the final state of every visual.
+   ===================================================================== */
+#ai .ai-bento { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+#ai .ai-bento > li { position: relative; display: flex; flex-direction: column; min-width: 0; padding: 14px 16px; }
+@media (min-width: 901px) {
+  #ai .ai-bento { grid-template-rows: repeat(3, minmax(clamp(112px, 15vh, 180px), auto)); grid-template-rows: repeat(3, minmax(clamp(112px, 15svh, 180px), auto)); }
+  .abt-1 { grid-area: 1 / 1 / 3 / 3; }
+  .abt-2 { grid-area: 1 / 3 / 2 / 5; }
+  .abt-3 { grid-area: 1 / 5 / 2 / 7; }
+  .abt-4 { grid-area: 2 / 3 / 3 / 5; }
+  .abt-5 { grid-area: 2 / 5 / 3 / 7; }
+  .abt-6 { grid-area: 3 / 1 / 4 / 3; }
+  .abt-7 { grid-area: 3 / 3 / 4 / 5; }
+  .abt-8 { grid-area: 3 / 5 / 4 / 6; }
+  .abt-9 { grid-area: 3 / 6 / 4 / 7; }
+}
+#ai .ai-bento > li.ai-banner { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 12px; padding: 10px 18px; }
+.abt-head { position: relative; z-index: 1; display: flex; align-items: center; gap: 9px; margin: 0 0 6px; padding-right: 2rem; }
+.abt-head h3 { margin: 0; padding: 0; font-size: 1.02rem; line-height: 1.25; }
+.abt-ic { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--gold); background: color-mix(in srgb, var(--gold) 14%, transparent); border: 1px solid color-mix(in srgb, var(--gold) 38%, transparent); }
+.abt-ic svg { width: 16px; height: 16px; }
+.abt > p { position: relative; z-index: 1; margin: 0 0 10px; font-size: .8rem; line-height: 1.42; color: var(--muted); }
+.abt .ai-num { top: 12px; right: 14px; }
+.abt .aiv { margin-top: auto; }
+@media (hover: hover) { #ai .abt { transition: transform .25s ease; } #ai .abt.rv-done:hover { transform: translateY(-3px); } }
+
+/* visuals */
+.abt-term code span::before { content: "\203A  "; opacity: .5; }
+.abt-1 .aiv-term { font-size: 12px; padding-bottom: 10px; }
+.abt-1 .aiv-term code { gap: 2px; }
+.aiv-bars { height: 46px; }
+.aiv-bars i { background: linear-gradient(180deg, #8B7CFF, #2DD4BF); }
+.abt-chips { gap: 6px; }
+.abt-chips li { padding: 3px 10px; font-size: .72rem; }
+.abt-steps { gap: 3px; }
+.abt-steps li { padding: 3px 10px; font-size: .74rem; }
+.abt-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--accent-2-vivid); background: var(--accent-2-vivid); box-sizing: border-box; }
+.abt-skel { display: grid; gap: 7px; }
+.abt-skel i { display: block; height: 8px; width: var(--w); border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--text) 9%, transparent) 30%, color-mix(in srgb, var(--text) 22%, transparent) 50%, color-mix(in srgb, var(--text) 9%, transparent) 70%) 0 0 / 220% 100%; }
+.abt-draft { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); }
+.abt-draft p { flex: 1 1 auto; min-width: 0; margin: 0; font-size: .74rem; line-height: 1.35; color: var(--text); }
+.abt-btns { position: relative; flex: none; width: 64px; height: 22px; }
+.abt-btns b { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .03em; }
+.abt-approve { opacity: 0; background: var(--accent-fill); color: var(--accent-ink); }
+.abt-sent { color: #052E27; background: var(--accent-2-vivid); }
+.abt-counters { display: flex; gap: 8px; }
+.abt-counters span { flex: 1 1 0; display: flex; align-items: baseline; gap: 6px; padding: 6px 10px; border-radius: 10px; font-size: .74rem; color: var(--muted); background: color-mix(in srgb, var(--text) 6%, transparent); border: 1px solid color-mix(in srgb, var(--text) 14%, transparent); position: relative; }
+.abt-counters b { font-family: var(--serif); font-size: 1.15rem; line-height: 1; color: var(--text-strong); }
+.abt-pulse { position: absolute; top: 7px; right: 8px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent-fill); box-shadow: 0 0 8px color-mix(in srgb, var(--accent-fill) 80%, transparent); }
+.abt-tasks { display: grid; gap: 3px; }
+.abt-tasks li { display: flex; align-items: center; gap: 7px; padding: 3px 8px; border-radius: 8px; font-size: .72rem; font-weight: 600; color: var(--text-strong); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.abt-tasks svg { flex: none; color: var(--muted); }
+.abt-tasks .done svg, .abt-tasks .tick svg { color: var(--accent-2-vivid); }
+.abt-clock { width: 34px; height: 34px; color: var(--muted); }
+.abt-hand { transform-origin: 17px 17px; }
+
+/* motion (loops); the default styles above are the final state used by reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .abt-term code span { animation: abt-line 7s ease-in-out infinite; }
+  .abt-term code span:nth-child(2) { animation-name: abt-line2; }
+  .abt-term code span:nth-child(3) { animation-name: abt-line3; }
+  .abt-term code span:nth-child(4) { animation-name: abt-line4; }
+  @keyframes abt-line  { 0%, 5% { opacity: 0; transform: translateY(4px); } 12%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes abt-line2 { 0%, 22% { opacity: 0; transform: translateY(4px); } 29%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes abt-line3 { 0%, 40% { opacity: 0; transform: translateY(4px); } 47%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  @keyframes abt-line4 { 0%, 58% { opacity: 0; transform: translateY(4px); } 65%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; } }
+  .aiv-bars i { animation: abt-grow 4.5s ease-in-out infinite; animation-delay: calc(var(--b, 0) * .14s); }
+  @keyframes abt-grow { 0%, 6% { transform: scaleY(.12); } 34%, 78% { transform: scaleY(1); } 100% { transform: scaleY(.12); } }
+  .abt-chips li { animation: abt-chip 3s ease-in-out infinite; animation-delay: calc(var(--n, 0) * 1s); }
+  @keyframes abt-chip { 0%, 40%, 100% { background: var(--glass-chip-bg); border-color: var(--glass-chip-line); } 10%, 28% { background: color-mix(in srgb, var(--accent-fill) 55%, transparent); border-color: var(--accent-fill); } }
+  .abt-dot { animation: abt-fillc 4.5s ease-in-out infinite; animation-delay: calc(var(--n, 0) * 1s); }
+  @keyframes abt-fillc { 0%, 8% { background: transparent; } 22%, 88% { background: var(--accent-2-vivid); } 100% { background: transparent; } }
+  .abt-skel i { animation: abt-shim 2.4s linear infinite; }
+  .abt-skel i:nth-child(2) { animation-delay: -.4s; } .abt-skel i:nth-child(3) { animation-delay: -.8s; }
+  @keyframes abt-shim { to { background-position: -220% 0; } }
+  .abt-approve { opacity: 1; animation: abt-appr 4s ease-in-out infinite; }
+  .abt-sent { animation: abt-sentk 4s ease-in-out infinite; }
+  @keyframes abt-appr  { 0%, 8% { opacity: 1; transform: scale(1); } 18% { transform: scale(1.08); } 28% { transform: scale(1); } 38% { transform: scale(1.08); } 50% { opacity: 1; transform: scale(1); } 58%, 94% { opacity: 0; transform: scale(.9); } 100% { opacity: 1; transform: scale(1); } }
+  @keyframes abt-sentk { 0%, 52% { opacity: 0; transform: scale(.9); } 60%, 92% { opacity: 1; transform: scale(1); } 100% { opacity: 0; } }
+  .abt-pulse { animation: abt-blink 1.4s ease-in-out infinite; }
+  @keyframes abt-blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+  .abt-tick { stroke-dasharray: 16; animation: abt-tickk 4s ease-in-out infinite; }
+  @keyframes abt-tickk { 0%, 15% { stroke-dashoffset: 16; } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: 16; } }
+  .abt-hand { animation: abt-spin 10s linear infinite; }
+  @keyframes abt-spin { to { transform: rotate(360deg); } }
+  .ai-bento.is-off .abt-v, .ai-bento.is-off .abt-v * { animation-play-state: paused; }
+}
+
+/* tablet / phone: no fixed heights, natural content height */
+@media (max-width: 900px) {
+  #ai .ai-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .abt { grid-area: auto; }
+  .abt-1, #ai .ai-bento > li.ai-banner { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) { #ai .ai-bento > li.ai-banner { flex-wrap: wrap; } }
+@media (max-width: 560px) {
+  #ai .ai-bento { grid-template-columns: minmax(0, 1fr); }
+  .abt { grid-column: 1 / -1; }
+}
+/* short desktop screens: tighten (never hide) */
+@media (min-width: 901px) and (max-height: 780px) {
+  #ai .ai-bento > li { padding: 11px 14px; }
+  .abt > p { font-size: .76rem; line-height: 1.38; margin-bottom: 7px; }
+  .abt-head { margin-bottom: 4px; }
+  .abt-skel { gap: 5px; }
+}
